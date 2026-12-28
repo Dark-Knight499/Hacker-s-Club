@@ -38,7 +38,8 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
 .card>:not(canvas){position:relative;z-index:1}.card h3{font-size:30px}.card p{font-weight:600;font-size:16px}
 .note{font-weight:600;margin-top:14px}.note:empty{display:none}
 .last{margin-top:clamp(40px,5vw,72px);padding:clamp(24px,4vw,48px);background:var(--lime);color:var(--navy)}
-.last ol{padding-left:1.3em;font-size:19px;display:grid;gap:10px;font-weight:600}.last .btn{background:var(--navy);color:#fff;margin-top:22px}.last .btn:hover{background:var(--blue)}
+progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}progress::-webkit-progress-bar{background:#ffffff2e}progress::-webkit-progress-value{background:var(--lime)}progress::-moz-progress-bar{background:var(--lime)}
+.last p{font-size:19px;font-weight:600}.last ol{padding-left:1.3em;font-size:19px;display:grid;gap:10px;font-weight:600}.last .btn{background:var(--navy);color:#fff;margin-top:22px}.last .btn:hover{background:var(--blue)}
 @media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -46,7 +47,7 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
 <main>
   <a class="home" href="/new-year">Hackers Club</a>
   <h1>Add your scene.</h1>
-  <p class="lead">Pick a video, tap the second that should hit midnight, and send it in. Your video stays on your device until you choose to share it.</p>
+  <p class="lead" id="lead">Pick a video, tap the second that should hit midnight, and send it in. Your video stays on your device until you choose to share it.</p>
 
   <div class="drop" id="drop">
     <div><p class="big">Drop your video here</p><p>or tap to choose one. MP4, under 25 MB, ideally under 30 seconds.</p></div>
@@ -76,10 +77,17 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
         <label for="by">Your name <span>(optional, shown on the card)</span><input id="by" maxlength="40" autocomplete="off"></label>
         <div class="card"><canvas id="thumb" width="900" height="376"></canvas><h3 id="cf"></h3><p id="cs"></p></div>
         <button id="save">Download my scene</button>
+ <progress id="bar" max="100" value="0" aria-label="Sending" hidden></progress>
         <p class="note" id="note" role="alert" style="margin:0"></p>
       </form>
     </section>
   </div>
+
+  <section class="last" id="sent" tabindex="-1" hidden>
+    <h2>It's with us.</h2>
+    <p>Someone from the club watches every scene. If it fits, it goes live here, usually within a day.</p>
+    <button class="btn" id="more">Add another</button> <a class="btn" href="/new-year">See all scenes</a>
+  </section>
 
   <section class="last" id="last" hidden>
     <h2>Now send it in</h2>
@@ -95,7 +103,9 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
 <script>
 {
   const $ = id => document.getElementById(id), v = $("v"), tenth = n => Math.round(n * 10) / 10;
-  let file = null, moment = null, from = 0, testing = 0;
+  let file = null, moment = null, from = 0, testing = 0, direct = false, busy = false;
+  // Are we taking scenes right here? If not, the GitHub way below still works.
+  fetch("/api/upload", { cache: "no-store" }).then(r => r.json()).then(o => { if (!o.open) return; direct = true; $("save").textContent = "Send my scene"; $("lead").textContent = "Pick a video, tap the second that should hit midnight, and send it. Someone from the club watches it before it goes live."; }).catch(() => {});
 
   function pick(f) {
     $("bad").textContent = "";
@@ -147,6 +157,27 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
     requestAnimationFrame(step);
   });
 
+  const NO = { closed: "We've just stopped taking scenes. Please try again later.", full: "We have a lot of scenes to watch right now. Try again in a few hours.", today: "You've sent 3 today, thank you. Come back tomorrow for more.", crowd: "A lot of scenes came from your Wi-Fi today. Try on mobile data.",
+    big: "That video is over 25 MB. Cut it shorter.", file: "That video looks broken or unfinished. Save it again as MP4 and try once more.", length: "Keep it under 3 minutes, around the moment itself.", moment: "The midnight second has to be inside the video.", twice: "We already have this exact video. Thank you though!", words: "Please write the film and the moment in simple words.", long: "Shorten the film or the moment a little.", slow: "That was fast. Wait a minute and try again.", setup: "We can't take scenes right now. Please try again later." };
+  const ask = async (path, body) => { const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), o = await r.json(); if (!o.ok) throw new Error(o.error); return o; };
+  const carry = (url, f) => new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url); x.setRequestHeader("Content-Type", "video/mp4"); x.timeout = 280000;
+    x.upload.onprogress = e => { if (e.lengthComputable) $("bar").value = Math.min(97, e.loaded / e.total * 97); };
+    x.onload = () => x.status < 300 ? ok() : no(new Error("net")); x.onerror = x.ontimeout = () => no(new Error("net")); x.send(f);
+  });
+  async function send(d) {
+    if (busy) return; busy = true; const f = file; $("save").disabled = true; $("save").textContent = "Sending..."; $("bar").hidden = false; $("bar").value = 0; $("note").textContent = "Keep this page open.";
+    try {
+      const go = await ask("/api/upload", d); await carry(go.url, f); $("note").textContent = "Checking it...";
+      for (let i = 0; ; i++) try { await ask("/api/upload/done", { id: go.id }); break; } catch (e) { if (i > 2 || NO[e.message] && e.message !== "slow") throw e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+      $("work").hidden = true; $("sent").hidden = false; $("sent").focus();
+    } catch (e) { $("note").textContent = NO[e.message] || "It didn't get through. Check your connection and press send again. Your details are still here."; }
+    busy = false; $("save").disabled = false; $("save").textContent = "Send my scene"; $("bar").hidden = true;
+    if (!$("sent").hidden) $("note").textContent = "";
+  }
+  addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
+  $("more").addEventListener("click", () => { v.pause(); if (v.src) URL.revokeObjectURL(v.src); file = null; v.removeAttribute("src"); v.load(); $("file").value = ""; $("scene").value = ""; $("sent").hidden = true; $("drop").hidden = false; card(); $("file").focus(); });
+
   const card = () => { $("cf").textContent = $("film").value || "Your film"; $("cs").textContent = ($("scene").value || "Your moment") + ($("by").value.trim() ? `, added by ${$("by").value.trim()}` : ""); };
   $("f").addEventListener("input", card); card();
 
@@ -158,6 +189,7 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
     // The name carries everything, so there's nothing else to fill in. Some characters can't be in a file name.
     const ok = t => t.replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ").replace(/\s+[-\u2013\u2014]+\s+/g, " ").replace(/\s+/g, " ").trim();
     if (!ok(film) || !ok(scene)) return $("note").textContent = "Add the film and the moment in letters.";
+    if (direct) return send({ film, scene, by, moment, from, size: file.size });
     const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = `${ok(film)} - ${ok(scene)} - ${from ? from + " to " : ""}${moment}${ok(by) ? " - " + ok(by) : ""}.mp4`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     $("called").textContent = a.download; $("last").hidden = false; $("last").scrollIntoView({ behavior: "smooth" });

@@ -63,10 +63,23 @@ void main(){vec2 q=v;vec3 c;
   }
 
   // ---------- sound, made from noise so there's nothing to download ----------
-  function listen() { if (sound) { sound && sound.a.resume().catch(() => {}); return; } try { const a = new (window.AudioContext || window.webkitAudioContext)(), n = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const out = a.createGain(); out.gain.value = 0; const press = a.createDynamicsCompressor(); out.connect(press); press.connect(a.destination); sound = { a, n, out }; } catch {} }
-  function noise(type, freq, end, vol, len, pan, wait = 0) { if (!sound || sound.a.state !== "running" || !sound.out.gain.value) return; const { a, n, out } = sound, t = a.currentTime + wait, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = n; f.type = type; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(end, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f); f.connect(g); if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan * 1.4 - .7; g.connect(p); p.connect(out); } else g.connect(out); s.start(t, Math.random()); s.stop(t + len); }
-  const boom = (x, p, crackle) => { noise("lowpass", 420, 45, Math.min(1, .75 * p), 1.1, x, .08); if (crackle) for (let i = 0; i < 9; i++) noise("highpass", 3200, 2600, .12, .06, x, .5 + Math.random() * .9); };
-  const hiss = x => noise("bandpass", 700, 2400, .05, .8, x);
+  function listen() {
+    if (sound) { sound.a.resume().catch(() => {}); return; }
+    try {
+      const a = new (window.AudioContext || window.webkitAudioContext)(), n = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const out = a.createGain(), press = a.createDynamicsCompressor(); out.gain.value = 0; press.threshold.value = -16; press.ratio.value = 5; out.connect(press); press.connect(a.destination);
+      // The echo of an open sky: every bang rolls off the walls for two seconds
+      const room = a.createConvolver(), wet = a.createGain(), ir = a.createBuffer(2, a.sampleRate * 2.4, a.sampleRate); for (let c = 0; c < 2; c++) { const q = ir.getChannelData(c); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 3.2) * (i < a.sampleRate * .07 ? .15 : 1); } room.buffer = ir; wet.gain.value = 1.9; room.connect(wet); wet.connect(out);
+      sound = { a, n, out, room };
+    } catch {}
+  }
+  const alive = () => sound && sound.a.state === "running" && sound.out.gain.value;
+  function voice(src, vol, len, pan, wait, rise, echo) { const { a, out, room } = sound, t = a.currentTime + wait, g = a.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + rise); g.gain.exponentialRampToValueAtTime(.0001, t + len); src.connect(g); let end = g; if (a.createStereoPanner) { end = a.createStereoPanner(); end.pan.value = Math.max(-.8, Math.min(.8, pan * 1.6 - .8)); g.connect(end); } end.connect(out); if (echo) end.connect(room); }
+  function noise(type, freq, end, vol, len, pan, wait = 0, rise = .004, echo = false) { const { a, n } = sound, t = a.currentTime + wait, s = a.createBufferSource(), f = a.createBiquadFilter(); s.buffer = n; s.loop = true; f.type = type; f.Q.value = type === "bandpass" ? .8 : .5; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(end, t + len); s.connect(f); voice(f, vol, len, pan, wait, rise, echo); s.start(t, Math.random()); s.stop(t + len + .05); }
+  function tone(from, to, vol, len, pan, wait = 0, rise = .006) { const { a } = sound, t = a.currentTime + wait, o = a.createOscillator(); o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len); voice(o, vol, len, pan, wait, rise, false); o.start(t); o.stop(t + len + .05); }
+  // A burst has four parts: the crack you feel, the thump, the roar, and the sparks. The crack and roar carry on small phone speakers.
+  function boom(x, p, crackle) { if (!alive()) return; const far = .06 + Math.random() * .07, v = Math.min(1.25, p); noise("bandpass", 2300, 900, 2.6 * v, .16, x, far, .002, true); tone(170, 48, .5 * v, .5, x, far); noise("bandpass", 1300, 320, 2.1 * v, 1.25, x, far + .01, .006, true); for (let i = 0, n = crackle ? 26 : 7; i < n; i++) noise("highpass", 2600 + Math.random() * 2600, 2400, (crackle ? .5 : .2) * v * (.4 + Math.random()), .035 + Math.random() * .03, Math.min(1, Math.max(0, x + (Math.random() - .5) * .3)), far + .35 + Math.random() * (crackle ? 1.3 : .7), .001); }
+  function hiss(x) { if (!alive()) return; tone(520 + Math.random() * 160, 1500 + Math.random() * 500, .035, .85, x, 0, .2); noise("bandpass", 900, 3200, .07, .85, x, 0, .25); }
   const hear = v => { listen(); if (sound) sound.out.gain.value = v; };
 
   // ---------- every frame ----------
@@ -103,7 +116,7 @@ void main(){vec2 q=v;vec3 c;
     burst(x, y) { if (!W || calm || !on) return; const r = cv.getBoundingClientRect(), k = W / r.width; rocket((x - r.left) * k, Math.min((y - r.top) * k, H * .7), null, rnd(.8, 1.1)); },
     async finale(year, wish = () => {}, gifts = () => {}) {
       api.stop(); size(); if (!W) { wish(); gifts(); return; } const me = on = {}; await Promise.race([load(), new Promise(ok => setTimeout(ok, 4000))]); if (on !== me) return; if (calm) { on = false; still(); wish(); gifts(); return; }
-      clock = 0; heavy = 0; pull = CLOSE; hear(.55); plan = [];
+      clock = 0; heavy = 0; pull = CLOSE; hear(.8); plan = [];
       const at = (t, f) => plan.push([t, f]), up = (t, x, y, k, p) => at(t, () => rocket(W * x, H * y, k, p));
       at(.12, () => shine(.2, .3, SKY, .9)); at(.75, () => { shine(.85, .3, LIME, 1.1); boom(.8, 1); }); at(1.5, () => { shine(.12, .2, CORAL, 1.1); boom(.2, 1); }); // close to the walls: you see the light before the fireworks
       up(1.5, .5, .2, "ball", 1.3); up(2.2, .16, .3, "willow", 1); up(2.5, .84, .3, "willow", 1); up(3.2, .3, .2, "double", .9); up(3.6, .72, .18, "ring", .9); at(5.4, () => write(String(year)));
@@ -113,7 +126,7 @@ void main(){vec2 q=v;vec3 c;
       at(11.1, wish); at(13.6, gifts); // the words wait until the year has fallen out of the sky
       plan.sort((a, b) => a[0] - b[0]); next = 18; last = performance.now(); raf = requestAnimationFrame(frame);
     },
-    listen, mute() { if (sound) sound.out.gain.value = sound.out.gain.value ? 0 : .55; return Boolean(sound && sound.out.gain.value); },
+    listen, mute() { if (sound) sound.out.gain.value = sound.out.gain.value ? 0 : .8; return Boolean(sound && sound.out.gain.value); },
     get loud() { return Boolean(sound && sound.a.state === "running"); },
   };
   new ResizeObserver(() => { if (on) size(); }).observe(cv);

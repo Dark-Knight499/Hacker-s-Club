@@ -23,13 +23,14 @@ Hackers Club is a home for outliers: people in tech and far outside it who bring
 
 A Next.js app (App Router, plain JavaScript) on Vercel.
 
-- `site/`: the four designed pages as hand-built HTML: `home.html`, `new-year.html`, `add.html`, `contribute.html`. Edit them directly. Each has its own styles and scripts.
+- `site/`: the three designed pages as hand-built HTML: `home.html`, `new-year.html`, `add.html`. Edit them directly. Each has its own styles and scripts.
 - `app/route.js`, `app/new-year/route.js`, `app/new-year/add/route.js`: serve those pages. `lib/page.mjs` fills in `__SITE__` and `__CLIPS__`.
 - `app/api/join`, `app/api/request`: where forms go. Shared checks are in `lib/api.mjs`.
 - `app/api/event`: anonymous counts. Never add a name, email, IP or id to them, or link them to signups.
 - `lib/db.mjs`: the only file that talks to Postgres. Makes its own tables. Works with a password or with Vercel's short-lived tokens.
 - `app/admin/`: private dashboard and CSV, behind `ADMIN_PASSWORD` (`lib/admin.mjs`).
 - `public/clips/`: one video per clip, named `Film - Moment - 12.5.mp4`. Read by `lib/clips.mjs`, and a mistake fails the build.
+- `content/`: dares and house rules, one per line, read by `lib/content.mjs`.
 - `public/castle.js`: the ending, a Blender castle lit live by fireworks (`docs/castle/`). `public/count.js`: anonymous page counts.
 
 ## Run it

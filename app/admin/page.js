@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { allowed, enter, leave, strong } from "../../lib/admin.mjs";
 import { connected, query } from "../../lib/db.mjs";
+import { setUp } from "../../lib/uploads.mjs";
 import "./admin.css";
 
 export const dynamic = "force-dynamic";
@@ -28,13 +29,14 @@ export default async function Admin({ searchParams }) {
 
   const by = col => query(`select ${col} as name, count(distinct email)::int as n from signups where ${col} <> '' group by 1 order by 2 desc, 1 limit 10`);
   const day = "(created_at at time zone 'Asia/Kolkata')::date", today = "(now() at time zone 'Asia/Kolkata')::date";
-  const [[t], days, doing, place, field, year, source, people, asks, acts] = await Promise.all([
+  const [[t], days, doing, place, field, year, source, people, asks, acts, [up]] = await Promise.all([
     query(`select count(distinct email)::int as total, count(distinct email) filter (where ${day} > ${today} - 7)::int as week, count(distinct email) filter (where ${day} = ${today})::int as today, count(distinct email) filter (where volunteer <> '')::int as vol, (count(distinct email) - count(distinct email) filter (where phone <> ''))::int as nophone from signups`),
     query(`select to_char(d, 'FMDD') as d, to_char(d, 'YYYY-MM-DD') as k, (select count(*)::int from signups where ${day} = d::date) as n from generate_series(${today} - 13, ${today}, interval '1 day') d order by 2`),
     by("doing"), by("place"), by("field"), by("year"), by("source"),
     query("select *, count(*) over (partition by email)::int as times from signups order by created_at desc limit 500"),
     query("select * from requests order by created_at desc limit 200"),
     query("select kind, scene, detail, count(*)::int as n from events group by 1, 2, 3 order by 4 desc"),
+    query("select count(*)::int as n from uploads where state = 'waiting'"),
   ]);
   const high = Math.max(1, ...days.map(d => d.n)), vols = people.filter(p => p.volunteer);
   const acted = (kind, by) => Object.entries(acts.filter(a => a.kind === kind && a[by]).reduce((m, a) => ({ ...m, [a[by]]: (m[a[by]] || 0) + a.n }), {})).map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n);
@@ -42,7 +44,7 @@ export default async function Admin({ searchParams }) {
   const sum = kind => acts.filter(a => a.kind === kind).reduce((s, a) => s + a.n, 0);
   return (
     <Shell>
-      <div className="top"><h1>Who&apos;s in</h1><div className="btns"><a className="btn" href="/admin/export">Download CSV</a><form action={logout}><button>Log out</button></form></div></div>
+      <div className="top"><h1>Who&apos;s in</h1><div className="btns">{setUp().bucket && <a className="btn" href="/admin/scenes">Scenes to approve{up.n > 0 && ` (${up.n})`}</a>}<a className="btn" href="/admin/export">Download CSV</a><form action={logout}><button>Log out</button></form></div></div>
       <div className="nums"><div><b>{t.total}</b>total</div><div><b>{t.week}</b>last 7 days</div><div><b>{t.today}</b>today</div><div><b>{t.vol}</b>volunteers</div><div><b>{t.nophone}</b>left before screen 2</div></div>
       <h2>Last 14 days</h2>
       <div className="days">{days.map(d => <div key={d.k} title={`${d.k}: ${d.n}`}><span>{d.n || ""}</span><i style={{ height: `${(d.n / high) * 120}px` }} /><span>{d.d}</span></div>)}</div>

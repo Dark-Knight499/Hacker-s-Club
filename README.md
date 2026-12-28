@@ -2,23 +2,33 @@
 
 **Home for the outliers.** Bring the crazy idea. Leave with the people to build it.
 
-## Add your clip in 3 steps
+![A castle at night under fireworks, with the words Happy New Year](docs/images/ending.jpg)
 
-Our New Year page plays your favourite movie moment **exactly at midnight**. Is yours missing? Add it. No coding.
+Pick a movie moment. It plays itself **into midnight**. Then the castle lights up.
 
-**1. Cut your video.** MP4, under 25 MB, ideally under 30 seconds.
+![The New Year page: a countdown and a row of movie scenes to pick from](docs/images/pick.jpg)
 
-**2. Name it.** The film, the moment, and the second that should land at 12:00:
+## Add something in a minute
+
+No setup and no coding. Everything happens on GitHub's website.
+
+| Add | How |
+|---|---|
+| **A dare** people get after the fireworks | [Open the list](https://github.com/Dark-Knight499/Hacker-s-Club/edit/main/content/dares.txt), write one line at the bottom |
+| **A house rule** for the landing page | [Open the list](https://github.com/Dark-Knight499/Hacker-s-Club/edit/main/content/rules.txt), write one line |
+| **A movie moment** | Name your video like the one below, then [drop it here](https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips) |
+
+Then press **Propose changes** and **Create pull request**. That's your first pull request. Once we approve it, it goes live.
+
+## Name your video
+
+The film, the moment, and the second that should land at 12:00:
 
 ```
 Om Shanti Om - Picture abhi baaki hai - 12.5.mp4
 ```
 
-**3. [Drop it here](https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips)**, press **Propose changes**, then **Create pull request**. Once we approve it, it goes live.
-
-That's all. One video, no other files.
-
-> **Even easier:** open `/new-year/add` on our site. Pick your video, tap the midnight second, and it names the file for you. Want other ways to help? See `/contribute`.
+MP4, under 25 MB, ideally under 30 seconds. **Not sure which second?** Open `/new-year/add` on our site, tap the moment, and it names the file for you.
 
 <details>
 <summary><b>What if I get the name wrong?</b></summary>
@@ -29,23 +39,38 @@ You mostly can't. All of these work:
 - `Om_Shanti_Om - 12,5s.MP4` (underscores, commas, no moment)
 - `Endgame - The snap - 1m11.6.mp4` (minutes)
 
-If something is missing, the check tells you exactly what to change. Two extras, if you want them:
+If something is missing, the check says exactly what to change. Two extras:
 
 - **Start later:** `Om Shanti Om - The line - 4 to 12.5.mp4` starts at second 4.
 - **Get credit:** add your name at the end, `... - 12.5 - Asha.mp4`.
 
 </details>
 
-## Fix or build something
+## Change the code
+
+You need [Node](https://nodejs.org) 20.9 or newer.
 
 ```
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The pages work straight away. Forms and `/admin` need a database.
+Open http://localhost:3000. The pages work straight away, without a database.
 
-**Connect a database**
+| Want to change | Look in |
+|---|---|
+| Dares and house rules | `content/` |
+| Clips | `public/clips/` |
+| The pages | `site/` |
+| The castle and fireworks | `public/castle.js`, `docs/castle/` |
+| What happens when a form is sent | `app/api/` |
+| The private dashboard | `app/admin/` |
+| Why things are the way they are | `docs/` |
+
+Before a pull request, run `npm run check`, `npm run build` and `npm test`. More in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<details>
+<summary><b>Try the forms and the dashboard (needs a database)</b></summary>
 
 1. Make a free Postgres database on [Neon](https://neon.com) and copy its connection string.
 2. Copy `.env.example` to `.env` and fill in the two lines:
@@ -59,15 +84,9 @@ ADMIN_PASSWORD=at-least-12-characters
 
 `.env` is in `.gitignore`. Never commit it, and never paste a real connection string into an issue, a pull request or a chat.
 
-| Want to change | Look in |
-|---|---|
-| Clips | `public/clips/` |
-| The pages | `site/` |
-| What happens when a form is sent | `app/api/` |
-| The private dashboard | `app/admin/` |
-| Why things are the way they are | `docs/` |
+</details>
 
-Before you open a pull request: `npm run check`, `npm run build`, `npm test`.
+Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## What we're about
 

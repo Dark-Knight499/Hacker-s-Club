@@ -49,3 +49,9 @@ Newest at the bottom. Dates are 2026.
 | 28 Dec | **Changed:** the castle is only at the end, and it's a real 3D render | The drawn one looked flat, and an ending should be a surprise | A drawn castle on the opening |
 | 28 Dec | **Removed:** the fortune quiz | A quiz is work. A line from what they already did, plus a random dare, is a gift | Six questions (kept in `archive/fortune-quiz/`) |
 | 28 Dec | After the fireworks, people go to the real signup form | One form, one place | A second, email-only form |
+| 28 Dec | Dares and house rules live in `content/`, one per line | The smallest first pull request is one line of text | Lists inside the page code |
+| 28 Dec | Uploads: planned only, files beside the database, after New Year | Opening uploads to strangers needs watching | Storing videos in Postgres |
+| 29 Dec | **Removed:** the contribute page. Its link now goes to the README on GitHub | It looked bad and repeated the README | Redesigning it |
+| 29 Dec | The ending shows only the castle and the wish. A dare, sharing and joining wait below, for people who scroll | Two cards covered the best moment | Cards on top of the castle |
+| 29 Dec | The way through the black hole opens in five greens, then arcs rise behind the pawn | One flat lime felt empty | A plain lime screen |
+| 29 Dec | **Changed:** uploads go ahead now, behind a switch that starts off. Approve one by one, publish in one batch | These clips are for this New Year, so waiting until January makes no sense | After New Year; a deployment per clip |

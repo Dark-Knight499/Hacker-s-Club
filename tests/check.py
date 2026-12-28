@@ -41,7 +41,7 @@ def run(base):
                 g = browser.new_page(viewport={"width": w, "height": h})
                 g.on("pageerror", lambda e: errors.append(str(e)))
                 g.on("console", lambda m: errors.append(m.text) if "Content Security Policy" in m.text else None)
-                g.on("request", lambda q: sent.append(json.loads(q.post_data)) if "/api/" in q.url and "/api/event" not in q.url else None)
+                g.on("request", lambda q: sent.append(json.loads(q.post_data)) if q.post_data and "/api/" in q.url and "/api/event" not in q.url else None)
                 return g
             def fits(g): assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is wider than the screen"
             calm = "window.requestAnimationFrame = () => 0"  # skip drawing the black hole
@@ -101,13 +101,14 @@ def run(base):
             g.mouse.move(w / 2, h / 2); g.mouse.move(w / 2 + 9, h / 2); until(g, "!document.getElementById('skip').hidden"); g.mouse.move(w / 2, h / 2); g.click("#skip"); g.wait_for_selector("#gifts.in", timeout=120000)
             print(name, f"TV: ok, {off:+.2f}s from midnight, and it recovers if the TV drops out")
 
-            before = g.inner_text("#note2"); g.click("#dare"); assert g.inner_text("#note2") != before; g.click("#send2")
+            before = g.inner_text("#note2"); assert g.evaluate("document.getElementById('gifts').getBoundingClientRect().top >= innerHeight - 1"), "nothing should cover the wish"; g.click("#down"); g.wait_for_timeout(900); g.click("#dare"); assert g.inner_text("#note2") != before; g.locator("#ways3").scroll_into_view_if_needed(); assert g.locator("#ways3 i").count() >= 4
             g.evaluate("navigator.canShare = undefined")
             with g.expect_download(timeout=60000) as d: g.click("text=Share a picture")
             assert d.value.suggested_filename == "happy-new-year.jpg"; g.click("#join"); g.wait_for_url("**from=newyear-finale**"); g.wait_for_timeout(900); assert g.evaluate("(() => { const r = document.getElementById('email').getBoundingClientRect(); return r.top > 0 && r.top < innerHeight; })()"), "the ending should land on the signup form"
             g.close(); print(name, "words, picture and the form: ok")
 
-            g = page(); g.goto(base + "/contribute"); fits(g); g.click("text=Volunteer"); g.wait_for_url("**volunteer=1**"); assert g.is_checked("#vol"); g.close(); print(name, "contribute: ok")
+            g = page(); r = g.request.get(base + "/contribute", max_redirects=0); assert r.status in (307, 308) and "github.com" in r.headers["location"]
+            g.goto(base + "/?volunteer=1"); assert g.is_checked("#vol"); g.close(); print(name, "old contribute link and volunteer link: ok")
 
             g = page(); g.goto(base + "/admin"); g.fill("#password", "wrong"); g.click("text=Open"); g.wait_for_selector("text=That isn't it")
             g.fill("#password", "a-test-password"); g.click("text=Open"); g.wait_for_selector("text=Volunteers to message"); fits(g)

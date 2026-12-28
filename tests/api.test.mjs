@@ -40,11 +40,11 @@ try {
 
   const shut = await fetch(s.url + "/admin"); assert(!(await shut.text()).includes("asha@x.com"), "dashboard is private");
   assert.equal((await fetch(s.url + "/admin/export")).status, 401); assert.equal((await fetch(s.url + "/admin/export", { headers: { Cookie: "club=guess" } })).status, 401);
-  for (const p of ["/", "/new-year", "/new-year/add", "/contribute", clip]) assert.equal((await fetch(s.url + p)).status, 200, p);
+  for (const p of ["/", "/new-year", "/new-year/add", clip]) assert.equal((await fetch(s.url + p)).status, 200, p);
   assert(!(await (await fetch(s.url + "/new-year")).text()).includes("__CLIPS__"));
   assert((await post("/api/event", { kind: "speed", scene: "yjhd", detail: "Under 10 seconds" })).ok);
   // Security
-  for (const p of ["/", "/new-year", "/new-year/add", "/contribute", "/admin", clip]) {
+  for (const p of ["/", "/new-year", "/new-year/add", "/admin", clip]) {
     const h = (await fetch(s.url + p)).headers; assert(h.get("content-security-policy"), "CSP on " + p); assert.equal(h.get("x-content-type-options"), "nosniff", p); assert.equal(h.get("x-frame-options"), "DENY", p);
   }
   const crypto = await import("node:crypto"), sign = (t, key) => `club=${t}.${crypto.createHmac("sha256", key).update("hackers-club-admin " + t).digest("hex")}`;
@@ -62,8 +62,8 @@ try {
   console.log("Without a database: says so clearly");
 } finally { await off.stop(); }
 // Hostile files in a clip pull request must fail the check that runs before every deploy
-const evil = fs.mkdtempSync(path.join(os.tmpdir(), "clips-")), dir = path.join(evil, "public/clips"); fs.cpSync("public/clips", dir, { recursive: true });
-const check = () => spawnSync(process.execPath, [path.resolve("scripts/check-clips.mjs")], { cwd: evil, encoding: "utf8" });
+const evil = fs.mkdtempSync(path.join(os.tmpdir(), "clips-")), dir = path.join(evil, "public/clips"); fs.cpSync("public/clips", dir, { recursive: true }); fs.cpSync("content", path.join(evil, "content"), { recursive: true });
+const check = () => spawnSync(process.execPath, [path.resolve("scripts/check.mjs")], { cwd: evil, encoding: "utf8" });
 assert.equal(check().status, 0, "good clips pass");
 for (const [name, body] of [["x.html", "<script>1</script>"], ["x.svg", "<svg/>"], ["fake.mp4", "not a video"], ["wake up sid.mov", "x"], ["fake.jpg", "<script>"], ["x.mp4.html", "x"]]) { fs.writeFileSync(path.join(dir, name), body); const r = check(); assert.equal(r.status, 1, name); assert(r.stderr.includes(name), name); fs.rmSync(path.join(dir, name)); }
 fs.symlinkSync("/etc/passwd", path.join(dir, "x - 1.yaml")); assert.equal(check().status, 1, "links are refused");
@@ -73,4 +73,8 @@ assert.deepEqual({ ...readName("3 Idiots - All is well - 5 to 1m12.5 - Asha") },
 const real = fs.readdirSync(dir).find(f => f.endsWith(".mp4")); fs.rmSync(path.join(dir, "x - 1.yaml")); fs.copyFileSync(path.join(dir, real), path.join(dir, "wake up sid.MP4")); let c = check(); assert.equal(c.status, 1); assert(c.stderr.includes("Name it like this"));
 fs.renameSync(path.join(dir, "wake up sid.MP4"), path.join(dir, "WAKE UP SID - rain - 2.MP4")); c = check(); assert.equal(c.status, 0, c.stderr); assert(c.stdout.includes("wake-up-sid"));
 console.log("Messy clip names: understood");
+const list = path.join(evil, "content/dares.txt"), first = fs.readFileSync(list, "utf8");
+fs.writeFileSync(list, first + "  - Dance   badly in public.\r\n\n"); assert.equal(check().status, 0, "a pasted bullet, extra spaces and Windows line ends are fine");
+for (const [line, why] of [["<script>alert(1)</script>", "only words"], ["Visit https://spam.com", "only words"], ["x".repeat(91), "under 90"], ["start before YOU feel ready, nobody feels ready", "already in the list"]]) { fs.writeFileSync(list, first + line + "\n"); const r = check(); assert.equal(r.status, 1, line); assert(r.stderr.includes(why), r.stderr); }
+console.log("Dares and rules: checked");
 process.exit(0);

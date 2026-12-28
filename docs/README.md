@@ -14,6 +14,9 @@ Everything decided, built, rejected and still open. Start with 1 and 2, then ope
 | [08-community-and-events.md](08-community-and-events.md) | Charter, events, volunteers, demo nights, newsletter |
 | [09-backlog.md](09-backlog.md) | What's left, what's next, and what we chose not to do |
 | [10-testing.md](10-testing.md) | How to check that nothing broke |
+| [11-upload-plan.md](11-upload-plan.md) | How uploads work: limits, states, edge cases, which file does what |
+| [12-turn-on-uploads.md](12-turn-on-uploads.md) | The 20 minutes of setup, and what to do when something goes wrong |
+| [castle/](castle/) | How the castle was made, and credits |
 | [archive/](archive/) | Every earlier design, still openable |
 | `private/` | Founder notes and the conversation history. Ignored by git, so it stays on this computer |
 

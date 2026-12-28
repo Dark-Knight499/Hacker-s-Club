@@ -24,7 +24,7 @@ h1,h2,h3{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.9
 .row{display:flex;flex-wrap:wrap;gap:10px}.ghost{background:none!important;color:#fff!important;box-shadow:inset 0 0 0 2px #fff}.ghost:hover{background:#fff!important;color:var(--navy)!important}
 .clip{background:var(--lime)}h2{font-size:clamp(32px,5vw,72px)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:clamp(26px,4vw,52px) 0 0;padding:0;list-style:none}.steps li{border-top:4px solid var(--navy);padding-top:16px}.steps h3{font-size:clamp(22px,2.1vw,29px);margin-bottom:10px}
-pre{margin:14px 0 0;padding:16px;background:var(--navy);color:#fff;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,monospace}.steps button{min-height:44px;padding:0 16px;font-size:15px;margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;padding:16px;background:var(--navy);color:#fff;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,monospace}.steps button{min-height:44px;padding:0 16px;font-size:15px;margin-top:8px}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(30px,5vw,80px)}.two h2{font-size:clamp(28px,3.6vw,50px);margin-bottom:14px}.two .btn{margin-top:20px}.two .btn:hover{background:var(--blue);color:#fff}
 .end{background:var(--navy);color:#fff}.end p{margin-top:16px;max-width:38em;font-size:clamp(18px,1.7vw,22px)}.end a{color:var(--lime)}
@@ -34,12 +34,16 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:a
 <body>
 <header class="band hero"><div class="in">
   <a class="home" href="/">Hackers Club</a>
-  <h1>Your first pull request can be a movie scene.</h1>
+  <h1>Your first pull request can be one line.</h1>
   <p>This site is open source, and it belongs to whoever shows up. Half-finished is welcome.</p>
-  <div class="row"><a class="btn" href="/new-year/add">Add a clip</a><a class="btn ghost" href="https://github.com/Dark-Knight499/Hacker-s-Club">See the code</a></div>
+  <div class="row"><a class="btn" href="https://github.com/Dark-Knight499/Hacker-s-Club/edit/main/content/dares.txt">Write a dare</a><a class="btn ghost" href="/new-year/add">Add a movie moment</a></div>
 </div></header>
+<section class="band"><div class="in two">
+  <div><h2>One line, one minute</h2><p>After the fireworks, everyone gets a dare for the year. Write one: open the list, add your line at the bottom, press "Propose changes", then "Create pull request".</p><a class="btn" href="https://github.com/Dark-Knight499/Hacker-s-Club/edit/main/content/dares.txt">Write a dare</a></div>
+  <div><h2>What we live by</h2><p>Got a house rule we're missing? Same thing, a different list.</p><a class="btn" href="https://github.com/Dark-Knight499/Hacker-s-Club/edit/main/content/rules.txt">Add a house rule</a></div>
+</div></section>
 <section class="band clip"><div class="in">
-  <h2>Add a clip in three steps</h2>
+  <h2>Add a movie moment</h2>
   <ol class="steps">
     <li><h3>Find the second</h3><p>Pick a clip under 25 MB, ideally under 30 seconds, saved as MP4. Note the second that should land at midnight. <a href="/new-year/add">This tool</a> finds it and names the video for you.</p></li>
     <li><h3>Name it</h3><p>The name is the whole form. Film, moment, second:</p><pre id="yaml">Om Shanti Om - Picture abhi baaki hai - 12.5.mp4</pre><p style="margin-top:12px">Capitals don't matter. Want credit? Add your name at the end: <code>... - 12.5 - Asha.mp4</code></p></li>

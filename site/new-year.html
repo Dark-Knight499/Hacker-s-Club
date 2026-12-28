@@ -60,16 +60,22 @@ button:hover,.btn:hover{background:#fff}
 #tap{position:absolute;z-index:4;left:50%;bottom:8vh;transform:translateX(-50%)}
 .tv{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;padding:20px;background:#000;font-weight:700;font-size:clamp(20px,3vw,34px)}
 .share{display:flex;flex-wrap:wrap;gap:8px;width:100%}.share a,.share button{min-height:48px;padding:0 17px;background:#fff;color:var(--navy);font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}.share a:hover,.share button:hover{background:var(--lime)}
-/* The ending */
-#finale{position:absolute;inset:0;z-index:5;overflow-y:auto;background:var(--night)}#finale canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
-.wish{position:relative;z-index:1;pointer-events:none;text-align:center;padding:clamp(28px,5.4vh,60px) 5vw 0;height:52svh;opacity:0;transform:scale(.88);transition:opacity .9s,transform 1.1s cubic-bezier(.2,1.4,.4,1);text-shadow:0 2px 40px #03061a}.wish.in{opacity:1;transform:none}
-.wish h2{font-size:min(9.6vw,15svh);letter-spacing:-.05em;line-height:.9}.wish p{margin-top:16px;font-size:clamp(19px,2vw,28px);font-weight:700;color:var(--lime)}
-.gifts{position:relative;z-index:1;width:min(980px,calc(100% - 32px));margin:0 auto;padding:6svh 0 24px;min-height:48svh;display:grid;align-content:end;gap:14px;pointer-events:none;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.gifts.in{opacity:1;transform:none}.gifts.in>*{pointer-events:auto}
-.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.note,.crew{padding:24px 26px;text-align:left}
-.note{background:#fff;color:var(--navy)}.note h3{font-size:clamp(21px,2vw,27px);line-height:1.12;letter-spacing:-.03em}.note p{margin-top:12px}.note button{min-height:40px;margin-top:14px;padding:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:16px}.note button:hover{color:var(--navy)}
-.crew{background:var(--lime);color:var(--navy);display:flex;flex-direction:column;align-items:flex-start}.crew h3{font-size:clamp(21px,2vw,27px);line-height:1.12;letter-spacing:-.03em}.crew p{margin:12px 0 18px}.crew .btn{margin-top:auto;background:var(--navy);color:#fff}.crew .btn:hover{background:var(--blue)}
-.gifts .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gifts .acts button{min-height:48px;font-size:16px;padding:0 19px}.gifts .share{justify-content:center}
-@media(max-width:760px){#ask-form{grid-template-columns:minmax(0,1fr)}#list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--edge));padding:8px var(--edge) 14px;gap:14px;scrollbar-width:none}#list::-webkit-scrollbar{display:none}.clip{flex:0 0 76vw;scroll-snap-align:center;min-height:40svh;padding:20px}.sky::before{top:calc(56svh - .15*var(--w))}.sky::after{top:56svh}.sky{padding-bottom:34px}.pair{grid-template-columns:1fr}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.note,.crew{padding:20px}.wish{height:58svh}.gifts{padding-top:0}}
+/* The ending: first only the castle and the wish. Everything else waits below, for people who scroll. */
+#finale{position:absolute;inset:0;z-index:5;overflow-y:auto;background:var(--night);scrollbar-width:none}#finale::-webkit-scrollbar{display:none}#finale canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#dim{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none}
+.wish{position:relative;height:100svh;pointer-events:none;text-align:center;padding:clamp(28px,5.4vh,60px) 5vw 0;text-shadow:0 2px 40px #03061a}
+.wish>div{opacity:0;transform:scale(.88);transition:opacity .9s,transform 1.1s cubic-bezier(.2,1.4,.4,1)}.wish.in>div{opacity:1;transform:none}
+.wish h2{font-size:min(9.6vw,15svh);letter-spacing:-.05em;line-height:.9}.wish div p{margin-top:16px;font-size:clamp(19px,2vw,28px);font-weight:700;color:var(--lime)}
+.nudge{position:absolute;left:var(--edge);right:var(--edge);bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;opacity:0;transition:opacity .8s}.gifts-in .nudge{opacity:1}.gifts-in .nudge button{pointer-events:auto}
+.round{width:54px;min-height:54px;padding:0;justify-content:center;border-radius:50%;background:#03061a99;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}.round:hover{color:var(--navy)}.round svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#down svg{animation:nod 1.8s ease-in-out infinite}@keyframes nod{50%{transform:translateY(5px)}}#hush{position:absolute;right:0;bottom:0}#hush.off path+path{display:none}
+.then{position:relative;min-height:86svh;display:flex;flex-direction:column;justify-content:center;padding:64px var(--edge);max-width:1180px;margin:auto}.gifts:not(.in){display:none}
+.then h3{font-size:clamp(38px,6.4vw,92px);letter-spacing:-.05em;line-height:.98}.then p{margin-top:24px;font-size:clamp(19px,1.9vw,26px);line-height:1.45;max-width:30em;color:var(--soft)}.then p b{color:var(--lime);font-weight:700}.then .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.then .share{margin-top:36px;gap:22px 26px;width:auto}.then .share a,.then .share button{flex-direction:column;gap:10px;min-height:0;padding:0;background:none;color:#fff;font-size:15px}.then .share a:hover,.then .share button:hover{background:none;color:var(--lime)}
+.then .share i{width:72px;height:72px;border-radius:50%;background:#fff;transition:background .2s,transform .2s}.then .share a:hover i,.then .share button:hover i{background:var(--lime);transform:translateY(-4px)}
+.share i{display:grid;place-items:center;flex:none;color:var(--navy)}.share i::before{content:"";width:46%;height:46%;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.bar .share a,.bar .share button{gap:9px}.bar .share i{width:20px;height:20px}.bar .share i::before{width:100%;height:100%}
+@media(max-width:760px){#ask-form{grid-template-columns:minmax(0,1fr)}#list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--edge));padding:8px var(--edge) 14px;gap:14px;scrollbar-width:none}#list::-webkit-scrollbar{display:none}.clip{flex:0 0 76vw;scroll-snap-align:center;min-height:40svh;padding:20px}.sky::before{top:calc(56svh - .15*var(--w))}.sky::after{top:56svh}.sky{padding-bottom:34px}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.then{min-height:78svh}.then .share i{width:62px;height:62px}.then .share{gap:20px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -84,7 +90,7 @@ button:hover,.btn:hover{background:#fff}
 </header>
 <main class="more">
   <form id="ask-form">
-    <div><h2>Is yours missing?</h2><p>Add it yourself in a few minutes, no coding needed. Or tell us the scene and we'll look for it.</p><div class="links"><a class="btn" href="/new-year/add">Add your scene</a><a class="btn line" href="/contribute">All ways to help</a></div></div>
+    <div><h2>Is yours missing?</h2><p>Add it yourself in a few minutes, no coding needed. Or tell us the scene and we'll look for it.</p><div class="links"><a class="btn" href="/new-year/add">Add your scene</a></div></div>
     <div class="fields">
       <label for="film">Film, show or song<input id="film" required maxlength="100" autocomplete="off" placeholder="Zindagi Na Milegi Dobara"></label>
       <label for="scene">Which moment?<input id="scene" required maxlength="300" autocomplete="off" placeholder="A line, a scene, or a link"></label>
@@ -126,14 +132,13 @@ button:hover,.btn:hover{background:#fff}
   </div>
   <div id="finale" hidden>
     <canvas id="boom" aria-hidden="true"></canvas>
-    <div class="wish" id="wish"><h2 id="happy" tabindex="-1" style="outline:none">Happy New Year.</h2><p>Hope you have a great year.</p></div>
+    <div id="dim"></div>
+    <div class="wish" id="wish"><div><h2 id="happy" tabindex="-1" style="outline:none">Happy New Year.</h2><p>Hope you have a great year.</p></div>
+      <div class="nudge"><button class="round" id="down" aria-label="See what's next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M5 13L12 20L19 13"/></svg></button><button class="round" id="hush" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V14.5H8L13 19V5L8 9.5Z"/><path d="M16.5 9A4.5 4.5 0 0 1 16.5 15M19 6.5A8 8 0 0 1 19 17.5"/></svg></button></div></div>
     <div class="gifts" id="gifts">
-      <div class="pair">
-        <section class="note"><h3 id="note1"></h3><p id="note2"></p><button id="dare" type="button">Give me another one</button></section>
-        <section class="crew"><h3>Don't start it alone.</h3><p>Hackers Club is for people who love making things. Come tell us who you are.</p><a class="btn" id="join" href="/?from=newyear-finale#join">Join Hackers Club</a></section>
-      </div>
-      <div class="acts"><button id="send2" aria-expanded="false" aria-controls="ways3">Wish your friends</button><button id="again" class="line">Play it again</button><button id="other" class="line">Another scene</button><button id="hush" class="line">Sound off</button></div>
-      <div class="share" id="ways3" hidden></div>
+      <section class="then"><h3 id="note1"></h3><p id="note2"></p><div class="go"><button id="dare" type="button" class="line">Give me another dare</button></div></section>
+      <section class="then"><h3>Share it with your friends.</h3><p>Wish them, and let them start 2027 with their own scene.</p><div class="share" id="ways3"></div></section>
+      <section class="then"><h3>Get into hacking.</h3><p>Not the hoodie kind. The kind where you have a strange idea and make it anyway. You don't need to know how to code.</p><div class="go"><a class="btn" id="join" href="/?from=newyear-finale#join">Join Hackers Club</a><button id="again" class="line">Play it again</button><button id="other" class="line">Another scene</button></div></section>
     </div>
   </div>
 </div>
@@ -151,21 +156,23 @@ button:hover,.btn:hover{background:#fff}
   const year = () => new Date(real()).getFullYear();
   const lead = c => Math.max(0, (c.moment || 0) - (c.from || 0)); // seconds of clip before midnight
   const long = s => s < 60 ? `${Math.round(s)}s` : `${Math.floor(Math.round(s) / 60)}:${pad(Math.round(s) % 60)}`;
-  let now = null, player = null, target = 0, started = 0, fixed = 0, rehearsing = false, landed = false, lock = null, marks = {};
+  let now = null, player = null, target = 0, started = 0, fixed = 0, rehearsing = false, landed = false, eager = false, lock = null, marks = {};
 
   // Counts taps, never people: no name, no id. Skipped if the browser asks not to be tracked.
   const count = (kind, detail = "") => { if (navigator.globalPrivacyControl || setup) return; fetch("/api/event", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, scene: now ? now.id : "", detail }) }).catch(() => {}); };
+  const ICONS = {"Copy": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M9%209V4H20V15H15M4%209H15V20H4Z%22/%3E%3C/svg%3E\")", "Picture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%205H20V19H4ZM4%2016L9%2011L13%2015L16%2012L20%2016%22/%3E%3C/svg%3E\")", "More": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2015V4M7%208L12%203L17%208M5%2013V20H19V13%22/%3E%3C/svg%3E\")"}, icon = (el, name) => { const i = document.createElement("i"); i.style.setProperty("--i", ICONS[name] || `url("/icons/${name.toLowerCase()}.svg")`); el.prepend(i); return el; };
+  const face = (el, name, label) => { el.textContent = ""; const t = document.createElement("span"); t.textContent = label; el.append(t); return icon(el, name); };
   function sharing(box, text, url, film) {
     const t = encodeURIComponent(text), u = encodeURIComponent(url), via = from => encodeURIComponent(url + (url.includes("?") ? "&" : "?") + "from=" + from);
     box.textContent = "";
     for (const [name, href] of [["WhatsApp", `https://wa.me/?text=${t}%20${via("whatsapp")}`], ["X", `https://x.com/intent/post?text=${t}&url=${via("x")}`], ["Telegram", `https://t.me/share/url?url=${via("telegram")}&text=${t}`]]) {
-      const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; a.addEventListener("click", () => count("share", name)); box.append(a);
+      const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; face(a, name, name); a.addEventListener("click", () => count("share", name)); box.append(a);
     }
-    const copy = document.createElement("button"); copy.type = "button"; copy.textContent = "Copy link"; box.append(copy);
-    copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy link", 2000); count("share", "Copy link"); } catch { copy.textContent = "Couldn't copy"; } });
-    if (film) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Share a picture"; box.prepend(b);
-      b.addEventListener("click", async () => { count("share", "Picture"); b.disabled = true; try { const file = await poster(film); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: text + " " + url }).catch(e => { if (e.name !== "AbortError") throw e; }); else { const l = document.createElement("a"); l.href = URL.createObjectURL(file); l.download = file.name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000); b.textContent = "Saved"; } } catch { b.textContent = "Couldn't make it"; } b.disabled = false; }); }
-    if (navigator.share) { const more = document.createElement("button"); more.type = "button"; more.textContent = "More"; box.append(more); more.addEventListener("click", () => { count("share", "More"); navigator.share({ text, url }).catch(() => {}); }); }
+    const copy = document.createElement("button"); copy.type = "button"; face(copy, "Copy", "Copy link"); box.append(copy);
+    copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); face(copy, "Copy", "Copied"); setTimeout(() => face(copy, "Copy", "Copy link"), 2000); count("share", "Copy link"); } catch { face(copy, "Copy", "Couldn't copy"); } });
+    if (film) { const b = document.createElement("button"); b.type = "button"; face(b, "Picture", "Share a picture"); box.prepend(b);
+      b.addEventListener("click", async () => { count("share", "Picture"); b.disabled = true; try { const file = await poster(film); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: text + " " + url }).catch(e => { if (e.name !== "AbortError") throw e; }); else { const l = document.createElement("a"); l.href = URL.createObjectURL(file); l.download = file.name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000); face(b, "Picture", "Saved"); } } catch { face(b, "Picture", "Couldn't make it"); } b.disabled = false; }); }
+    if (navigator.share) { const more = document.createElement("button"); more.type = "button"; face(more, "More", "More"); box.append(more); more.addEventListener("click", () => { count("share", "More"); navigator.share({ text, url }).catch(() => {}); }); }
   }
 
   // Download the whole clip early, so a slow connection can't spoil midnight.
@@ -279,7 +286,7 @@ button:hover,.btn:hover{background:#fff}
   }
 
   async function open(c) {
-    close(true); now = c; target = real(); rehearsing = landed = false;
+    close(true); now = c; target = real(); rehearsing = landed = eager = false;
     $("theatre").hidden = false; document.body.style.overflow = "hidden"; boom.listen(); boom.load(); if (!chose) chose = (performance.now() - landedAt) / 1000; looked++;
     $("tname").textContent = c.film; $("wait").hidden = setup; $("mark").hidden = !setup; $("try").hidden = setup;
     $("tip").textContent = "Keep this page open and your sound up. It starts by itself.";
@@ -291,13 +298,13 @@ button:hover,.btn:hover{background:#fff}
     $("back").focus(); tick();
     try { const p = await load(c); if (now !== c) return p.end(); here = player = p; if (setup) p.play(); }
     catch { if (now === c) { $("wait").hidden = false; $("tip").textContent = "This video wouldn't load here. Pick another scene, or check your connection."; } }
-    if (player && !setup && Date.now() >= real()) soon(); // midnight has passed, so start the 10 seconds now
+    if (player && !setup && (eager || Date.now() >= real())) soon(); // midnight has passed, so start the 10 seconds now
     tick();
   }
   // Ten seconds, then the whole clip up to its moment.
   function soon() {
-    if (!player) return;
-    player.pause(); player.seek(now.from || 0); rehearsing = true; started = fixed = 0; landed = false; $("bar").classList.remove("done"); curtain();
+    if (!player) { eager = true; $("tip").textContent = "Still loading your scene. It starts by itself as soon as it's here."; return; } // tapped before a slow connection was done
+    eager = false; player.pause(); player.seek(now.from || 0); rehearsing = true; started = fixed = 0; landed = false; $("bar").classList.remove("done"); curtain();
     target = Date.now() + (10 + lead(now)) * 1000; $("tname").textContent = now.film; $("wait").hidden = false; $("tap").hidden = true;
     count("rehearse"); $("try").textContent = "Play it again"; tick();
   }
@@ -310,10 +317,10 @@ button:hover,.btn:hover{background:#fff}
 
   // When the scene is over: the castle, the fireworks, the wish, then the small gifts.
   const boom = Scene($("boom")); let ended = false;
-  function curtain() { boom.stop(); ended = false; $("finale").hidden = true; $("wish").classList.remove("in"); $("gifts").classList.remove("in"); $("theatre").classList.remove("playing", "peek"); $("skip").hidden = true; }
+  function curtain() { boom.stop(); ended = false; $("finale").hidden = true; $("wish").classList.remove("in"); $("gifts").classList.remove("in"); $("finale").classList.remove("gifts-in"); $("theatre").classList.remove("playing", "peek"); $("skip").hidden = true; }
   function finale() {
-    if (ended) return; ended = true; try { screen.orientation.unlock(); } catch {} if (player) player.pause(); $("tap").hidden = true; $("theatre").classList.remove("playing", "peek"); $("finale").hidden = false; $("finale").scrollTop = 0; $("happy").textContent = `Happy New Year.`; words(); $("ways3").hidden = true;
-    boom.finale(year(), () => { $("wish").classList.add("in"); $("happy").focus({ preventScroll: true }); }, () => $("gifts").classList.add("in")); $("hush").hidden = !boom.loud; $("hush").textContent = "Sound off"; count("finale", rehearsing && Date.now() < real() ? "Rehearsal" : "Midnight");
+    if (ended) return; ended = true; try { screen.orientation.unlock(); } catch {} if (player) player.pause(); $("tap").hidden = true; $("theatre").classList.remove("playing", "peek"); $("finale").hidden = false; $("finale").scrollTop = 0; $("happy").textContent = `Happy New Year.`; words(); $("dim").style.opacity = 0;
+    boom.finale(year(), () => { $("wish").classList.add("in"); $("happy").focus({ preventScroll: true }); }, () => { $("gifts").classList.add("in"); $("finale").classList.add("gifts-in"); }); $("hush").hidden = !boom.loud; $("hush").classList.remove("off"); count("finale", rehearsing && Date.now() < real() ? "Rehearsal" : "Midnight");
     if (casting && player && player.over) player.over(); // the TV ends on a picture of the castle
   }
   $("boom").addEventListener("pointerdown", e => boom.burst(e.clientX, e.clientY));
@@ -323,8 +330,9 @@ button:hover,.btn:hover{background:#fff}
   $("full").hidden = !document.fullscreenEnabled; $("full").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen().catch(() => {}) : big());
   document.addEventListener("fullscreenchange", () => $("full").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen");
   $("skip").addEventListener("click", finale); $("again").addEventListener("click", soon); $("other").addEventListener("click", () => $("back").click());
-  $("hush").addEventListener("click", () => $("hush").textContent = boom.mute() ? "Sound off" : "Sound on");
-  $("send2").addEventListener("click", () => { const w = $("ways3"); w.hidden = !w.hidden; $("send2").setAttribute("aria-expanded", String(!w.hidden)); });
+$("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").classList.toggle("off", !on); $("hush").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); });
+  $("down").addEventListener("click", () => $("gifts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }));
+  $("finale").addEventListener("scroll", () => $("dim").style.opacity = Math.min(.74, $("finale").scrollTop / innerHeight * .95), { passive: true }); // the castle steps back as you read
 
   function tick() {
     const t = Date.now(), gap = real() - t, s = Math.max(0, Math.ceil(gap / 1000));
@@ -366,7 +374,7 @@ button:hover,.btn:hover{background:#fff}
 
   $("try").addEventListener("click", () => { big(); soon(); });
   $("tap").addEventListener("click", () => { player.mute(false); player.play(); $("tap").hidden = true; });
-  $("back").addEventListener("click", () => { const id = now && now.id; close(); const b = document.querySelector(`[data-id="${id}"]`); if (b) b.focus(); });
+  $("back").addEventListener("click", () => { const id = now && now.id; close(); show(); const b = document.querySelector(`[data-id="${id}"]`); if (b) b.focus(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && now) $("back").click(); });
   $("mark").addEventListener("click", () => {
     if (!player) return;
@@ -376,10 +384,10 @@ button:hover,.btn:hover{background:#fff}
   $("send").addEventListener("click", () => { const w = $("ways"); w.hidden = !w.hidden; $("send").setAttribute("aria-expanded", String(!w.hidden)); });
 
   // A few words made from how they used the page. It stays on their screen.
-  const DARES = ["Message the person you just thought of.", "Finish one thing before you start the next.", "Show someone the half-finished version.", "Go to one room where you know nobody.", "Say yes to the plan that sounds slightly unreasonable.", "Make something this month that a stranger can use.", "Ask the question you think is too basic.", "Delete one app. Build one instead.", "Write the idea down before you argue with it.", "Learn one thing by breaking it.", "Call the friend you only ever react to.", "Start before you feel ready. Nobody feels ready."];
+  const DARES = __DARES__;
   let dare = Math.floor(Math.random() * DARES.length), chose = 0, looked = 0, landedAt = performance.now();
   function words() {
-    const s = chose, h = new Date().getHours(), t = s < 60 ? `${Math.max(1, Math.round(s))} second${Math.round(s) === 1 ? "" : "s"}` : `${Math.round(s / 60)} minute${Math.round(s / 60) === 1 ? "" : "s"}`;
+    const s = chose, h = new Date().getHours(), t = s < 60 ? `${Math.max(1, Math.round(s))} second${Math.max(1, Math.round(s)) === 1 ? "" : "s"}` : `${Math.round(s / 60)} minute${Math.round(s / 60) === 1 ? "" : "s"}`;
     $("note1").textContent = looked > 1 ? `You tried ${looked} scenes before you settled. Keep that curiosity in ${year()}.` : s < 12 ? `You picked ${now.film} in ${t}. Trust that instinct in ${year()}.` : s < 60 ? `You took ${t} to pick ${now.film}. Looking around first is a good habit.` : `You gave ${now.film} ${t} of thought. In ${year()}, start before you're sure.`;
     $("note2").textContent = (h > 0 && h < 5 ? "And you're still up. Good ideas like this hour. " : "") + "One dare for the year: " + DARES[dare];
   }
@@ -419,6 +427,11 @@ button:hover,.btn:hover{background:#fff}
     $("req").disabled = false;
   });
 
+  // New scenes appear by themselves. Never while someone has a scene open: nothing moves during their countdown.
+  let fresh = null, asked = Date.now();
+  const show = () => { if (!fresh || now) return; const on = document.activeElement && document.activeElement.dataset.id, left = $("list").scrollLeft; CLIPS.splice(0, CLIPS.length, ...fresh); fresh = null; list(); $("list").scrollLeft = left; const b = on && document.querySelector(`[data-id="${CSS.escape(on)}"]`); if (b) b.focus({ preventScroll: true }); };
+  const news = async () => { if (document.hidden || Date.now() - asked < 55000) return; asked = Date.now(); try { const r = await fetch("/api/clips", { cache: "no-store" }), l = r.ok && await r.json(); if (Array.isArray(l) && l.length && JSON.stringify(l) !== JSON.stringify(CLIPS)) { fresh = l; show(); } } catch {} };
+  if (!setup) { setInterval(news, 300000); document.addEventListener("visibilitychange", news); }
   list(); tick(); setInterval(tick, 200);
   const friend = CLIPS.find(c => c.id === (q.get("scene") || "").toLowerCase());
   if (friend) { const b = document.querySelector(`[data-id="${friend.id}"]`); b.focus(); }

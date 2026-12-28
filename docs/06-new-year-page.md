@@ -10,6 +10,7 @@
 
 ## Files
 
+- `public/icons/`: WhatsApp, X, Telegram and GitHub icons from [Simple Icons](https://simpleicons.org) (CC0)
 - `site/new-year.html`: the page, at `/new-year`
 - `site/add.html`: "Add your scene", at `/new-year/add`
 - `public/clips/`: the clips, one video each
@@ -29,7 +30,8 @@
 - **Opening:** the horizon, the promise, the time left, and the scenes to pick from, all before scrolling. No castle here, so it stays a surprise.
 - **Playing:** only the video. Moving the mouse or tapping brings the buttons back.
 - **Ending:** `public/castle.js`. It starts close to the walls, pulls back, writes 2027 in sparks, then "Happy New Year". How it was made: `docs/castle/`.
-- **After that:** a line made from how they used the page (their scene, how long they took to pick, how many they tried), a random dare, and the way to the real signup form at `/?from=newyear-finale#join`.
+- **After that, for people who scroll:** a line made from how they used the page (their scene, how long they took to pick, how many they tried), a random dare, and the way to the real signup form at `/?from=newyear-finale#join`.
+- **Sound:** made in the browser: a crack, a thump, a roar with an echo, and sparks. The speaker button turns it off.
 - **Sharing:** warmer messages, and a picture with the castle and the name of their scene.
 - YouTube clips give way to the fireworks 45 seconds after midnight.
 - On a TV, the ending is a picture (`public/castle/tv.jpg`), unless you cast the whole tab.

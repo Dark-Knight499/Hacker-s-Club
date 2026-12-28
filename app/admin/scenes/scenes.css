@@ -1,0 +1,10 @@
+.adm .quiet{background:none;color:#0a1033;box-shadow:inset 0 0 0 2px #0a1033}.adm .quiet:hover{color:#fff}.adm button[disabled]{opacity:.55;cursor:wait}
+.adm h1{margin-top:14px}.adm h3{margin:12px 0 0;font-size:22px;font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1.05}
+.adm .switch{display:flex;gap:14px;align-items:center}.adm .said{margin-top:22px;padding:14px 18px;background:#d4ff3a;font-weight:600}.adm .bad{color:#b3210b}
+.adm video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+.adm .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px;margin-top:22px}.adm .shelf .btns{margin-top:12px}
+.adm .one{padding:28px 0;border-top:2px solid #0a1033}.adm .watch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.adm .frame{position:relative}.adm .frame span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:clamp(80px,12vw,170px);font-weight:900;font-stretch:125%;pointer-events:none;text-shadow:0 0 30px #000}
+.adm .watch .btns{margin-top:12px}.adm .fields{display:flex;flex-direction:column;gap:14px;align-items:stretch}.adm .fields p{margin:0;order:2}.adm .fields>button{order:3;justify-content:center}.adm label{font-weight:600;font-size:15px}.adm label input{margin-top:5px}
+.adm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;order:1}.adm .one .drop{margin-top:14px}
+@media(max-width:760px){.adm .watch{grid-template-columns:minmax(0,1fr)}.adm .btns button{padding:0 14px}}
