@@ -1,0 +1,113 @@
+"""Clicks through the whole site at phone and desktop size:  npm run build, then  python tests/check.py"""
+import json, os, pathlib, re, signal, subprocess, tempfile, zipfile
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CLIPS = ROOT / "public" / "clips"
+SHOTS = os.environ.get("SHOTS")  # a folder, to keep dashboard screenshots
+
+# A pretend Chromecast that answers slowly, like a real one
+TV = """(() => { let at = 0, t0 = 0, st = 'IDLE', state, sess, ls = {}; const now = () => st === 'PLAYING' ? at + (Date.now() - t0) / 1000 : at; window.TVNOW = now;
+const later = f => setTimeout(f, 350), m = { get playerState() { return st; }, getEstimatedTime: now, play: (q, ok) => later(() => { t0 = Date.now(); st = 'PLAYING'; ok(); }), pause: (q, ok) => later(() => { at = now(); st = 'PAUSED'; ok(); }), seek: (q, ok) => later(() => { at = q.currentTime; t0 = Date.now(); ok(); }) };
+class Any { constructor(a) { this.contentId = a; } }
+window.chrome = Object.assign(window.chrome || {}, { cast: { AutoJoinPolicy: {}, media: { DEFAULT_MEDIA_RECEIVER_APP_ID: 'x', MediaInfo: Any, GenericMediaMetadata: Any, LoadRequest: Any, PlayRequest: Any, PauseRequest: Any, SeekRequest: Any, PlayerState: { IDLE: 'IDLE', PLAYING: 'PLAYING' } } } });
+const ctx = { setOptions() {}, addEventListener: (k, f) => ls[k] = f, getCastState: () => 'NOT_CONNECTED', getCurrentSession: () => sess, requestSession: async () => { sess = { getCastDevice: () => ({ friendlyName: 'Test TV' }), getMediaSession: () => m, loadMedia: q => new Promise(ok => later(() => { at = q.currentTime; t0 = Date.now(); st = q.autoplay ? 'PLAYING' : 'PAUSED'; ok(); })), endSession: () => DROP() }; ls.SS({ sessionState: 'STARTED' }); } };
+window.DROP = () => { st = 'IDLE'; ls.SS({ sessionState: 'ENDED' }); };
+window.cast = { framework: { CastContext: { getInstance: () => ctx }, CastContextEventType: { CAST_STATE_CHANGED: 'CS', SESSION_STATE_CHANGED: 'SS' }, SessionState: { SESSION_STARTED: 'STARTED', SESSION_ENDED: 'ENDED' }, CastState: { NO_DEVICES_AVAILABLE: 'NONE' } } };
+window.__onGCastApiAvailable(true); })();"""
+
+def main():
+    # A throwaway database, so tests never touch real signups
+    server = subprocess.Popen(["node", "tests/server.mjs", "serve"], cwd=ROOT, stdout=subprocess.PIPE, text=True)
+    try:
+        base = next(l.split()[1] for l in server.stdout if l.startswith("READY"))
+        run(base)
+    finally:
+        server.send_signal(signal.SIGTERM)
+
+def run(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        for name, w, h in (("phone", 390, 844), ("desktop", 1280, 800)):
+            errors, sent = [], []
+            def page():
+                g = browser.new_page(viewport={"width": w, "height": h})
+                g.on("pageerror", lambda e: errors.append(str(e)))
+                g.on("request", lambda q: sent.append(json.loads(q.post_data)) if "/api/" in q.url and "/api/event" not in q.url else None)
+                return g
+            def fits(g): assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is wider than the screen"
+            calm = "window.requestAnimationFrame = () => 0"  # skip drawing the black hole
+
+            for who in ("Studying", "Working", "Figuring it out"):
+                g = page(); g.add_init_script(calm); g.goto(base + "/?from=test"); fits(g)
+                g.evaluate("document.getElementById('fall').style.display = 'none'")
+                g.fill("#email", f"{name}-{who.split()[0].lower()}@test.co"); g.check(f'input[value="{who}"]', force=True); g.check("#vol"); g.click("#go")
+                g.wait_for_selector("#f2:not([hidden])"); g.fill("#phone", "98765 43210")
+                if who != "Figuring it out": g.fill("#place", "Somewhere"); g.fill("#field", "IT")
+                if who == "Studying": g.select_option("#year", "4th year")
+                g.check("#h2", force=True); g.click("#more"); g.wait_for_selector("#done:not([hidden])"); g.close()
+            assert len(sent) == 6 and sent[0]["from"] == "test" and sent[1]["help"] == "Design" and sent[0]["id"] == sent[1]["id"]
+            print(name, "signup: ok")
+
+            g = page(); g.add_init_script(calm); g.goto(base + "/"); g.evaluate("document.getElementById('fall').style.display = 'none'")
+            box = g.locator("#pawn circle").first.bounding_box()
+            for _ in range(5): g.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2); g.wait_for_timeout(420)
+            assert "queen" in g.inner_text("#secret"); g.close(); print(name, "secret: ok")
+
+            g = page(); g.goto(base + "/"); g.wait_for_timeout(1500); g.click("#portal", no_wait_after=True)
+            goal = "#join" if w < 720 else ".hero"
+            g.wait_for_function(f"Math.abs(document.querySelector('{goal}').getBoundingClientRect().top) < 3", timeout=40000)
+            g.close(); print(name, "ride: ok")
+
+            g = page(); g.goto(base + "/new-year"); fits(g)
+            for c in json.loads(re.search(r"const CLIPS = (\[.*?\]), QUESTIONS", g.content(), re.S)[1]):
+                if "file" not in c: continue
+                g.click(f'[data-id="{c["id"]}"]'); g.wait_for_function("document.querySelector('#frame video') && document.querySelector('#frame video').src.startsWith('blob:') && document.querySelector('#frame video').readyState > 1")
+                g.click("#try"); g.wait_for_function("document.getElementById('bar').classList.contains('done')", timeout=(c["moment"] - c.get("from", 0) + 20) * 1000, polling=50)
+                assert g.is_visible("#slip") and "wa.me" in g.get_attribute("#ways a", "href")
+                off = g.evaluate("document.querySelector('#frame video').currentTime") - c["moment"]
+                assert abs(off) < .8, f'{c["id"]} is {off:.2f}s off'
+                g.click("#back"); print(name, f'{c["id"]}: ok, {off:+.2f}s from midnight')
+            g.fill("#film", "A film"); g.fill("#scene", "A scene"); g.click("#req"); g.wait_for_function("document.getElementById('got').textContent.startsWith('Got it')")
+            assert sent[-1]["film"] == "A film"; g.close()
+
+            g = page(); g.goto(base + "/new-year/add"); fits(g)
+            g.set_input_files("#file", str(next(CLIPS.glob("*.mp4")))); g.wait_for_function("document.getElementById('v').readyState > 1")
+            g.evaluate("document.getElementById('v').currentTime = 2"); g.wait_for_timeout(800); g.click("#hit")
+            g.fill("#film", "Test film"); g.fill("#scene", "The moment")
+            with g.expect_download() as d: g.click("#save")
+            with tempfile.TemporaryDirectory() as t:
+                d.value.save_as(t + "/s.zip"); z = zipfile.ZipFile(t + "/s.zip"); assert z.testzip() is None
+                assert sorted(z.namelist()) == [f"test-film-the-moment.{e}" for e in ("jpg", "mp4", "yaml")]
+                assert "midnight: 2\n" in z.read("test-film-the-moment.yaml").decode()
+            fits(g); g.close(); print(name, "add your scene: ok")
+
+            g = page(); g.add_init_script("window.TEST_CAST = 1"); g.route("https://www.gstatic.com/**", lambda r: r.fulfill(body=TV, content_type="text/javascript"))
+            g.goto(base + "/new-year"); g.click('[data-id="yjhd"]'); g.wait_for_selector("#cast:not([hidden])"); g.click("#cast"); g.wait_for_function("document.getElementById('tv').textContent.includes('Playing on Test TV')")
+            g.click("#try"); g.wait_for_function("document.getElementById('bar').classList.contains('done')", timeout=30000, polling=50)
+            off = g.evaluate("TVNOW()") - 3
+            assert abs(off) < 1.5 and g.evaluate("document.querySelector('#frame video').paused"), f"TV is {off:.2f}s off"
+            g.click("#try"); g.wait_for_timeout(11500); g.evaluate("DROP()"); g.wait_for_function("!document.querySelector('#frame video').paused")  # TV drops out: carry on here
+            print(name, f"TV: ok, {off:+.2f}s from midnight, and it recovers if the TV drops out")
+
+            g.wait_for_selector("#slip:not([hidden])"); g.click("#go")
+            for v in ("never", "next", "build", "both", "make", "alone"):
+                fits(g); g.click(f'#opts [data-v="{v}"]')
+            assert g.inner_text("#who") == "The Spark" and "stranger uses" in g.inner_text("#says"); fits(g)
+            with g.expect_download() as d: g.click("#story")
+            g.wait_for_timeout(300); assert sent[-1]["scene"] == "yjhd"; g.close(); print(name, "tiny fortune: ok")
+
+            g = page(); g.goto(base + "/contribute"); fits(g); g.click("text=Volunteer"); g.wait_for_url("**volunteer=1**"); assert g.is_checked("#vol"); g.close(); print(name, "contribute: ok")
+
+            g = page(); g.goto(base + "/admin"); g.fill("#password", "wrong"); g.click("text=Open"); g.wait_for_selector("text=That isn't it")
+            g.fill("#password", "a-test-password"); g.click("text=Open"); g.wait_for_selector("text=Volunteers to message"); fits(g)
+            assert f"{name}-studying@test.co" in g.content() and "A film" in g.content()
+            assert "studying@test.co" in g.evaluate("fetch('/admin/export').then(r => r.text())")
+            if SHOTS: g.screenshot(path=f"{SHOTS}/admin-{name}.png", full_page=True)
+            g.click("text=Log out"); g.wait_for_selector("#password"); g.close(); print(name, "dashboard: ok")
+            assert not errors, errors
+        browser.close()
+    print("Everything works")
+
+if __name__ == "__main__":
+    main()

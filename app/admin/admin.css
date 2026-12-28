@@ -1,0 +1,16 @@
+.adm{min-height:100vh;background:#f5ffd6;color:#0a1033;font:16px/1.5 "Mona Sans Variable",system-ui,sans-serif;padding:24px max(4vw,16px) 80px}
+.adm *{box-sizing:border-box}.adm h1,.adm h2{font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1;margin:0}
+.adm h1{font-size:clamp(30px,5vw,56px)}.adm h2{font-size:24px;margin:48px 0 14px}.adm p{margin:8px 0}
+.adm .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.adm .btns{display:flex;gap:10px;flex-wrap:wrap}
+.adm button,.adm .btn{min-height:46px;padding:0 18px;border:0;background:#1f3bff;color:#fff;font:600 16px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.adm button:hover,.adm .btn:hover{background:#0a1033}
+.adm .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-top:32px;padding:22px 0;border-block:2px solid #0a1033}
+.adm .nums b{display:block;font-size:52px;font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:1}
+.adm .days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;height:170px}
+.adm .days div{display:grid;align-content:end;height:100%;text-align:center;font-size:12px}.adm .days i{display:block;background:#1f3bff;min-height:2px}
+.adm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}.adm .cols h2{font-size:19px}
+.adm .bar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:6px 9px;margin-bottom:5px;overflow-wrap:anywhere}.adm .bar i{position:absolute;inset:0 auto 0 0;background:#d4ff3a;z-index:0}.adm .bar span{position:relative}
+.adm .scroll{overflow-x:auto}.adm table{border-collapse:collapse;width:100%;font-size:15px}.adm th,.adm td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid #0a103340;vertical-align:top;white-space:nowrap}.adm td.w{white-space:normal;min-width:220px}
+.adm form.in{display:grid;gap:14px;max-width:360px;margin-top:28px}.adm input{height:50px;padding:0 12px;border:2px solid #0a1033;background:#fff;color:#0a1033;font:18px system-ui;width:100%}
+.adm a{color:inherit}.adm .btn{color:#fff}.adm code{background:#fff;padding:2px 6px}.adm :focus-visible{outline:3px solid #1f3bff;outline-offset:2px}

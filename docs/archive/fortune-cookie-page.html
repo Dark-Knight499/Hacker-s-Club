@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crack open your 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Six taps and a fortune cookie that actually listened. Nothing in it is random.">
+<meta property="og:image" content="__SITE__/fortune.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Crack open your 2027">
+<meta property="og:description" content="Six taps and a fortune cookie that actually listened.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
+<style>
+:root{color-scheme:light;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--pale:#f5ffd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lime);color:var(--navy);font:17px/1.5 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+h1,h2{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}h1:focus,h2:focus{outline:none}
+button,.btn{min-height:54px;padding:0 24px;border:0;background:var(--blue);color:#fff;font:600 18px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{background:var(--navy)}
+.home{display:inline-block;padding:12px 0;color:inherit;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:20px}
+.top{min-height:100vh;min-height:100svh;padding:18px max(4vw,18px) 40px;display:grid;grid-template-rows:auto 1fr}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center;max-width:1240px;width:100%;margin:auto}
+.play h1{font-size:clamp(40px,6.6vw,96px)}.play h2{font-size:clamp(30px,4vw,56px)}
+.play p{margin:18px 0 26px;font-size:clamp(17px,1.6vw,20px);max-width:32em}
+.opts{display:grid;gap:10px;margin-top:26px}.opts button{justify-content:flex-start;text-align:left;width:100%;min-height:60px;padding:10px 20px;background:#fff;color:var(--navy);line-height:1.25}.opts button:hover{background:var(--navy);color:#fff}
+.step{font-weight:600;margin-bottom:12px}
+.cracked{min-height:0!important}.keep{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:15px;max-width:34em;cursor:pointer}.keep input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+#cookie{width:100%;height:auto;overflow:visible}
+#cookie g.half{transition:transform .7s cubic-bezier(.2,1.3,.4,1)}#cookie.open .l{transform:translate(-34px,14px) rotate(-14deg)}#cookie.open .r{transform:translate(34px,14px) rotate(14deg)}
+#cookie .half{transform-box:fill-box;transform-origin:50% 100%}
+#cookie .crack{stroke:var(--navy);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:0;transition:opacity .15s}#cookie .crack.on{opacity:1}#cookie.open .crack{opacity:0}
+#cookie .slip{opacity:0;transform:scaleX(.1);transform-box:fill-box;transform-origin:50% 50%;transition:transform .6s .25s cubic-bezier(.2,1.2,.4,1),opacity .1s .25s}#cookie.open .slip{opacity:1;transform:none}
+#cookie.bump{animation:bump .3s}@keyframes bump{40%{transform:rotate(-3deg) scale(1.04)}}
+.fate{background:var(--navy);color:#fff;padding:clamp(48px,7vw,100px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.fate h1{font-size:clamp(46px,10vw,150px);color:var(--lime)}.fate .sub{font-size:clamp(20px,2.2vw,28px);margin-top:14px;max-width:26em}
+.paper{margin-top:clamp(30px,4vw,56px);padding:clamp(24px,4vw,54px);background:var(--pale);color:var(--navy);transform:rotate(-1deg)}
+.paper p{font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.1;font-size:clamp(27px,4vw,54px);text-wrap:balance}.paper p+p{color:var(--blue);margin-top:.35em}
+.plan{background:var(--blue);color:#fff;padding:clamp(44px,6vw,88px) max(5vw,18px)}.plan h2{font-size:clamp(24px,2.6vw,36px)}
+.plan .in>p{font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.12;font-size:clamp(26px,3.7vw,48px);margin-top:18px;max-width:22em;text-wrap:balance}.plan .in>p+p{color:var(--lime);margin-top:.25em}.plan .in>p.s{font-weight:400;font-stretch:100%;letter-spacing:0;line-height:1.5;font-size:17px;color:#fff;margin-top:22px;max-width:36em}
+.whyy{background:var(--pale);padding:clamp(44px,6vw,88px) max(5vw,18px)}.whyy h2{font-size:clamp(30px,4.4vw,60px)}
+.whyy ul{list-style:none;margin:28px 0 0;padding:0}.whyy li{padding:18px 0;border-top:2px solid var(--navy);font-size:clamp(18px,1.7vw,22px);max-width:none}.whyy li span{display:block;max-width:42em}.whyy .s{font-size:15px;margin-top:22px;max-width:44em}
+.pass{background:var(--lime);padding:clamp(44px,6vw,88px) max(5vw,18px)}.pass .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,6vw,90px);align-items:center}.pass h2{font-size:clamp(34px,5.6vw,80px)}.pass p{margin:16px 0 22px;max-width:32em}
+.pass canvas{border:4px solid var(--navy);width:100%;height:auto;display:block}
+.share{display:flex;flex-wrap:wrap;gap:8px}.share a,.share button{min-height:50px;padding:0 18px;background:#fff;color:var(--navy);font-weight:600;font-size:17px;text-decoration:none;display:inline-flex;align-items:center}.share a:hover,.share button:hover{background:var(--navy);color:#fff}
+.rowb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dark{background:var(--navy)}.dark:hover{background:var(--blue)}
+.note:empty{display:none}
+@media(max-width:760px){.play,.pass .in{grid-template-columns:minmax(0,1fr)}.play{align-content:start;margin:0;gap:14px}.play #cookie{max-width:330px;margin:0 auto;display:block}.play .art{order:-1}.asking #cookie{max-width:190px}.pass canvas{max-width:340px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="top" id="top">
+  <a class="home" href="/new-year">Hackers Club</a>
+  <div class="play">
+    <div id="start">
+      <h1>Crack open your 2027.</h1>
+      <p>Six taps. The cookie listens to what you pick and where you hesitate, then writes your fortune from that. Tap the same things and you'll get the same fortune.</p>
+      <button id="go">Start cracking</button>
+      <label class="keep" for="anon"><input type="checkbox" id="anon" checked><span>Add my taps to the crowd, without my name. It helps us see what people like us are carrying into 2027.</span></label>
+    </div>
+    <div id="ask" hidden>
+      <p class="step" id="step" style="margin:0 0 12px"></p>
+      <h2 id="q" tabindex="-1"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="art">
+      <svg id="cookie" viewBox="10 20 580 310" role="img" aria-label="A fortune cookie that cracks a little more with every answer">
+        <ellipse cx="300" cy="306" rx="220" ry="16" fill="#0a1033" opacity=".18"/>
+        <g class="half l"><path d="M300 60C170 40 40 130 52 236C60 290 130 292 180 256C228 222 266 204 300 204L288 166L312 130L284 96Z" fill="#1f3bff"/><path d="M300 204C266 204 228 222 180 256C130 292 60 290 52 236C84 252 132 230 172 196C212 166 262 166 293 182Z" fill="#1226b8"/><path d="M92 168C112 116 170 88 232 88" fill="none" stroke="#8fa2ff" stroke-width="13" stroke-linecap="round"/></g>
+        <g class="half r"><path d="M300 60C430 40 560 130 548 236C540 290 470 292 420 256C372 222 334 204 300 204L288 166L312 130L284 96Z" fill="#1f3bff"/><path d="M300 204C334 204 372 222 420 256C470 292 540 290 548 236C516 252 468 230 428 196C388 166 338 166 293 182Z" fill="#1226b8"/><path d="M300 60C344 92 350 140 318 176L293 182L288 166L312 130L284 96Z" fill="#1226b8"/><path d="M392 92C440 100 480 122 504 158" fill="none" stroke="#8fa2ff" stroke-width="11" stroke-linecap="round"/></g>
+        <path class="crack" d="M300 60L284 96"/><path class="crack" d="M284 96L312 130"/><path class="crack" d="M312 130L288 166L300 204"/><path class="crack" d="M284 96L248 108L226 96"/><path class="crack" d="M312 130L352 142L372 128L404 144"/>
+        <g class="slip"><rect x="112" y="136" width="376" height="92" fill="#fff"/><rect x="112" y="216" width="376" height="12" fill="#cfd8ff"/><text x="300" y="194" text-anchor="middle" font-family="Mona Sans Variable,system-ui" font-weight="900" font-size="46" letter-spacing="-1.5" fill="#0a1033">It heard you.</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<div id="result" hidden>
+  <section class="fate"><div class="in"><h1 id="type" tabindex="-1"></h1><p class="sub" id="line"></p><div class="paper"><p id="f1"></p><p id="f2"></p></div></div></section>
+  <section class="plan"><div class="in"><h2>Your one rule for 2027</h2><p id="p1"></p><p id="p2"></p><p class="s">Rules shaped like "if this happens, then I'll do that" tend to stick better than plain resolutions. Screenshot this one.</p></div></section>
+  <section class="whyy"><div class="in"><h2>Why you got this</h2><ul id="why"></ul><p class="s">This borrows real ideas from psychology, but six taps can't measure a person. Take it as a nudge, not a test result.</p></div></section>
+  <section class="pass"><div class="in"><div><h2>Now crack a friend's.</h2><p>Compare fortunes. If you got the same one, you'll know why.</p><div class="share" id="ways"></div><div class="rowb"><button id="story" class="dark">Save my story card</button><button id="again" class="dark">Start over</button><a class="btn" href="/?from=cookie#join">Find your people</a></div><p class="note" id="note" role="status" style="margin:14px 0 0"></p></div><canvas id="card" width="1080" height="1920" role="img" aria-label="Your fortune as a story card"></canvas></div></section>
+</div>
+</main>
+<script>const QUESTIONS = __QUESTIONS__, READINGS = __READINGS__, FILMS = __FILMS__;</script>
+<script>
+{
+  const $ = id => document.getElementById(id), setup = false, q = new URLSearchParams(location.search);
+  let scene = q.get("scene") || ""; try { scene = scene || localStorage.getItem("scene") || ""; } catch {}
+  if (!Object.hasOwn(FILMS, scene)) scene = "";
+  const now = scene ? { id: scene } : null;
+  // Counts taps, never people: no name, no id. Skipped if the browser asks not to be tracked.
+  const count = (kind, detail = "") => { if (navigator.globalPrivacyControl || setup) return; fetch("/api/event", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, scene: now ? now.id : "", detail }) }).catch(() => {}); };
+  function sharing(box, text, url) {
+    const t = encodeURIComponent(text), u = encodeURIComponent(url), via = from => encodeURIComponent(url + (url.includes("?") ? "&" : "?") + "from=" + from);
+    box.textContent = "";
+    for (const [name, href] of [["WhatsApp", `https://wa.me/?text=${t}%20${via("whatsapp")}`], ["X", `https://x.com/intent/post?text=${t}&url=${via("x")}`], ["Telegram", `https://t.me/share/url?url=${via("telegram")}&text=${t}`]]) {
+      const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; a.addEventListener("click", () => count("share", name)); box.append(a);
+    }
+    const copy = document.createElement("button"); copy.type = "button"; copy.textContent = "Copy link"; box.append(copy);
+    copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy link", 2000); count("share", "Copy link"); } catch { copy.textContent = "Couldn't copy"; } });
+    if (navigator.share) { const more = document.createElement("button"); more.type = "button"; more.textContent = "More"; box.append(more); more.addEventListener("click", () => { count("share", "More"); navigator.share({ text, url }).catch(() => {}); }); }
+  }
+  let at = 0, answers = {}, times = {}, since = 0, began = 0;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function show() {
+    const x = QUESTIONS[at];
+    $("step").textContent = `${at + 1} of ${QUESTIONS.length}`; $("q").textContent = x.ask; $("opts").textContent = "";
+    for (const [k, label] of Object.entries(x.options)) {
+      const b = document.createElement("button"); b.textContent = label; b.dataset.v = k;
+      b.addEventListener("click", () => pick(x.key, k)); $("opts").append(b);
+    }
+    since = performance.now(); $("q").focus({ preventScroll: true });
+  }
+  function pick(key, value) {
+    answers[key] = value; times[key] = (performance.now() - since) / 1000;
+    const c = $("cookie"); c.classList.remove("bump"); void c.getBoundingClientRect(); c.classList.add("bump");
+    const lines = document.querySelectorAll(".crack"); if (lines[at]) lines[at].classList.add("on");
+    if (++at < QUESTIONS.length) return show();
+    c.classList.add("open"); $("opts").textContent = ""; $("step").textContent = ""; $("q").textContent = "There it goes.";
+    finish();
+  }
+
+  // The longest pause counts only if it clearly stands out from the others.
+  function pause() {
+    const all = Object.entries(times).sort((a, b) => b[1] - a[1]), mid = all[Math.floor(all.length / 2)][1];
+    return all[0][1] > 4 && all[0][1] < 120 && all[0][1] > mid * 1.6 ? all[0] : null;
+  }
+  async function finish() {
+    const a = answers, R = READINGS, slow = pause(), [type, line] = R.type[`${a.idea}-${a.sting}`];
+    $("type").textContent = type; $("line").textContent = line; $("f1").textContent = R.goal[a.goal]; $("f2").textContent = R.block[a.block];
+    [$("p1").textContent, $("p2").textContent] = R.plan[a.block];
+    const why = [R.sting[a.sting], R.control[a.control], R.head[a.head]];
+    if (slow) why.unshift(`You took ${Math.round(slow[1])} seconds on "${QUESTIONS.find(x => x.key === slow[0]).ask.replace(/\.+$/, "")}", longer than on anything else. That might be the one worth thinking about.`);
+    if (scene) why.push(`You picked ${FILMS[scene]} for midnight. Watch it again with this in mind.`);
+    const row = text => { const li = document.createElement("li"), s = document.createElement("span"); s.textContent = text; li.append(s); $("why").append(li); };
+    $("why").textContent = ""; why.forEach(row);
+    sharing($("ways"), `I'm ${type} in 2027. "${R.goal[a.goal]}" What did your cookie say?`, location.origin + "/new-year/fortune");
+    card(type, R.goal[a.goal], R.block[a.block]);
+    count("cookie");
+    if ($("anon").checked && !navigator.globalPrivacyControl) {
+      fetch("/api/fortune", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers: a, scene, slowest: slow ? slow[0] : "", seconds: (performance.now() - began) / 1000, hour: new Date().getHours(), from: q.get("from") || "" }) })
+        .then(r => r.json()).then(r => { if (r.crowd) row(`${r.crowd}% of people here said the same thing gets in their way: "${QUESTIONS.find(x => x.key === "block").options[a.block].toLowerCase()}". You're not the only one.`); }).catch(() => {});
+    }
+    await new Promise(ok => setTimeout(ok, calm ? 300 : 1900));
+    $("result").hidden = false; $("top").classList.add("cracked"); $("type").focus({ preventScroll: true }); document.querySelector(".fate").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }
+
+  async function card(type, one, two) {
+    try { await Promise.all([document.fonts.load('900 60px "Mona Sans Variable"'), document.fonts.load('700 46px "Mona Sans Variable"')]); } catch {}
+    const c = $("card").getContext("2d"), W = 1080, face = (w, px) => c.font = `${w} ${px}px "Mona Sans Variable","Mona Sans","Arial Black",sans-serif`;
+    if ("fontStretch" in c) c.fontStretch = "expanded"; if ("letterSpacing" in c) c.letterSpacing = "-3px";
+    const wrap = (t, w) => { const out = []; let l = ""; for (const x of t.split(" ")) if (l && c.measureText(l + " " + x).width > w) { out.push(l); l = x; } else l = l ? l + " " + x : x; return [...out, l]; };
+    c.fillStyle = "#d4ff3a"; c.fillRect(0, 0, W, 1920); c.textAlign = "left";
+    c.fillStyle = "#0a1033"; face(700, 48); c.fillText("In 2027, I'm", 80, 190);
+    let px = 190, lines; do { face(900, px); lines = wrap(type, 920); px -= 6; } while (lines.some(l => c.measureText(l).width > 920) || lines.length > 2);
+    lines.forEach((l, i) => c.fillText(l, 76, 210 + (px + 6) * (i + .82)));
+    // cookie halves with the slip between them
+    const P = d => new Path2D(d), half = (x, y, r, d, s) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(1.5, 1.5); c.translate(-300, -160); c.fillStyle = "#1f3bff"; c.fill(P(d)); c.fillStyle = "#1226b8"; c.fill(P(s)); c.restore(); };
+    half(470, 840, -.24, "M300 60C170 40 40 130 52 236C60 290 130 292 180 256C228 222 266 204 300 204L288 166L312 130L284 96Z", "M300 204C266 204 228 222 180 256C130 292 60 290 52 236C84 252 132 230 172 196C212 166 262 166 293 182Z");
+    half(610, 840, .24, "M300 60C430 40 560 130 548 236C540 290 470 292 420 256C372 222 334 204 300 204L288 166L312 130L284 96Z", "M300 204C334 204 372 222 420 256C470 292 540 290 548 236C516 252 468 230 428 196C388 166 338 166 293 182Z");
+    c.save(); c.translate(540, 1270); c.rotate(-.035); c.fillStyle = "#0a103322"; c.fillRect(-452, -276, 930, 590); c.fillStyle = "#fff"; c.fillRect(-465, -295, 930, 590);
+    if ("letterSpacing" in c) c.letterSpacing = "-2px"; px = 66; let a, b; do { face(800, px); a = wrap(one, 820); b = wrap(two, 820); px -= 2; } while ((a.length + b.length) * (px + 10) + 30 > 510);
+    let y = -((a.length + b.length) * (px + 10) + 30) / 2 + px * .85; c.fillStyle = "#0a1033"; for (const l of a) { c.fillText(l, -410, y); y += px + 10; } y += 30; c.fillStyle = "#1f3bff"; for (const l of b) { c.fillText(l, -410, y); y += px + 10; }
+    c.restore(); c.fillStyle = "#0a1033"; c.textAlign = "center"; face(900, 60); c.fillText("Hackers Club", 540, 1740);
+    if ("letterSpacing" in c) c.letterSpacing = "0px"; face(600, 34); c.fillText(location.host + "/new-year/fortune", 540, 1800);
+  }
+  $("story").addEventListener("click", () => $("card").toBlob(async blob => {
+    const file = new File([blob], "my-2027.png", { type: "image/png" }); count("share", "Story card");
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("note").textContent = "Saved. Put it on your Instagram story.";
+  }));
+  $("go").addEventListener("click", () => { began = performance.now(); $("start").hidden = true; $("ask").hidden = false; $("top").classList.add("asking"); show(); });
+  $("again").addEventListener("click", () => {
+    at = 0; answers = {}; times = {}; $("result").hidden = true; $("cookie").classList.remove("open"); document.querySelectorAll(".crack").forEach(x => x.classList.remove("on"));
+    $("start").hidden = false; $("ask").hidden = true; $("top").classList.remove("asking", "cracked"); $("note").textContent = ""; scrollTo(0, 0); $("go").focus();
+  });
+}
+</script>
+</body>
+</html>

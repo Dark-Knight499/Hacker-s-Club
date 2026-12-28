@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start the new year with your favourite moment</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a scene or a song. We'll tell you the exact second to press play so it lands at midnight.">
+<meta property="og:title" content="Start the new year with your favourite moment">
+<meta property="og:description" content="Pick a scene or a song. Get the exact second to press play so it lands at midnight.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
+<style>
+:root{color-scheme:dark;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--pale:#f5ffd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:#fff;font:17px/1.5 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2,.time{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.page{max-width:1240px;margin:auto;padding:20px max(4vw,18px) 56px}
+.home{display:inline-block;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,88px);align-items:start;margin-top:clamp(12px,3vw,36px)}
+h1{font-size:clamp(38px,5.7vw,76px)}
+.lead{font-size:clamp(18px,1.6vw,21px);margin:18px 0 30px;max-width:34em}
+form{display:grid;gap:20px}
+label,legend{font-weight:600;padding:0}fieldset{border:0;margin:0;padding:0}
+input{display:block;width:100%;height:54px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;color:#fff;font:400 19px "Mona Sans Variable",system-ui,sans-serif;padding:0 2px}
+input:focus{outline:none;border-bottom-color:var(--lime);box-shadow:0 2px 0 var(--lime)}
+input::placeholder{color:#ffffff8c}
+.hms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:380px}.hms label{font-weight:400;font-size:15px}
+.hms input{font-size:26px;font-weight:700}
+.out{margin-top:34px;padding:22px 24px 26px;background:var(--lime);color:var(--navy)}
+.time{font-size:clamp(44px,7.4vw,96px);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.out p{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+button,.btn{min-height:54px;padding:0 24px;border:0;background:var(--blue);color:#fff;font:600 17px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{background:#fff;color:var(--navy)}
+.line{background:none;box-shadow:inset 0 0 0 2px #fff}
+canvas{display:block;width:100%;height:auto;max-width:400px;margin-inline:auto}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-top:24px;background:#000}
+.note{min-height:1.5em;margin-top:10px}
+.club{background:var(--lime);color:var(--navy);padding:clamp(48px,7vw,96px) max(5vw,18px);text-align:center}
+.club h2{font-size:clamp(36px,6.6vw,92px)}.club p{margin:18px auto 26px;max-width:32em}.club .btn{background:var(--navy);color:#fff}.club .btn:hover{background:var(--blue)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="home" href="../index.html?from=newyear">Hackers Club</a>
+  <div class="cols">
+    <section>
+      <h1>Start <span class="yr">the new year</span> with your favourite moment.</h1>
+      <p class="lead" id="lead">That scene. That drop. That one line. Tell us when it happens and we'll tell you the exact second to press play, so it lands at midnight.</p>
+      <form id="f">
+        <label for="what">What's the moment?
+          <input id="what" maxlength="60" autocomplete="off" placeholder="The train scene, Yeh Jawaani Hai Deewani"></label>
+        <fieldset><legend>How far in does it happen?</legend>
+          <div class="hms">
+            <label for="h">Hours<input id="h" inputmode="numeric" maxlength="1" value="0"></label>
+            <label for="m">Minutes<input id="m" inputmode="numeric" maxlength="2" value="1"></label>
+            <label for="s">Seconds<input id="s" inputmode="numeric" maxlength="2" value="05"></label>
+          </div></fieldset>
+        <label for="yt">YouTube link, if there is one. A link copied at the right second fills in the time.
+          <input id="yt" type="url" autocomplete="off" placeholder="youtu.be/..."></label>
+      </form>
+      <div class="out" aria-live="polite">
+        <p id="say">On 31 December, press play at</p>
+        <div class="time" id="time">11:58:55 pm</div>
+        <p id="sub"></p>
+      </div>
+      <iframe id="clip" hidden title="Your moment on YouTube" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+    <section>
+      <canvas id="card" width="1080" height="1920" role="img" aria-label="Your card to share, with the moment and the time to press play"></canvas>
+      <div class="row" style="justify-content:center">
+        <button id="share">Share my card</button><button id="copy" class="line">Copy link</button>
+      </div>
+      <p class="note" id="note" role="status" style="text-align:center"></p>
+    </section>
+  </div>
+</main>
+<section class="club">
+  <h2>Home for the outliers.</h2>
+  <p>This was made by Hackers Club, where people bring crazy ideas and leave with the people to build them.</p>
+  <a class="btn" href="../index.html?from=newyear#join">Come join us</a>
+</section>
+<script>
+{
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, "0");
+  const num = (id, max) => Math.min(max, Math.max(0, parseInt($(id).value, 10) || 0));
+  const secs = () => num("h", 9) * 3600 + num("m", 59) * 60 + num("s", 59);
+  const fill = t => { $("h").value = Math.floor(t / 3600); $("m").value = Math.floor(t % 3600 / 60); $("s").value = pad(t % 60); };
+  const length = t => (t >= 3600 ? Math.floor(t / 3600) + ":" + pad(Math.floor(t % 3600 / 60)) : Math.floor(t / 60)) + ":" + pad(t % 60);
+  const clock = d => (d.getHours() % 12 || 12) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (d.getHours() < 12 ? " am" : " pm");
+  const midnight = () => new Date(new Date().getFullYear() + 1, 0, 1); // in the visitor's own time zone
+  const year = () => midnight().getFullYear();
+  let shown = "", timer = 0;
+
+  function video(link) {
+    try {
+      const u = new URL(link), host = u.hostname.replace(/^(www|m|music)\./, "");
+      const id = host === "youtu.be" ? u.pathname.slice(1) : host === "youtube.com" ? u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/) || [])[1] : "";
+      if (!/^[\w-]{11}$/.test(id || "")) return null;
+      const t = (u.searchParams.get("t") || u.searchParams.get("start") || "").match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+      return { id, t: t ? (+t[1] || 0) * 3600 + (+t[2] || 0) * 60 + (+t[3] || 0) : 0 };
+    } catch { return null; }
+  }
+
+  function plan() {
+    const t = secs(), left = Math.round((midnight() - Date.now()) / 1000);
+    if (t > left) { // not enough time to watch from the start any more
+      return { say: "Press play right now, from", time: length(t - left), sub: "There isn't time to start from the beginning, so skip ahead." };
+    }
+    const at = new Date(midnight() - t * 1000);
+    return { say: at.getMonth() === 11 ? `On ${at.getDate()} December, press play at` : "Press play at", time: clock(at), sub: `Your moment lands at midnight, ${length(t)} in.` };
+  }
+
+  function wrap(c, text, width) {
+    const lines = []; let line = "";
+    for (const word of text.split(/\s+/)) {
+      if (line && c.measureText(line + " " + word).width > width) { lines.push(line); line = word; } else line = line ? line + " " + word : word;
+    }
+    return lines.concat(line);
+  }
+
+  function card(p) {
+    const c = $("card").getContext("2d"), W = 1080, H = 1920;
+    const face = (w, px) => { c.font = `${w} ${px}px "Mona Sans Variable","Mona Sans","Arial Black",sans-serif`; };
+    if ("fontStretch" in c) c.fontStretch = "expanded";
+    if ("letterSpacing" in c) c.letterSpacing = "-3px";
+    c.textAlign = "left";
+    c.fillStyle = "#050820"; c.fillRect(0, 0, W, H);
+    // The new year coming up over the horizon.
+    const x = W / 2, y = 2500, r = 1120;
+    let g = c.createRadialGradient(x, y, r - 10, x, y, r + 620);
+    g.addColorStop(0, "#d4ff3a"); g.addColorStop(.05, "#6f9dff"); g.addColorStop(.22, "#1f3bff"); g.addColorStop(.6, "#0a1566"); g.addColorStop(1, "#05082000");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#0a1033"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    c.strokeStyle = "#f5ffd6"; c.lineWidth = 9; c.stroke();
+    c.fillStyle = "#fff"; face(700, 46); c.fillText(`I'm starting ${year()} with`, 80, 190);
+    const text = $("what").value.trim() || "My favourite moment";
+    let px = 128, lines;
+    do { face(900, px); lines = wrap(c, text, W - 160); px -= 6; } while (px > 52 && (lines.length * px > 560 || lines.some(l => c.measureText(l).width > W - 160)));
+    c.fillStyle = "#d4ff3a"; lines.forEach((l, i) => c.fillText(l, 80, 310 + px * .35 + i * (px + 8)));
+    c.fillStyle = "#fff"; face(700, 46); c.fillText(p.say.replace(/^On \d+ December, p/, "P"), 80, 1040);
+    px = 190; do { face(900, px); px -= 4; } while (c.measureText(p.time).width > W - 160);
+    c.fillText(p.time, 80, 1040 + px + 14);
+    c.textAlign = "center"; face(900, 60); c.fillText("Hackers Club", x, 1660);
+    if ("letterSpacing" in c) c.letterSpacing = "0px";
+    face(500, 36); c.fillText(/^http/.test(location.protocol) ? location.host + location.pathname.replace(/\/(index\.html)?$/, "") : "Find your press-play time", x, 1722);
+  }
+
+  function draw() {
+    const p = plan(), key = JSON.stringify([p, $("what").value]);
+    if (key === shown) return;
+    shown = key;
+    $("say").textContent = p.say; $("time").textContent = p.time; $("sub").textContent = p.sub;
+    document.querySelector(".yr").textContent = year();
+    card(p);
+  }
+
+  function clip(jump) {
+    const v = video($("yt").value.trim());
+    if (v && v.t && jump) fill(v.t);
+    $("clip").hidden = !v;
+    if (v) { const src = `https://www.youtube-nocookie.com/embed/${v.id}?start=${Math.max(0, secs() - 5)}`; if ($("clip").src !== src) $("clip").src = src; }
+    else $("clip").removeAttribute("src");
+  }
+
+  $("f").addEventListener("submit", e => e.preventDefault());
+  $("f").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => clip(e.target.id === "yt"), 600); if (e.target.id === "yt") { const v = video(e.target.value.trim()); if (v && v.t) fill(v.t); } draw(); });
+
+  function link() {
+    const q = new URLSearchParams({ t: secs() });
+    if ($("what").value.trim()) q.set("m", $("what").value.trim());
+    const v = video($("yt").value.trim()); if (v) q.set("v", v.id);
+    return location.href.split(/[?#]/)[0] + "?" + q;
+  }
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link()); $("note").textContent = "Link copied. Send it to whoever you'll be watching with."; }
+    catch { $("note").textContent = "Couldn't copy it. Share the card instead."; }
+  });
+  $("share").addEventListener("click", () => $("card").toBlob(async blob => {
+    const file = new File([blob], `start-${year()}.png`, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("note").textContent = "Card saved. Put it on your story.";
+  }));
+
+  // Opened from a friend's link
+  const q = new URLSearchParams(location.search);
+  if (/^\d{1,5}$/.test(q.get("t") || "")) {
+    fill(Math.min(+q.get("t"), 35999));
+    $("what").value = (q.get("m") || "").slice(0, 60);
+    if (/^[\w-]{11}$/.test(q.get("v") || "")) $("yt").value = "https://youtu.be/" + q.get("v");
+    $("lead").textContent = "A friend picked this one. Press play together, or change it to your own.";
+    clip(false);
+  }
+  draw(); setInterval(draw, 1000);
+  if (document.fonts) Promise.all([document.fonts.load('900 60px "Mona Sans Variable"'), document.fonts.load('700 46px "Mona Sans Variable"')]).then(() => { shown = ""; draw(); }).catch(() => {});
+}
+</script>
+</body>
+</html>

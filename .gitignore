@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+
+# Founder notes and conversation history stay on this computer
+docs/private/
+
+__pycache__/
+_to_delete/

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hackers Club</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="We show what's possible with tech. Games, live demos and tech talk with people a few steps ahead.">
+<meta property="og:image" content="__SITE__/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Hackers Club">
+<meta property="og:description" content="We show what's possible with tech.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
+<style>
+:root{color-scheme:light;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--pale:#f5ffd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lime);color:var(--navy);font:17px/1.55 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Mona Sans Variable","Mona Sans","Arial Black",system-ui,sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(32px,4.8vw,60px)}
+a{color:inherit}
+.band{padding:clamp(48px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.fall{height:340svh;background:#01030d;color:#fff}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 50%,#000 0 17%,#d4ff3a 18%,#1f3bff 24%,#0a1033 42%,#01030d 66%)}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stick::after{content:"";position:absolute;inset:0;background:linear-gradient(#01030dd9,#01030d00 34%,#01030d00 60%,#01030df2)}
+.stick>div,.stick h1{position:absolute;z-index:2;left:max(4vw,18px);right:max(4vw,18px)}
+.stick h1{top:max(3.2vw,20px);font-size:min(10.6vw,24svh);font-weight:900;line-height:.84;letter-spacing:-.045em;text-align:center;will-change:transform,opacity}
+.pitch{bottom:max(3.2vw,24px);display:flex;justify-content:space-between;align-items:end;gap:28px}
+.pitch p{font:800 clamp(25px,3.5vw,50px)/1.02 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;font-stretch:120%;letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.pitch a{flex:none;display:flex;align-items:center;gap:16px;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.pitch svg{width:88px;height:88px;fill:none;stroke:var(--lime);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pitch .spin{stroke-width:3;stroke-dasharray:150 34 58 34;transform-origin:50% 50%;animation:spin 7s linear infinite}.pitch .hole{fill:var(--lime);stroke:none;transition:transform .3s;transform-origin:50% 50%}
+.pitch path{stroke:var(--navy);stroke-width:6;animation:nudge 1.8s ease-in-out infinite}.pitch a:hover .hole{transform:scale(1.16)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes nudge{50%{transform:translateY(6px)}}
+.stick .cross{top:50%;transform:translateY(-50%);text-align:center;opacity:0;pointer-events:none;font:900 clamp(34px,7.6vw,116px)/.94 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;font-stretch:125%;letter-spacing:-.05em;text-wrap:balance}
+.stick .other{inset:0;z-index:3;background:var(--lime);clip-path:circle(0 at 50% 50%);pointer-events:none}
+@media(max-width:720px){.stick h1{font-size:18.2vw;text-align:left}.stick h1 span{display:block}.pitch{flex-direction:column;align-items:stretch;gap:20px}.pitch a{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.fall{height:auto}.stick{position:relative}}
+</style>
+<header class="fall" id="fall"><div class="stick">
+  <canvas id="hole" aria-hidden="true"></canvas>
+  <h1 id="name"><span>Hackers</span> <span>Club</span></h1>
+  <div class="pitch" id="pitch"><p>We show what's possible with tech.</p><a href="#join" id="portal"><span>Scroll to cross over</span><svg viewBox="0 0 96 96" aria-hidden="true"><circle class="spin" cx="48" cy="48" r="44"/><circle cx="48" cy="48" r="34" class="hole"/><path d="M48 32V63M35 51L48 64L61 51"/></svg></a></div>
+  <div class="cross" id="cross">Most people stop at the horizon.</div>
+  <div class="other" id="other"></div>
+</div></header>
+
+<style>
+.hero{position:relative;padding:clamp(24px,5vw,64px) max(5vw,18px) 0;overflow:hidden}
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.art{position:relative;align-self:stretch;min-height:clamp(340px,56vw,690px);margin-left:calc(-1*max(5vw,18px))}
+.floor{position:absolute;z-index:0;isolation:isolate;contain:paint;inset:auto 0 0 0;height:34%;overflow:hidden}
+.floor i{position:absolute;left:-60%;right:-60%;top:0;height:190%;transform-origin:50% 0;transform:perspective(520px) rotateX(64deg);background:conic-gradient(var(--navy) 25%,var(--pale) 0 50%,var(--navy) 0 75%,var(--pale) 0) 50% 0/190px 190px}
+.art svg{position:absolute;z-index:1;will-change:transform;left:50%;bottom:4%;height:97%;transform:translateX(-50%);max-width:none}
+.join{padding:clamp(20px,3vw,40px) 0 clamp(36px,5vw,72px)}
+.join h2{font-size:clamp(32px,3.5vw,48px)}
+#one p{margin:16px 0 28px;max-width:34em}
+form{display:grid;gap:16px}
+label{display:grid;gap:4px;font-weight:600}
+label span{font-weight:400}
+input,select{width:100%;height:52px;border:0;border-bottom:2px solid var(--navy);border-radius:0;background:transparent;color:inherit;font:400 18px "Mona Sans Variable","Mona Sans",system-ui,sans-serif;padding:0 2px}
+input::placeholder{color:#0a1033a8}
+select option{color:#0a1033;background:#fff}
+button{min-height:56px;border:0;background:var(--blue);color:#fff;font:600 18px "Mona Sans Variable","Mona Sans",system-ui,sans-serif;padding:0 28px;cursor:pointer;transition:background .2s,color .2s}
+button:hover{background:var(--navy)}button[disabled]{opacity:.6;cursor:wait}
+.small{font-size:14px}
+.trap{position:absolute;left:-9999px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;margin-bottom:10px}
+.l{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{position:relative;display:block}
+.chips input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 17px;border:2px solid var(--navy);font-weight:600}
+.chips input:checked+span{background:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.tick{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.tick input{flex:none;width:24px;height:24px;accent-color:var(--blue)}
+#pawn{overflow:visible;pointer-events:none}#piece{pointer-events:auto;transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+#crown{opacity:0;transform:translateY(-260px);transition:transform .7s .35s cubic-bezier(.3,1.5,.5,1),opacity .2s .35s}
+.queen #piece{transform:scale(.88)}.queen #crown{opacity:1;transform:none}
+#piece.hop{animation:hop .38s ease-out}@keyframes hop{40%{transform:translateY(-9%) rotate(var(--t,3deg))}}
+.secret{position:absolute;z-index:2;left:max(5vw,18px);right:18px;bottom:16px;padding:14px 18px;background:#fff;color:var(--navy);border:3px solid var(--navy);font-weight:600;max-width:30em}.secret:empty{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+[hidden]{display:none!important}
+.msg:empty{display:none}.msg{font-weight:600}
+@media(max-width:720px){.spread{grid-template-columns:minmax(0,1fr);gap:0}.art{min-height:0;height:88vw;max-height:52vh;margin-right:calc(-1*max(5vw,18px))}.floor{right:0}}
+</style>
+<section class="hero">
+  <div class="spread">
+    <div class="art">
+      <div class="floor"><i></i></div>
+      <svg id="pawn" viewBox="0 0 600 700" role="img" aria-label="A giant red chess pawn wearing a gaming headset">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4d6bff"/><stop offset=".5" stop-color="#1f3bff"/><stop offset="1" stop-color="#0c1a9e"/></linearGradient>
+          <linearGradient id="c" x1="0" x2="1"><stop offset="0" stop-color="#0a1033"/><stop offset="1" stop-color="#0a1033"/></linearGradient>
+        </defs>
+        <ellipse cx="350" cy="655" rx="230" ry="34" fill="#0a1033" opacity=".55"/>
+        <g id="piece">
+        <path d="M120 612Q120 570 170 556L430 556Q480 570 480 612L480 634Q480 672 300 672Q120 672 120 634Z" fill="url(#g)"/>
+        <ellipse cx="300" cy="560" rx="142" ry="25" fill="#7c93ff"/>
+        <path d="M244 292Q250 440 178 548Q300 590 422 548Q350 440 356 292Z" fill="url(#g)"/>
+        <path d="M322 300Q322 450 378 560Q402 556 422 548Q350 440 356 292Z" fill="#081266" opacity=".45"/>
+        <path d="M262 312Q264 430 214 528" fill="none" stroke="#b9c5ff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M196 288Q196 262 300 262Q404 262 404 288Q404 318 300 318Q196 318 196 288Z" fill="url(#g)"/>
+        <ellipse cx="300" cy="278" rx="92" ry="13" fill="#7c93ff"/>
+        <circle cx="300" cy="172" r="106" fill="url(#g)"/>
+        <path d="M352 80A106 106 0 0 1 318 276A130 130 0 0 0 352 80Z" fill="#081266" opacity=".4"/>
+        <path d="M228 134Q246 100 280 90" fill="none" stroke="#b9c5ff" stroke-width="13" stroke-linecap="round"/>
+        <path d="M184 176C170 12 430 12 416 176" fill="none" stroke="url(#c)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M204 104C232 46 296 34 340 48" fill="none" stroke="#5566c4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="158" y="128" width="50" height="104" rx="24" fill="url(#c)"/>
+        <rect x="392" y="128" width="50" height="104" rx="24" fill="url(#c)"/>
+        <rect x="168" y="146" width="9" height="66" rx="4" fill="#d4ff3a"/>
+        <path d="M184 226C190 262 216 262 248 246" fill="none" stroke="#0a1033" stroke-width="9" stroke-linecap="round"/>
+        <rect x="238" y="230" width="42" height="24" rx="12" fill="#0a1033" transform="rotate(-14 259 242)"/>
+        <g id="crown">
+          <path d="M222 66L196 -34L252 10L300 -58L348 10L404 -34L378 66Q300 88 222 66Z" fill="url(#g)" stroke="#0a1033" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M226 48Q300 70 374 48" fill="none" stroke="#b9c5ff" stroke-width="9" stroke-linecap="round"/>
+          <g fill="#f5ffd6" stroke="#0a1033" stroke-width="7"><circle cx="196" cy="-38" r="15"/><circle cx="300" cy="-64" r="18"/><circle cx="404" cy="-38" r="15"/></g>
+        </g>
+        </g>
+      </svg>
+      <p class="secret" id="secret" role="status"></p>
+    </div>
+    <section class="join" id="join">
+      <div id="one">
+        <h2>This is the other side.</h2>
+        <p>Here, people build the thing first and find out if it was possible later. We meet once a month to play, show what we made and connect with people from every field.</p>
+      </div>
+      <form id="f1">
+        <label for="email">Email
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></label>
+        <fieldset><legend>What are you up to right now?</legend>
+          <div class="chips">
+            <label><input type="radio" name="doing" id="d1" value="Studying" required><span>Studying</span></label>
+            <label><input type="radio" name="doing" id="d2" value="Working"><span>Working</span></label>
+            <label><input type="radio" name="doing" id="d3" value="Building something"><span>Building something</span></label>
+            <label><input type="radio" name="doing" id="d4" value="Figuring it out"><span>Figuring it out</span></label>
+          </div></fieldset>
+        <label class="tick" for="vol"><input type="checkbox" id="vol" name="vol"><span class="l">I want to volunteer</span></label>
+        <div class="trap" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button id="go">Let me in</button>
+        <p class="msg" id="m1" role="alert"></p>
+        <p class="small">We use this only for club news. Email us any time and we'll take you off the list.</p>
+      </form>
+      <form id="f2" hidden>
+        <h2 id="hi" tabindex="-1">You're in.</h2>
+        <p>Now tell us who you are, so we can plan nights you'd actually come to.</p>
+        <label for="phone">WhatsApp number
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" pattern="[+]?[0-9 \-]{10,18}" title="At least 10 digits, for example 98765 43210"></label>
+        <label for="place"><span class="l" id="placeL">College</span><input id="place" name="place" autocomplete="organization" maxlength="150"></label>
+        <div class="two">
+          <label for="field" id="fieldW"><span class="l" id="fieldL">Branch</span><input id="field" name="field" maxlength="100"></label>
+          <label for="year" id="yearW">Year<select id="year" name="year"><option value="">Choose</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Postgrad</option></select></label>
+        </div>
+        <label for="linkedin"><span class="l">LinkedIn <span>(optional)</span></span><input id="linkedin" name="linkedin" maxlength="250" placeholder="linkedin.com/in/you"></label>
+        <fieldset id="help" hidden><legend>How would you like to help?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="help" id="h1" value="Events"><span>Run events</span></label>
+            <label><input type="checkbox" name="help" id="h2" value="Design"><span>Design</span></label>
+            <label><input type="checkbox" name="help" id="h3" value="Content"><span>Content</span></label>
+            <label><input type="checkbox" name="help" id="h4" value="Speakers"><span>Bring speakers</span></label>
+          </div></fieldset>
+        <button id="more">Finish</button>
+        <p class="small">Only the people running the club see your number. We use it for club updates.</p>
+        <p class="msg" id="m2" role="alert"></p>
+      </form>
+      <div id="done" hidden><h2 tabindex="-1" id="bye">Got it. See you there.</h2><p>Watch your inbox for the first date.</p></div>
+    </section>
+  </div>
+</section>
+
+<style>
+.quote{background:var(--navy);color:var(--lime)}
+.quote p{font:900 clamp(36px,8.6vw,132px)/.95 "Mona Sans Variable","Mona Sans","Arial Black",system-ui,sans-serif;font-stretch:125%;letter-spacing:-.045em}
+.quote p+p{text-align:right;color:#fff;margin-top:.15em}
+</style>
+<section class="band quote"><div class="in"><p>Half-finished is welcome.</p><p>Pretending isn't.</p></div></section>
+
+<style>
+.why{background:var(--pale)}
+.why h2{font-size:clamp(40px,8.4vw,120px);line-height:.94;letter-spacing:-.05em}
+.why svg{display:block;width:100%;height:auto;margin:clamp(28px,4vw,56px) 0}
+.why text{font:800 46px "Mona Sans Variable","Mona Sans",system-ui,sans-serif;font-stretch:125%;fill:var(--blue)}
+.why p{font-size:clamp(18px,1.9vw,24px);line-height:1.45;max-width:34em}
+</style>
+<section class="band why"><div class="in">
+  <h2>Home for the outliers.</h2>
+  <svg viewBox="0 0 1200 470" role="img" aria-label="A crowd of identical dots bunched together, and one blue pawn standing far away from them, labelled You">
+    <g fill="#0a1033"><circle cx="40" cy="446" r="14"/><circle cx="76" cy="446" r="14"/><circle cx="112" cy="446" r="14"/><circle cx="148" cy="446" r="14"/><circle cx="184" cy="446" r="14"/><circle cx="184" cy="410" r="14"/><circle cx="220" cy="446" r="14"/><circle cx="220" cy="410" r="14"/><circle cx="220" cy="374" r="14"/><circle cx="256" cy="446" r="14"/><circle cx="256" cy="410" r="14"/><circle cx="256" cy="374" r="14"/><circle cx="256" cy="338" r="14"/><circle cx="256" cy="302" r="14"/><circle cx="292" cy="446" r="14"/><circle cx="292" cy="410" r="14"/><circle cx="292" cy="374" r="14"/><circle cx="292" cy="338" r="14"/><circle cx="292" cy="302" r="14"/><circle cx="292" cy="266" r="14"/><circle cx="292" cy="230" r="14"/><circle cx="328" cy="446" r="14"/><circle cx="328" cy="410" r="14"/><circle cx="328" cy="374" r="14"/><circle cx="328" cy="338" r="14"/><circle cx="328" cy="302" r="14"/><circle cx="328" cy="266" r="14"/><circle cx="328" cy="230" r="14"/><circle cx="328" cy="194" r="14"/><circle cx="328" cy="158" r="14"/><circle cx="364" cy="446" r="14"/><circle cx="364" cy="410" r="14"/><circle cx="364" cy="374" r="14"/><circle cx="364" cy="338" r="14"/><circle cx="364" cy="302" r="14"/><circle cx="364" cy="266" r="14"/><circle cx="364" cy="230" r="14"/><circle cx="364" cy="194" r="14"/><circle cx="364" cy="158" r="14"/><circle cx="364" cy="122" r="14"/><circle cx="400" cy="446" r="14"/><circle cx="400" cy="410" r="14"/><circle cx="400" cy="374" r="14"/><circle cx="400" cy="338" r="14"/><circle cx="400" cy="302" r="14"/><circle cx="400" cy="266" r="14"/><circle cx="400" cy="230" r="14"/><circle cx="400" cy="194" r="14"/><circle cx="400" cy="158" r="14"/><circle cx="400" cy="122" r="14"/><circle cx="400" cy="86" r="14"/><circle cx="436" cy="446" r="14"/><circle cx="436" cy="410" r="14"/><circle cx="436" cy="374" r="14"/><circle cx="436" cy="338" r="14"/><circle cx="436" cy="302" r="14"/><circle cx="436" cy="266" r="14"/><circle cx="436" cy="230" r="14"/><circle cx="436" cy="194" r="14"/><circle cx="436" cy="158" r="14"/><circle cx="436" cy="122" r="14"/><circle cx="472" cy="446" r="14"/><circle cx="472" cy="410" r="14"/><circle cx="472" cy="374" r="14"/><circle cx="472" cy="338" r="14"/><circle cx="472" cy="302" r="14"/><circle cx="472" cy="266" r="14"/><circle cx="472" cy="230" r="14"/><circle cx="472" cy="194" r="14"/><circle cx="472" cy="158" r="14"/><circle cx="508" cy="446" r="14"/><circle cx="508" cy="410" r="14"/><circle cx="508" cy="374" r="14"/><circle cx="508" cy="338" r="14"/><circle cx="508" cy="302" r="14"/><circle cx="508" cy="266" r="14"/><circle cx="508" cy="230" r="14"/><circle cx="544" cy="446" r="14"/><circle cx="544" cy="410" r="14"/><circle cx="544" cy="374" r="14"/><circle cx="544" cy="338" r="14"/><circle cx="544" cy="302" r="14"/><circle cx="580" cy="446" r="14"/><circle cx="580" cy="410" r="14"/><circle cx="580" cy="374" r="14"/><circle cx="616" cy="446" r="14"/><circle cx="616" cy="410" r="14"/><circle cx="652" cy="446" r="14"/><circle cx="688" cy="446" r="14"/><circle cx="724" cy="446" r="14"/><circle cx="760" cy="446" r="14"/></g>
+    <g transform="translate(1000 200) scale(.38)"><path d="M120 612Q120 570 170 556L430 556Q480 570 480 612L480 634Q480 672 300 672Q120 672 120 634Z" fill="#1f3bff"/><path d="M244 292Q250 440 178 548Q300 590 422 548Q350 440 356 292Z" fill="#1f3bff"/><path d="M196 288Q196 262 300 262Q404 262 404 288Q404 318 300 318Q196 318 196 288Z" fill="#1f3bff"/><circle cx="300" cy="172" r="106" fill="#1f3bff"/></g>
+    <text x="1114" y="196" text-anchor="middle">You</text>
+  </svg>
+  <p>If your ideas get strange looks everywhere else, bring them here. Coder, designer, filmmaker, finance nerd, still deciding: it doesn't matter. Nobody checks your marks at the door.</p>
+</div></section>
+
+<style>
+.night{background:#1f3bff;color:#fff}
+.night .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,7vw,110px)}
+.night h2{font-size:clamp(38px,5vw,68px);line-height:.92}
+.night .lead{margin-top:22px;max-width:30em}
+.night ol{list-style:none;margin:0;padding:0}
+.night li{padding:22px 0;border-top:1px solid #ffffff80}
+.night h3{font-size:clamp(22px,2.2vw,29px);margin-bottom:6px}
+@media(max-width:720px){.night .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band night"><div class="in">
+  <div><h2>Bring the crazy idea. Leave with the people to build it.</h2><p class="lead">Some nights are demos. Some are chess, a game jam or a livestream with someone we look up to. The good part is who you end up talking to.</p></div>
+  <ol>
+    <li><h3>Meet your kind of crazy</h3><p>People from tech and far outside it, in one room.</p></li>
+    <li><h3>Find your people</h3><p>Maybe a friend. Maybe your co-founder.</p></li>
+    <li><h3>Make it real</h3><p>Turn the idea into a first version, together.</p></li>
+    <li><h3>Send it out into the world</h3><p>Show it to people who'll use it, question it and push it further.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.rules{background:var(--pale)}
+.rules ul{list-style:none;margin:clamp(24px,4vw,52px) 0 0;padding:0}
+.rules li{font:700 clamp(22px,3.2vw,42px)/1.12 "Mona Sans Variable","Mona Sans","Arial Black",system-ui,sans-serif;font-stretch:115%;letter-spacing:-.025em;padding:.42em 0;border-top:1px solid var(--navy)}
+.rules li:nth-child(even){text-align:right;color:var(--blue)}
+.end{text-align:center}.end h2{font-size:clamp(38px,7.4vw,104px);letter-spacing:-.045em}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.end a{display:inline-flex;align-items:center;min-height:56px;margin-top:28px;padding:0 32px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+.end a:hover{background:var(--blue)}
+.end .ny a{display:inline-block;min-height:0;margin:14px 0 0;padding:12px;background:none;color:var(--navy);font-size:18px;text-decoration:underline;text-underline-offset:4px}.end .ny a:hover{background:none;color:var(--blue)}
+footer{padding:0 max(5vw,18px) 28px;text-align:center;font-size:14px}footer .by{font-size:clamp(22px,2.6vw,34px);line-height:1.1;font-weight:800;font-stretch:125%;letter-spacing:-.03em;margin-bottom:12px}footer p{font-size:16px}footer p:last-child{font-size:14px}footer a{display:inline-block;padding:10px 10px 16px;font-size:17px;font-weight:600}
+</style>
+<section class="band rules"><div class="in">
+  <h2>House rules</h2>
+  <ul>
+    <li>Bring a project, a question or a bad idea.</li>
+    <li>Anyone can speak. You don't need to be an expert.</li>
+    <li>Tech or not, you belong here.</li>
+    <li>If you learn something, pass it on.</li>
+    <li>We meet every month, even if only five people come.</li>
+  </ul>
+</div></section>
+<section class="band end"><div class="in"><h2>Think freely.<br>Build wildly.<br>Share openly.</h2><div class="go"><a href="#join">Join the club</a></div>
+  <p class="ny"><a href="/new-year">Start 2027 with your favourite moment</a></p></div></section>
+<footer>
+  <p class="by">Want to reach out?<br>Write to the first outlier.</p>
+  <p><a href="mailto:harshrajivjain2005@gmail.com">harshrajivjain2005@gmail.com</a><a id="li" hidden>LinkedIn</a></p>
+  <p><a href="/contribute">Contribute</a></p>
+  <p>Hackers Club is an independent technology and innovation society. Started in Mumbai.</p>
+</footer>
+
+<script>
+{
+
+  // Paste your LinkedIn profile link between the quotes and it appears in the footer.
+  const LINKEDIN = "";
+
+  const $ = id => document.getElementById(id);
+  if (LINKEDIN) { $("li").href = LINKEDIN; $("li").hidden = false; }
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  // Share links like yoursite.com/?from=instagram to see where people come from.
+  const from = new URLSearchParams(location.search).get("from") || "direct";
+
+  async function send(data) {
+    const res = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error);
+  }
+
+  function wire(form, button, msg, collect, next) {
+    $(form).addEventListener("submit", async e => {
+      e.preventDefault();
+      $(msg).textContent = "";
+      $(button).disabled = true;
+      try { await send(collect()); next(); }
+      catch (err) { $(msg).textContent = err.message === "setup" ? "Signups aren't switched on yet. Nothing was saved." : err.message === "email" ? "That email doesn't look right. Check it and try again." : "That didn't save. Check your connection and try again."; }
+      $(button).disabled = false;
+    });
+  }
+
+  const doing = () => (document.querySelector("[name=doing]:checked") || {}).value || "";
+  // The second screen asks for different things depending on the first answer.
+  function shape() {
+    const study = doing() === "Studying", work = doing() === "Working";
+    $("placeL").textContent = study ? "College" : work ? "Company" : "College or company, if any";
+    $("fieldL").textContent = study ? "Branch" : "Role";
+    $("fieldW").hidden = !(study || work); $("yearW").hidden = !study;
+    $("place").required = $("field").required = study || work; $("year").required = study;
+  }
+  if (new URLSearchParams(location.search).has("volunteer")) { $("vol").checked = true; $("help").hidden = false; }
+  $("vol").addEventListener("change", () => $("help").hidden = !$("vol").checked);
+
+  wire("f1", "go", "m1",
+    () => ({ step: 1, id, from, email: $("email").value.trim(), doing: doing(), website: $("website").value }),
+    () => {
+      $("one").hidden = $("f1").hidden = true;
+      shape();
+      $("f2").hidden = false;
+      $("hi").focus();
+    });
+
+  wire("f2", "more", "m2",
+    () => ({ step: 2, id, phone: $("phone").value.trim(), place: $("place").value.trim(), field: $("fieldW").hidden ? "" : $("field").value.trim(), year: $("yearW").hidden ? "" : $("year").value, help: $("vol").checked ? ([...document.querySelectorAll("[name=help]:checked")].map(x => x.value).join(", ") || "Anything") : "", linkedin: $("linkedin").value.trim() }),
+    () => {
+      $("f2").hidden = true;
+      $("done").hidden = false;
+      $("bye").focus();
+    });
+}
+</script>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const cv = $("hole"), fall = $("fall");
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  // Traces light rays as they bend around the hole. Horizon radius = 1.
+  const FS = `precision highp float;
+uniform vec2 R,M;uniform float T,D;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p,float w){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=mod(i.x,w),b=mod(i.x+1.,w);
+return mix(mix(h(vec2(a,i.y)),h(vec2(b,i.y)),f.x),mix(h(vec2(a,i.y+1.)),h(vec2(b,i.y+1.)),f.x),f.y);}
+float gas(float r,float a,float t){float u=(a+t*2.6/pow(r,1.5))/6.28318;
+return n(vec2(u*9.,r*2.4),9.)*.5+n(vec2(u*22.,r*6.),22.)*.32+n(vec2(u*40.,r*17.),40.)*.24;}
+vec4 disk(vec3 p,vec3 v){float r=length(p.xz);if(r<2.1||r>9.5)return vec4(0.);
+float a=atan(p.z,p.x),k=T/14.,f=fract(k),g=fract(k+.5);
+float m=mix(gas(r,a,f*14.),gas(r,a,g*14.+40.),abs(f-.5)*2.);
+float e=smoothstep(2.1,2.7,r)*smoothstep(9.5,4.2,r);
+float b=pow(max(1.+dot(normalize(vec3(p.z,0.,-p.x)),-v)*.55/sqrt(r*.45),.15),2.6);
+float q=e*pow(m*1.25,2.2)*b;
+vec3 c=mix(vec3(.03,.08,.62),vec3(.08,.28,1.),smoothstep(8.,4.6,r));
+c=mix(c,vec3(.35,.72,1.),smoothstep(5.2,3.1,r));c=mix(c,mix(vec3(.3,.68,1.),vec3(.96,.99,1.),smoothstep(.25,1.1,q)),smoothstep(3.2,2.2,r));
+return vec4(c*q*2.6,clamp(q*1.3,0.,.92));}
+void main(){vec2 u=(gl_FragCoord.xy-.5*R)/min(R.y,R.x*1.35);
+float el=.17+M.y*.1,az=M.x*.25;
+vec3 o=D*vec3(sin(az)*cos(el),sin(el),cos(az)*cos(el)),w=-normalize(o),s=normalize(cross(w,vec3(.24,1.,0.))),t=cross(s,w);
+vec3 v=normalize(w*1.5+s*u.x+t*u.y),p=o,L=cross(p,v);float H=dot(L,L),A=1.,near=99.;vec3 C=vec3(0.);bool in_=false;
+for(int i=0;i<130;i++){float r=length(p);near=min(near,r);if(r<1.){in_=true;break;}if(r>D+4.&&dot(p,v)>0.)break;
+float d=clamp(r*.1,.035,.9);vec3 q=p;
+v+=-1.5*H*p/pow(r,5.)*d;p+=v*d;
+if(q.y*p.y<0.){vec3 x=mix(q,p,q.y/(q.y-p.y));vec4 k=disk(x,normalize(v));C+=A*k.rgb;A*=1.-k.a;if(A<.03)break;}}
+if(!in_){vec3 d=normalize(v);vec2 g=vec2(atan(d.z,d.x)*38.,d.y*42.);float z=h(floor(g));
+C+=A*vec3(.92,.96,1.)*step(.982,z)*smoothstep(.12,.0,length(fract(g)-.5))*(z-.955)*22.;}
+C+=A*vec3(.35,.72,1.)*exp(-abs(near-1.55)*7.)*.35*(in_?0.:1.);
+C+=vec3(.03,.08,.62)*exp(-length(u)*3.2)*.22*smoothstep(2.,8.,D)*(in_?0.:1.);
+C=1.-exp(-C*1.25);gl_FragColor=vec4(pow(C,vec3(.88)),1.);}`;
+
+  let U = null, scale = 1, p = 0, mx = 0, my = 0, tx = 0, ty = 0, seen = true, slow = 0, last = 0;
+  if (gl) {
+    const pr = gl.createProgram();
+    for (const [k, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+      const sh = gl.createShader(k); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh);
+    }
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      U = {}; for (const k of ["R", "M", "T", "D"]) U[k] = gl.getUniformLocation(pr, k);
+    }
+  }
+  if (!U) cv.style.display = "none"; // the CSS glow behind stays visible
+
+  const clamp = x => Math.min(1, Math.max(0, x)), ramp = (a, b) => { const x = clamp((p - a) / (b - a)); return x * x * (3 - 2 * x); };
+  function size() {
+    const w = cv.clientWidth, h = cv.clientHeight, budget = w < 720 ? 300000 : 620000;
+    const k = Math.min(devicePixelRatio || 1, Math.sqrt(budget / (w * h))) * scale;
+    cv.width = Math.max(1, w * k | 0); cv.height = Math.max(1, h * k | 0);
+    if (gl) gl.viewport(0, 0, cv.width, cv.height);
+  }
+  function scroll() {
+    p = still ? 0 : clamp(-fall.getBoundingClientRect().top / Math.max(1, fall.offsetHeight - innerHeight));
+    const out = ramp(.06, .3), x = ramp(.36, .5) * (1 - ramp(.68, .78));
+    $("name").style.opacity = $("pitch").style.opacity = 1 - out;
+    $("name").style.transform = `scale(${1 + out * .35})`;
+    $("pitch").style.visibility = out > .95 ? "hidden" : "";
+    $("cross").style.opacity = x;
+    $("other").style.clipPath = `circle(${ramp(.76, .98) * 75}vmax at 50% 50%)`;
+  }
+  function draw(t) {
+    if (!U) return;
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.M, mx, my);
+    gl.uniform1f(U.T, 20 + t / 1000); gl.uniform1f(U.D, 13.5 - 11.9 * ramp(0, .72));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function loop(t) {
+    if (seen && !document.hidden && p < .97) {
+      const dt = t - last;
+      if (dt > 30 && dt < 250) slow++; else if (slow) slow -= .5;
+      if (slow > 24 && scale > .45) { scale *= .8; slow = 0; size(); } // stay smooth on slower phones
+      draw(t);
+    }
+    last = t; requestAnimationFrame(loop);
+  }
+  // Tapping the portal rides through the hole. Any scroll, touch or key hands control back.
+  let ride = 0;
+  const stop = () => { ride = 0; };
+  for (const k of ["wheel", "touchstart", "keydown"]) addEventListener(k, stop, { passive: true });
+  $("portal").addEventListener("click", e => {
+    if (still) return;
+    e.preventDefault();
+    const goal = document.querySelector(innerWidth < 720 ? "#join" : ".hero"), from = scrollY, me = ride = Math.random(), t0 = performance.now();
+    const step = now => {
+      if (ride !== me) return;
+      const x = clamp((now - t0) / 6000), y = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+      scrollTo({ top: from + (goal.getBoundingClientRect().top + scrollY - from) * y, behavior: "instant" });
+      if (x < 1) requestAnimationFrame(step); else ride = 0;
+    };
+    requestAnimationFrame(step);
+  });
+  addEventListener("scroll", scroll, { passive: true });
+  addEventListener("resize", () => { size(); scroll(); if (still) draw(0); });
+  addEventListener("pointermove", e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(fall);
+  size(); scroll(); if (still) draw(0); else requestAnimationFrame(loop);
+}
+
+// If you're reading this, you're our kind of person.
+{
+  const piece = document.getElementById("piece"), art = document.querySelector(".art"), note = document.getElementById("secret");
+  let taps = 0;
+  piece.addEventListener("click", () => {
+    piece.classList.remove("hop"); void piece.getBoundingClientRect();
+    piece.style.setProperty("--t", (taps % 2 ? 1 : -1) * (2 + taps * 2) + "deg");
+    piece.classList.add("hop");
+    if (++taps !== 5) return;
+    art.classList.add("queen");
+    note.textContent = "A pawn that makes it all the way across becomes a queen. You found it. Say \"promotion\" at the next meetup.";
+  });
+  console.log("%cYou opened the console. Of course you did.", "font:800 20px sans-serif;color:#1f3bff");
+  console.log("Five taps on the pawn. Don't tell everyone.");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hackers Club</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="We show what's possible with tech. Games, live demos and tech talk with people a few steps ahead.">
+<meta property="og:title" content="Hackers Club">
+<meta property="og:description" content="We show what's possible with tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ffb3cf;--wine:#34061a;--red:#e3201b;--pale:#fff0f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink);color:var(--wine);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,64px)}
+a{color:inherit}
+.band{padding:clamp(48px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:14px max(5vw,18px) 0;overflow:hidden}
+.hero h1{font-size:clamp(56px,16.2vw,250px);line-height:.86;letter-spacing:-.045em;text-align:center;white-space:nowrap;margin-inline:-2vw}
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.art{position:relative;align-self:stretch;min-height:clamp(340px,56vw,690px);margin-left:calc(-1*max(5vw,18px))}
+.floor{position:absolute;inset:auto 0 0 0;height:34%;overflow:hidden}
+.floor i{position:absolute;left:-60%;right:-60%;top:0;height:420%;transform-origin:50% 0;transform:perspective(520px) rotateX(64deg);background:conic-gradient(var(--wine) 25%,var(--pale) 0 50%,var(--wine) 0 75%,var(--pale) 0) 50% 0/190px 190px}
+.art svg{position:absolute;left:50%;bottom:4%;height:97%;transform:translateX(-50%);max-width:none}
+.join{padding:clamp(20px,3vw,40px) 0 clamp(36px,5vw,72px)}
+.join h2{font-size:clamp(32px,3.9vw,52px)}
+#one p{margin:16px 0 28px;max-width:34em}
+form{display:grid;gap:16px}
+label{display:grid;gap:4px;font-weight:600}
+label span{font-weight:400}
+input,select{width:100%;height:52px;border:0;border-bottom:2px solid var(--wine);border-radius:0;background:transparent;color:inherit;font:400 18px "Instrument Sans",system-ui,sans-serif;padding:0 2px}
+input::placeholder{color:#34061aa8}
+select option{color:#34061a;background:#fff}
+button{min-height:56px;border:0;background:var(--red);color:#fff;font:600 18px "Instrument Sans",system-ui,sans-serif;padding:0 28px;cursor:pointer;transition:background .2s}
+button:hover{background:var(--wine)}button[disabled]{opacity:.6;cursor:wait}
+.small{font-size:14px}
+.trap{position:absolute;left:-9999px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+[hidden]{display:none!important}
+.msg:empty{display:none}.msg{font-weight:600}
+@media(max-width:720px){.spread{grid-template-columns:minmax(0,1fr);gap:0}.art{min-height:0;height:88vw;max-height:52vh;margin-right:calc(-1*max(5vw,18px))}.floor{right:0}.hero h1{margin-top:8px}}
+</style>
+<header class="hero">
+  <h1>Hackers Club</h1>
+  <div class="spread">
+    <div class="art">
+      <div class="floor"><i></i></div>
+      <svg viewBox="0 0 600 700" role="img" aria-label="A giant red chess pawn wearing a gaming headset">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset=".5" stop-color="#e3201b"/><stop offset="1" stop-color="#a80d22"/></linearGradient>
+          <linearGradient id="c" x1="0" x2="1"><stop offset="0" stop-color="#6b1537"/><stop offset="1" stop-color="#22030f"/></linearGradient>
+        </defs>
+        <ellipse cx="350" cy="655" rx="230" ry="34" fill="#1b020c" opacity=".55"/>
+        <path d="M120 612Q120 570 170 556L430 556Q480 570 480 612L480 634Q480 672 300 672Q120 672 120 634Z" fill="url(#g)"/>
+        <ellipse cx="300" cy="560" rx="142" ry="25" fill="#ff7a5c"/>
+        <path d="M244 292Q250 440 178 548Q300 590 422 548Q350 440 356 292Z" fill="url(#g)"/>
+        <path d="M322 300Q322 450 378 560Q402 556 422 548Q350 440 356 292Z" fill="#7d0820" opacity=".45"/>
+        <path d="M262 312Q264 430 214 528" fill="none" stroke="#ffb09a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M196 288Q196 262 300 262Q404 262 404 288Q404 318 300 318Q196 318 196 288Z" fill="url(#g)"/>
+        <ellipse cx="300" cy="278" rx="92" ry="13" fill="#ff7a5c"/>
+        <circle cx="300" cy="172" r="106" fill="url(#g)"/>
+        <path d="M352 80A106 106 0 0 1 318 276A130 130 0 0 0 352 80Z" fill="#7d0820" opacity=".4"/>
+        <path d="M228 134Q246 100 280 90" fill="none" stroke="#ffd2c4" stroke-width="13" stroke-linecap="round"/>
+        <path d="M184 176C170 12 430 12 416 176" fill="none" stroke="url(#c)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M204 104C232 46 296 34 340 48" fill="none" stroke="#b04a75" stroke-width="5" stroke-linecap="round"/>
+        <rect x="158" y="128" width="50" height="104" rx="24" fill="url(#c)"/>
+        <rect x="392" y="128" width="50" height="104" rx="24" fill="url(#c)"/>
+        <rect x="168" y="146" width="9" height="66" rx="4" fill="#ffb3cf"/>
+        <path d="M184 226C190 262 216 262 248 246" fill="none" stroke="#34061a" stroke-width="9" stroke-linecap="round"/>
+        <rect x="238" y="230" width="42" height="24" rx="12" fill="#34061a" transform="rotate(-14 259 242)"/>
+      </svg>
+    </div>
+    <section class="join" id="join">
+      <div id="one">
+        <h2>We show what's possible with tech.</h2>
+        <p>A club for people who want to see what's on the other side of the horizon, and build their way there. We meet once a month to play, show what we made and talk tech.</p>
+      </div>
+      <form id="f1">
+        <label for="email">Email
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></label>
+        <label for="building">What are you building, or itching to?
+          <input id="building" name="building" required maxlength="300" placeholder="A chess bot that trash talks"></label>
+        <div class="trap" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button id="go">Let me in</button>
+        <p class="msg" id="m1" role="alert"></p>
+        <p class="small">We use this only for club news. Reply to any email and we'll take you off the list.</p>
+      </form>
+      <form id="f2" hidden>
+        <h2 id="hi" tabindex="-1">You're in.</h2>
+        <p>Want to tell us a bit more? All of this is optional.</p>
+        <div class="two">
+          <label for="college">College<input id="college" name="college" autocomplete="organization" maxlength="150"></label>
+          <label for="year">Year<select id="year" name="year"><option value="">Choose</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Postgrad</option><option>Graduated</option><option>Not in college</option></select></label>
+        </div>
+        <label for="linkedin">LinkedIn<input id="linkedin" name="linkedin" maxlength="250" placeholder="linkedin.com/in/you"></label>
+        <button id="more">Add this</button>
+        <p class="msg" id="m2" role="alert"></p>
+      </form>
+      <div id="done" hidden><h2 tabindex="-1" id="bye">Got it. See you there.</h2><p>Watch your inbox for the first date.</p></div>
+    </section>
+  </div>
+</header>
+
+<style>
+.quote{background:var(--wine);color:var(--pink)}
+.quote p{font:italic 500 clamp(46px,11vw,164px)/.95 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.03em}
+.quote p+p{text-align:right;color:#fff;margin-top:.15em}
+</style>
+<section class="band quote"><div class="in"><p>Half-finished is welcome.</p><p>Pretending isn't.</p></div></section>
+
+<style>
+.night{background:var(--red);color:#fff}
+.night .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,7vw,110px)}
+.night h2{font-size:clamp(44px,6.6vw,88px);line-height:.92}
+.night .lead{margin-top:22px;max-width:30em}
+.night ol{list-style:none;margin:0;padding:0}
+.night li{padding:22px 0;border-top:1px solid #ffffff80}
+.night h3{font-size:clamp(27px,3vw,38px);margin-bottom:6px}
+@media(max-width:720px){.night .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band night"><div class="in">
+  <div><h2>First up:<br>the Farewell Stream</h2><p class="lead">One evening online with the seniors before they leave. Around two hours, no slides. Everyone on the list gets the date first.</p></div>
+  <ol>
+    <li><h3>Seniors vs juniors</h3><p>Chess and quick games, live. Losing in public is part of it.</p></li>
+    <li><h3>Ask them while they play</h3><p>What did you waste time on in college? What would you do again?</p></li>
+    <li><h3>Three minutes each</h3><p>Show something you built. Broken counts.</p></li>
+    <li><h3>One last thing</h3><p>Each senior leaves a single piece of advice.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.rules{background:var(--pale)}
+.rules ul{list-style:none;margin:clamp(24px,4vw,52px) 0 0;padding:0}
+.rules li{font:500 clamp(25px,4.1vw,54px)/1.12 "Bodoni Moda",Didot,Georgia,serif;padding:.42em 0;border-top:1px solid var(--wine)}
+.rules li:nth-child(even){text-align:right;font-style:italic}
+.end{text-align:center}
+.end a{display:inline-flex;align-items:center;min-height:56px;margin-top:28px;padding:0 32px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
+.end a:hover{background:var(--red)}
+footer{padding:0 max(5vw,18px) 28px;text-align:center;font-size:14px}
+</style>
+<section class="band rules"><div class="in">
+  <h2>House rules</h2>
+  <ul>
+    <li>Bring a project, a question or a bad idea.</li>
+    <li>Anyone can speak. You don't need to be an expert.</li>
+    <li>Seniors are here to talk, not lecture.</li>
+    <li>If you learn something, pass it on.</li>
+    <li>We meet every month, even if only five people come.</li>
+  </ul>
+</div></section>
+<section class="band end"><div class="in"><h2>Come see what's past the horizon.</h2><a href="#join">Join the club</a></div></section>
+<footer>Hackers Club, Mumbai</footer>
+
+<script>
+{
+  // Paste your Google Apps Script web app URL between the quotes.
+  const ENDPOINT = "";
+
+  const $ = id => document.getElementById(id);
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  // Share links like yoursite.com/?from=instagram to see where people come from.
+  const from = new URLSearchParams(location.search).get("from") || "direct";
+
+  async function send(data) {
+    if (!ENDPOINT) return;
+    const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "not saved");
+  }
+
+  function wire(form, button, msg, collect, next) {
+    $(form).addEventListener("submit", async e => {
+      e.preventDefault();
+      $(msg).textContent = "";
+      $(button).disabled = true;
+      try { await send(collect()); next(); }
+      catch (err) { $(msg).textContent = "That didn't save. Check your connection and try again."; }
+      $(button).disabled = false;
+    });
+  }
+
+  wire("f1", "go", "m1",
+    () => ({ step: 1, id, from, email: $("email").value.trim(), building: $("building").value.trim(), website: $("website").value }),
+    () => {
+      $("one").hidden = $("f1").hidden = true;
+      $("f2").hidden = false;
+      if (!ENDPOINT) $("hi").textContent = "Preview only. Nothing was saved.";
+      $("hi").focus();
+    });
+
+  wire("f2", "more", "m2",
+    () => ({ step: 2, id, college: $("college").value.trim(), year: $("year").value, linkedin: $("linkedin").value.trim() }),
+    () => {
+      $("f2").hidden = true;
+      $("done").hidden = false;
+      if (!ENDPOINT) $("bye").textContent = "Preview only. Nothing was saved.";
+      $("bye").focus();
+    });
+}
+</script>
+</body>
+</html>

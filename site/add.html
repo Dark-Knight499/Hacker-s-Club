@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add your scene</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Add your favourite scene to the Hackers Club New Year page. No code needed.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
+<style>
+:root{color-scheme:dark;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--night:#03061a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.5 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0}[hidden]{display:none!important}
+h1,h2,h3,.big{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{max-width:1180px;margin:auto;padding:18px max(4vw,18px) 90px}
+.home{display:inline-block;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:20px}
+h1{font-size:clamp(38px,6.4vw,88px);margin-top:14px}
+.lead{font-size:clamp(18px,1.7vw,21px);margin:14px 0 30px;max-width:36em}
+h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px}
+button,.btn{min-height:52px;padding:0 20px;border:0;background:var(--lime);color:var(--navy);font:600 17px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{background:#fff}button[disabled]{opacity:.45;cursor:not-allowed;background:var(--lime)}
+.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.line:hover{color:var(--navy)}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;min-height:clamp(240px,34vw,400px);padding:24px;background:radial-gradient(circle at 50% 130%,var(--lime) 0 2%,#5b8cff 26%,var(--blue) 42%,#0d1a80 66%,var(--night));cursor:pointer}
+.drop.over{box-shadow:inset 0 0 0 4px var(--lime)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop .big{font-size:clamp(28px,4.4vw,56px)}
+.drop:focus-within{outline:3px solid #fff}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.screen{position:relative;background:#000}video{display:block;width:100%;max-height:62vh}
+.over9{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,18vw,220px);pointer-events:none;text-shadow:0 0 40px #000}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.marks{margin-top:14px;font-weight:600;color:var(--lime)}
+form{display:grid;gap:18px}label{font-weight:600}label span{font-weight:400}
+form input{display:block;width:100%;height:50px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;color:#fff;font:400 18px "Mona Sans Variable",system-ui,sans-serif;padding:0 2px}
+form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--lime)}form input::placeholder{color:#ffffff8c}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:270px;padding:20px;background:var(--blue)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card::after{content:"";position:absolute;inset:0;background:linear-gradient(#03061a00 25%,#03061acc 68%,#03061af5)}
+.card>:not(canvas){position:relative;z-index:1}.card h3{font-size:30px}.card p{font-weight:600;font-size:16px}
+.note{font-weight:600;margin-top:14px}.note:empty{display:none}
+.last{margin-top:clamp(40px,5vw,72px);padding:clamp(24px,4vw,48px);background:var(--lime);color:var(--navy)}
+.last ol{padding-left:1.3em;font-size:19px;display:grid;gap:10px;font-weight:600}.last .btn{background:var(--navy);color:#fff;margin-top:22px}.last .btn:hover{background:var(--blue)}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/new-year">Hackers Club</a>
+  <h1>Add your scene.</h1>
+  <p class="lead">Pick a video, tap the second that should hit midnight, and send it in. Your video stays on your device until you choose to share it.</p>
+
+  <div class="drop" id="drop">
+    <div><p class="big">Drop your video here</p><p>or tap to choose one. MP4, under 25 MB, ideally under 30 seconds.</p></div>
+    <input type="file" id="file" accept="video/mp4,.mp4" aria-label="Choose your video">
+  </div>
+  <p class="note" id="bad" role="alert"></p>
+
+  <div class="work" id="work" hidden>
+    <section>
+      <h2>Find the second</h2>
+      <div class="screen"><video id="v" controls playsinline preload="auto"></video><div class="over9 big" id="num" aria-live="off"></div></div>
+      <div class="row">
+        <button id="hit">This is midnight</button>
+        <button id="back" class="line" aria-label="Back a tenth of a second">-0.1s</button>
+        <button id="fwd" class="line" aria-label="Forward a tenth of a second">+0.1s</button>
+      </div>
+      <div class="row">
+        <button id="shot" class="line">Use this frame as thumbnail</button>
+        <button id="begin" class="line">Start playing from here</button>
+        <button id="test" class="line">Rehearse it</button>
+      </div>
+      <p class="marks" id="marks" role="status"></p>
+    </section>
+    <section>
+      <form id="f">
+        <label for="film">Film, show or song<input id="film" maxlength="60" required autocomplete="off" placeholder="Om Shanti Om"></label>
+        <label for="scene">The moment<input id="scene" maxlength="80" required autocomplete="off" placeholder="Picture abhi baaki hai"></label>
+        <label for="by">Your name <span>(optional, shown on the card)</span><input id="by" maxlength="40" autocomplete="off"></label>
+        <div class="card"><canvas id="thumb" width="900" height="376"></canvas><h3 id="cf"></h3><p id="cs"></p></div>
+        <button id="save">Download my scene</button>
+        <p class="note" id="note" role="alert" style="margin:0"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="last" id="last" hidden>
+    <h2>Now send it in</h2>
+    <ol>
+      <li>Unzip the file you just downloaded.</li>
+      <li>Open the upload page and sign in to GitHub.</li>
+      <li>Drag the <span id="folder">three</span> files onto the page.</li>
+      <li>Press "Propose changes", then "Create pull request".</li>
+    </ol>
+    <a class="btn" href="https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips">Open the upload page</a>
+  </section>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id), v = $("v"), tenth = n => Math.round(n * 10) / 10;
+  let file = null, moment = null, from = 0, picked = false, testing = 0;
+
+  function pick(f) {
+    $("bad").textContent = "";
+    if (!f) return;
+    if (!/\.mp4$/i.test(f.name)) return $("bad").textContent = "That isn't an MP4. Save it as MP4 so it plays on every phone.";
+    if (f.size > 25 * 1024 * 1024) return $("bad").textContent = `That video is ${Math.ceil(f.size / 1048576)} MB. Cut it under 25 MB, around the moment itself.`;
+    if (v.src) URL.revokeObjectURL(v.src);
+    file = f; moment = null; from = 0; picked = false; testing = 0;
+    v.src = URL.createObjectURL(f); $("drop").hidden = true; $("work").hidden = false; $("last").hidden = true; marks();
+  }
+  v.addEventListener("error", () => { if (!file) return; $("work").hidden = true; $("drop").hidden = false; $("bad").textContent = "Your browser can't play that video. Try saving it again as a normal MP4."; });
+  $("file").addEventListener("change", e => pick(e.target.files[0]));
+  for (const k of ["dragover", "dragleave", "drop"]) $("drop").addEventListener(k, e => { e.preventDefault(); $("drop").classList.toggle("over", k === "dragover"); if (k === "drop") pick(e.dataTransfer.files[0]); });
+
+  // Copy the current frame, leaving out black bars above and below.
+  function frame() {
+    const w = v.videoWidth, h = v.videoHeight; if (!w) return;
+    const c = document.createElement("canvas"); c.width = 90; c.height = h * 90 / w | 0;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(v, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height).data, dark = r => { let s = 0; for (let i = r * c.width * 4, e = i + c.width * 4; i < e; i += 4) s = Math.max(s, d[i] + d[i + 1] + d[i + 2]); return s < 60; };
+    let a = 0, b = c.height - 1; while (a < c.height * .3 && dark(a)) a++; while (b > c.height * .7 && dark(b)) b--;
+    if (a) a++; if (b < c.height - 1) b--;
+    const y = a / c.height * h, tall = (b + 1 - a) / c.height * h, t = $("thumb");
+    t.width = 900; t.height = Math.round(900 * tall / w); t.getContext("2d").drawImage(v, 0, y, w, tall, 0, 0, t.width, t.height);
+  }
+  function marks() {
+    $("marks").textContent = moment === null ? "Play it, pause at the perfect second, then tap \"This is midnight\"." : `Midnight lands at ${moment}s.` + (from ? ` Starts playing from ${from}s.` : "");
+    $("test").disabled = moment === null;
+  }
+  $("hit").addEventListener("click", () => { v.pause(); moment = tenth(v.currentTime); if (from > moment) from = 0; if (!picked) frame(); marks(); });
+  $("shot").addEventListener("click", () => { v.pause(); picked = true; frame(); });
+  $("begin").addEventListener("click", () => {
+    const t = tenth(v.currentTime);
+    if (moment !== null && t > moment) return $("marks").textContent = "The start has to come before midnight.";
+    from = t; marks();
+  });
+  $("back").addEventListener("click", () => { v.pause(); v.currentTime = Math.max(0, v.currentTime - .1); });
+  $("fwd").addEventListener("click", () => { v.pause(); v.currentTime += .1; });
+
+  $("test").addEventListener("click", () => {
+    const me = testing = Math.random(), zero = performance.now() + 10000, lead = Math.min(10, moment - from); let on = false;
+    v.pause(); v.currentTime = moment - lead; v.play().then(() => { if (!on) v.pause(); }).catch(() => {});
+    const step = now => {
+      if (testing !== me) return $("num").textContent = "";
+      const left = (zero - now) / 1000;
+      if (!on && left <= lead) { on = true; v.currentTime = moment - left; v.play().catch(() => {}); }
+      $("num").textContent = left > 0 ? Math.ceil(left) : "";
+      if (left > 0) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
+  const card = () => { $("cf").textContent = $("film").value || "Your film"; $("cs").textContent = ($("scene").value || "Your moment") + ($("by").value.trim() ? `, added by ${$("by").value.trim()}` : ""); };
+  $("f").addEventListener("input", card); card();
+
+  // A small zip writer (files are stored as they are, videos don't shrink anyway).
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = table[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
+  function zip(files) {
+    const parts = [], index = [], enc = new TextEncoder(); let at = 0;
+    for (const [name, data] of files) {
+      const n = enc.encode(name), sum = crc(data);
+      const head = (sig, extra) => { const b = new Uint8Array((extra ? 46 : 30) + n.length), d = new DataView(b.buffer), o = extra ? 2 : 0; d.setUint32(0, sig, true); if (extra) d.setUint16(4, 20, true); d.setUint16(4 + o, 20, true); d.setUint16(12 + o, 0x5c21, true); d.setUint32(14 + o, sum, true); d.setUint32(18 + o, data.length, true); d.setUint32(22 + o, data.length, true); d.setUint16(26 + o, n.length, true); if (extra) d.setUint32(42, at, true); b.set(n, extra ? 46 : 30); return b; };
+      index.push(head(0x02014b50, true)); const h = head(0x04034b50, false); parts.push(h, data); at += h.length + data.length;
+    }
+    const size = index.reduce((s, b) => s + b.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, at, true);
+    return new Blob([...parts, ...index, end.buffer], { type: "application/zip" });
+  }
+
+  $("f").addEventListener("submit", async e => {
+    e.preventDefault(); $("note").textContent = "";
+    if (moment === null) return $("note").textContent = "First find the second that should hit midnight.";
+    const film = $("film").value.trim(), scene = $("scene").value.trim(), by = $("by").value.trim();
+    if (!film || !scene) return $("note").textContent = "Add the film and the moment.";
+    const plain = (film + " " + scene).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "");
+    const id = plain.length > 1 ? plain : "scene-" + Date.now().toString(36);
+    const yaml = [`film: ${JSON.stringify(film)}`, `scene: ${JSON.stringify(scene)}`, `midnight: ${moment}`, from && `start: ${from}`, by && `by: ${JSON.stringify(by)}`].filter(Boolean).join("\n") + "\n";
+    $("save").disabled = true;
+    try {
+      const jpg = await new Promise(ok => $("thumb").toBlob(ok, "image/jpeg", .84));
+      const bytes = async b => new Uint8Array(await b.arrayBuffer());
+      const out = zip([[id + ".mp4", await bytes(file)], [id + ".jpg", await bytes(jpg)], [id + ".yaml", new TextEncoder().encode(yaml)]]);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(out); a.download = id + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      $("folder").textContent = "three"; $("last").hidden = false; $("last").scrollIntoView({ behavior: "smooth" });
+    } catch { $("note").textContent = "That didn't work. Try a shorter video."; }
+    $("save").disabled = false;
+  });
+}
+</script>
+</body>
+</html>

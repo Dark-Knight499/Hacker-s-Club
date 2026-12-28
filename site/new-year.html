@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start the new year with your favourite moment</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a scene. Keep the page open. It plays by itself, right on time for midnight.">
+<meta property="og:image" content="__SITE__/new-year.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Start the new year with your favourite moment">
+<meta property="og:description" content="Pick a scene. It plays by itself, right on time for midnight.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
+<style>
+:root{color-scheme:dark;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--pale:#f5ffd6;--night:#03061a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.5 "Mona Sans Variable","Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+h1,h2,h3,.big{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button,.btn{min-height:52px;padding:0 22px;border:0;background:var(--lime);color:var(--navy);font:600 17px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{background:#fff}
+.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.line:hover{color:var(--navy)}
+.home{display:inline-block;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:20px}
+.sky{position:relative;overflow:hidden;padding:18px max(4vw,18px) clamp(110px,17vw,230px)}
+.sky::after{content:"";position:absolute;z-index:0;left:50%;top:calc(100% - clamp(70px,10vw,140px));width:max(230vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid var(--pale)}
+.sky::before{content:"";position:absolute;z-index:0;--w:max(230vw,1500px);left:50%;top:calc(100% - clamp(70px,10vw,140px) - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 79%,var(--blue) 83%,#0d1a80 90%,transparent)}
+.sky>*{position:relative;z-index:1}
+.sky h1{font-size:clamp(33px,4.6vw,62px);max-width:15em;margin-top:clamp(14px,3vw,40px)}
+.count{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3.4vw,52px);margin-top:clamp(20px,3vw,40px)}
+.count div{font-size:15px}.count b{display:block;font-size:clamp(58px,13vw,190px);font-weight:900;font-stretch:125%;letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
+.picks{padding:clamp(20px,3vw,44px) max(4vw,18px) clamp(56px,7vw,100px)}
+.picks h2{font-size:clamp(28px,3.6vw,48px);margin-bottom:24px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.clip{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-height:330px;padding:22px;background:var(--c);color:var(--t);transition:transform .25s}
+.clip:hover{background:var(--c);transform:translateY(-6px)}
+.clip{position:relative;overflow:hidden;justify-content:flex-end;gap:10px;min-height:clamp(290px,31vw,400px)}.clip>*{position:relative;z-index:1}
+.clip img,.clip video{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.clip:hover img,.clip:hover video{transform:scale(1.05)}
+.clip.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#03061a00 25%,#03061acc 68%,#03061af5)}.clip.pic{color:#fff}.clip.pic p:last-child{color:var(--lime)}
+.clip h3{font-size:clamp(30px,2.6vw,38px)}.clip p{font-weight:600;font-size:16px;line-height:1.35}.clip p+p{margin-top:6px;font-weight:800}
+#theatre{position:fixed;inset:0;z-index:9;overflow-y:auto;background:#000;display:grid;grid-template-rows:1fr auto}#theatre:has(.done) .frame{width:min(100%,calc(50vh*16/9))}#theatre:has(.done) .stage{min-height:0}
+.stage{position:relative;display:grid;place-items:center;min-height:56vh;overflow:hidden}
+.wait{position:absolute;inset:0;z-index:2;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;padding:20px;background:radial-gradient(circle at 50% 125%,var(--blue),#0a1566 34%,var(--night) 66%)}
+.wait .big{font-size:clamp(66px,19vw,270px);font-variant-numeric:tabular-nums}
+.wait .long{font-size:clamp(46px,13vw,190px)}
+.wait p{font-size:clamp(17px,1.8vw,22px);max-width:34em}
+.frame{width:min(100%,calc(78vh*16/9));aspect-ratio:16/9;background:#000}.frame>*{width:100%;height:100%;border:0;display:block}.frame video{object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px max(3vw,16px);background:var(--navy)}
+.bar .big{font-size:clamp(24px,3vw,40px)}.bar div{display:flex;flex-wrap:wrap;gap:10px}
+.done{background:var(--lime);color:var(--navy)}.done button,.done .line{background:var(--navy);color:#fff;box-shadow:none}.done .btn{background:var(--blue);color:#fff}.done .btn:hover{background:var(--navy)}.done button:hover{background:var(--blue);color:#fff}
+.share{display:flex;flex-wrap:wrap;gap:8px;width:100%}.share a,.share button{min-height:46px;padding:0 16px;background:#fff;color:var(--navy);font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}.share a:hover,.share button:hover{background:var(--lime)}.done .share a,.done .share button{background:#fff;color:var(--navy)}
+.slip{width:100%;max-width:620px;margin-top:4px;padding:14px 18px;background:#fff;color:var(--navy);font-size:16px}.slip p{line-height:1.35}.slip .q{font-weight:700;margin-bottom:10px}
+.bar .slip div{gap:8px}.slip .open{align-items:center;justify-content:space-between}.done .slip button{min-height:44px;padding:8px 14px;font-size:15px;text-align:left;line-height:1.2;background:#e9edff;color:var(--navy)}.done .slip button:hover{background:var(--navy);color:#fff}.done .slip .open button{background:var(--blue);color:#fff}
+.slip label{display:flex;gap:9px;align-items:center;font-size:14px;margin-top:10px;cursor:pointer}.slip input{width:18px;height:18px;accent-color:var(--blue)}
+.slip .who{font-weight:900;font-stretch:125%;letter-spacing:-.04em;font-size:24px}.slip .says{font-weight:700;font-size:19px;margin-top:6px}.slip .rule{margin-top:10px}.slip details{margin:10px 0 12px;font-size:15px}.slip summary{cursor:pointer;font-weight:600;padding:6px 0}.slip details p{margin-top:8px}
+.tv{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;padding:20px;background:#000;font-weight:700;font-size:clamp(20px,3vw,34px)}
+.tiny{font-size:14px;margin-top:28px;opacity:.8}
+.club{background:var(--lime);color:var(--navy);padding:clamp(48px,7vw,96px) max(5vw,18px);text-align:center}
+.club h2{font-size:clamp(36px,6.6vw,92px)}.club p{margin:18px auto 26px;max-width:32em}.club .btn{background:var(--navy);color:#fff}.club .btn:hover{background:var(--blue)}
+#ask-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,72px);margin-top:clamp(48px,6vw,88px);padding-top:28px;border-top:2px solid #fff}
+#ask-form h2{margin-bottom:12px}.fields{display:grid;gap:18px}.fields label{font-weight:600}.fields button{justify-self:start}#ask-form .btn{margin-top:20px}
+.fields input{display:block;width:100%;height:52px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;color:#fff;font:400 18px "Mona Sans Variable",system-ui,sans-serif;padding:0 2px}
+.fields input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--lime)}.fields input::placeholder{color:#ffffff8c}
+.trap{position:absolute;left:-9999px}#got{font-weight:600}#got:empty{display:none}
+@media(max-width:720px){#ask-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.clip{min-height:250px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <a class="home" href="/?from=newyear">Hackers Club</a>
+  <h1 id="head">Start the new year with your favourite moment.</h1>
+  <div class="count" id="count" role="timer">
+    <div><b id="cd">0</b>days</div><div><b id="ch">00</b>hours</div><div><b id="cm">00</b>minutes</div><div><b id="cs">00</b>seconds</div>
+  </div>
+</header>
+<main class="picks"><h2 id="ask">Pick your scene. It plays itself into midnight.</h2><div id="list"></div>
+  <form id="ask-form">
+    <div><h2>Is yours missing?</h2><p>Add it yourself in a few minutes, no coding needed. Or just tell us the scene and we'll look for it.</p><a class="btn" href="/new-year/add">Add your scene</a> <a class="btn line" href="/contribute">All ways to contribute</a></div>
+    <div class="fields">
+      <label for="film">Film, show or song<input id="film" required maxlength="100" autocomplete="off" placeholder="Zindagi Na Milegi Dobara"></label>
+      <label for="scene">Which moment?<input id="scene" required maxlength="300" autocomplete="off" placeholder="A line, a scene, or a link"></label>
+      <div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+      <button id="req">Request it</button>
+      <p id="got" role="status"></p>
+    </div>
+  </form>
+  <p class="tiny">We count which clips get picked, rehearsed and shared. No names, nothing that points to you. <a href="/contribute" style="color:inherit">Help build this</a></p></main>
+<section class="club">
+  <h2>Home for the outliers.</h2>
+  <p>This was made by Hackers Club, where people bring crazy ideas and leave with the people to build them.</p>
+  <a class="btn" href="/?from=newyear#join">Come join us</a>
+</section>
+
+<div id="theatre" role="dialog" aria-modal="true" aria-labelledby="tname" hidden>
+  <div class="stage">
+    <div class="frame" id="frame"></div>
+    <div class="tv" id="tv" hidden></div>
+    <div class="wait" id="wait">
+      <p id="starts"></p><div class="big" id="left">00:00</div>
+      <p id="tip">Keep this page open and your sound up. It starts by itself.</p>
+    </div>
+  </div>
+  <div class="bar" id="bar">
+    <span class="big" id="tname"></span>
+    <div>
+      <button id="mark" hidden>This is the moment</button>
+      <button id="tap" hidden>Tap for sound</button>
+      <button id="try" class="line">Rehearse it now</button>
+      <button id="send" aria-expanded="false" aria-controls="ways">Share</button>
+      <button id="cast" class="line" hidden>Play on TV</button>
+      <button id="back" class="line">Change scene</button>
+    </div>
+    <div class="share" id="ways" hidden></div>
+    <section class="slip" id="slip" aria-label="A tiny fortune" hidden>
+      <div class="open" id="slip0"><p><b>A tiny fortune for 2027?</b><br>Six quick taps. Nothing random.</p><button id="go">Open it</button></div>
+      <label for="anon" id="anonw"><input type="checkbox" id="anon" checked>Add my taps to the crowd, no name attached</label>
+      <div id="slip1" hidden><p class="q" id="q" tabindex="-1" style="width:100%;outline:none"></p><div id="opts"></div></div>
+      <div id="slip2" style="display:block" hidden><p class="who" id="who" tabindex="-1" style="outline:none"></p><p class="says" id="says"></p><p class="rule" id="rule"></p><details><summary>Why this one?</summary><div id="why" style="display:block"></div><p style="font-size:14px">Borrowed from real psychology, but six taps can't measure a person. A nudge, not a test.</p></details><div><button id="tell">Share it</button><button id="story">Save as a story</button></div><div class="share" id="ways2" style="margin-top:8px" hidden></div></div>
+    </section>
+  </div>
+</div>
+
+<script>const CLIPS = __CLIPS__, QUESTIONS = __QUESTIONS__, READINGS = __READINGS__;</script>
+<script>
+{
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, "0"), q = new URLSearchParams(location.search);
+  const setup = q.has("setup"), looks = [["#1f3bff", "#fff"], ["#d4ff3a", "#0a1033"], ["#f5ffd6", "#0a1033"], ["#26307a", "#fff"]];
+  // All through January the target stays on the midnight that just passed, so latecomers can still play.
+  const real = () => { const d = new Date(), first = d.getMonth() === 0; return +new Date(d.getFullYear() + (first ? 0 : 1), 0, 1); };
+  const clock = ms => { const d = new Date(ms); return (d.getHours() % 12 || 12) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (d.getHours() < 12 ? " am" : " pm"); };
+  const year = () => new Date(real()).getFullYear();
+  const lead = c => Math.max(0, (c.moment || 0) - (c.from || 0)); // seconds of clip before midnight
+  const long = s => s < 60 ? `${Math.round(s)}s` : `${Math.floor(Math.round(s) / 60)}:${pad(Math.round(s) % 60)}`;
+  let now = null, player = null, target = 0, started = 0, fixed = 0, rehearsing = false, landed = false, lock = null, marks = {};
+
+  // Counts taps, never people: no name, no id. Skipped if the browser asks not to be tracked.
+  const count = (kind, detail = "") => { if (navigator.globalPrivacyControl || setup) return; fetch("/api/event", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, scene: now ? now.id : "", detail }) }).catch(() => {}); };
+  function sharing(box, text, url) {
+    const t = encodeURIComponent(text), u = encodeURIComponent(url), via = from => encodeURIComponent(url + (url.includes("?") ? "&" : "?") + "from=" + from);
+    box.textContent = "";
+    for (const [name, href] of [["WhatsApp", `https://wa.me/?text=${t}%20${via("whatsapp")}`], ["X", `https://x.com/intent/post?text=${t}&url=${via("x")}`], ["Telegram", `https://t.me/share/url?url=${via("telegram")}&text=${t}`]]) {
+      const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; a.addEventListener("click", () => count("share", name)); box.append(a);
+    }
+    const copy = document.createElement("button"); copy.type = "button"; copy.textContent = "Copy link"; box.append(copy);
+    copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy link", 2000); count("share", "Copy link"); } catch { copy.textContent = "Couldn't copy"; } });
+    if (navigator.share) { const more = document.createElement("button"); more.type = "button"; more.textContent = "More"; box.append(more); more.addEventListener("click", () => { count("share", "More"); navigator.share({ text, url }).catch(() => {}); }); }
+  }
+
+  // Download the whole clip early, so a slow connection can't spoil midnight.
+  async function keep(c, v) {
+    if (!/^http/.test(location.protocol)) return;
+    try {
+      const res = await fetch(c.file); if (!res.ok || !res.body) return;
+      const all = +res.headers.get("content-length") || 0, reader = res.body.getReader(), parts = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (now !== c) { reader.cancel(); return; }
+        if (done) break;
+        parts.push(value); got += value.length;
+        if (all) $("tip").textContent = `Getting your scene ready, ${Math.min(99, Math.floor(got / all * 100))}%`;
+      }
+      if (started || setup || rehearsing || v.webkitCurrentPlaybackTargetIsWireless) return;
+      v.src = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+      $("tip").textContent = "Your scene is saved on this page, so slow internet can't spoil it. Keep the page open and your sound up.";
+    } catch { $("tip").textContent = "Keep this page open and your sound up. It starts by itself."; }
+  }
+
+  // Play on a TV: Chromecast in Chrome, AirPlay in Safari. The countdown stays here and tells the TV when to start.
+  let here = null, casting = null, castReady = false, tvs = null;
+  const end = () => { const s = casting; casting = null; try { s.endSession(true); } catch {} };
+  const castable = c => c && c.file && location.protocol === "https:" || c && c.file && window.TEST_CAST;
+  function findTV(c) {
+    $("cast").hidden = true; $("cast").textContent = "Play on TV";
+    if (setup || !castable(c)) return;
+    if (castReady) return seen();
+    if (tvs || !window.chrome && !window.TEST_CAST) return;
+    window.__onGCastApiAvailable = ok => {
+      if (!ok) return;
+      const ctx = cast.framework.CastContext.getInstance(), E = cast.framework.CastContextEventType;
+      ctx.setOptions({ receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID, autoJoinPolicy: chrome.cast.AutoJoinPolicy.PAGE_SCOPED });
+      ctx.addEventListener(E.CAST_STATE_CHANGED, seen);
+      ctx.addEventListener(E.SESSION_STATE_CHANGED, e => {
+        if (e.sessionState === cast.framework.SessionState.SESSION_STARTED && now) onTV(ctx.getCurrentSession());
+        if (e.sessionState === cast.framework.SessionState.SESSION_ENDED && casting) offTV();
+      });
+      castReady = true; seen();
+    };
+    tvs = document.createElement("script"); tvs.src = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"; tvs.onerror = () => { tvs = null; }; document.head.append(tvs);
+  }
+  const seen = () => { if (castReady && now) $("cast").hidden = !castable(now) || cast.framework.CastContext.getInstance().getCastState() === cast.framework.CastState.NO_DEVICES_AVAILABLE; };
+  async function onTV(session) {
+    const c = now, M = chrome.cast.media, info = new M.MediaInfo(new URL(c.file, location.href).href, "video/mp4");
+    info.metadata = new M.GenericMediaMetadata(); info.metadata.title = c.film; info.metadata.subtitle = c.scene;
+    const put = (at, play) => { const q = new M.LoadRequest(info); q.autoplay = play; q.currentTime = at; return session.loadMedia(q); };
+    const name = (session.getCastDevice() || {}).friendlyName || "your TV", media = () => session.getMediaSession(), quiet = () => {};
+    casting = session; $("cast").textContent = "Stop TV"; $("tv").textContent = `Getting ${name} ready`; $("tv").hidden = false;
+    let live = false, wanted = c.from || 0;
+    try { await put(wanted, false); live = true; } catch { if (casting === session) { $("tv").textContent = `${name} couldn't open this clip. Press Stop TV to play it here.`; } return; }
+    if (now !== c || casting !== session) return;
+    if (here) here.pause();
+    if (!started && target - lead(c) * 1000 - Date.now() > 240000) $("tip").textContent = "Your TV works. It will fall asleep after a few minutes though, so press Play on TV again close to midnight.";
+    const alive = () => live && media() && media().playerState !== M.PlayerState.IDLE;
+    $("tv").textContent = `Playing on ${name}`;
+    player = { slack: 1.5,
+      play: () => alive() ? media().play(new M.PlayRequest(), quiet, () => put(wanted, true).catch(quiet)) : put(wanted, true).catch(quiet), // a TV closes the clip after waiting a long time
+      pause: () => alive() && media().pause(new M.PauseRequest(), quiet, quiet),
+      seek: t => { wanted = t; if (alive() && Math.abs(media().getEstimatedTime() - t) > .4) { const q = new M.SeekRequest(); q.currentTime = t; media().seek(q, quiet, quiet); } },
+      time: () => alive() ? media().getEstimatedTime() : wanted, playing: () => alive() && media().playerState === M.PlayerState.PLAYING, mute: quiet, end };
+    if (started && Date.now() < target + 60000) { // joined halfway through
+      player.seek((c.from || 0) + Math.max(0, Date.now() - (target - lead(c) * 1000)) / 1000); player.play();
+    }
+    tick();
+  }
+  function offTV() {
+    casting = null; $("tv").hidden = true; $("cast").textContent = "Play on TV"; player = here;
+    if (here && started) { here.seek((now.from || 0) + Math.max(0, Date.now() - (target - lead(now) * 1000)) / 1000); here.play(); }
+  }
+  $("cast").addEventListener("click", () => {
+    if (casting) { const s = casting; offTV(); s.endSession(true); return; }
+    const v = $("frame").querySelector("video");
+    if (v && v.webkitShowPlaybackTargetPicker) { // AirPlay needs the real address, not the saved copy
+      if (v.src.startsWith("blob:") && !started) { v.src = now.file; v.currentTime = now.from || 0; }
+      return v.webkitShowPlaybackTargetPicker();
+    }
+    cast.framework.CastContext.getInstance().requestSession().then(() => count("share", "TV")).catch(() => {});
+  });
+
+  // One small set of controls for both YouTube and your own files.
+  let api;
+  const youtube = () => api = api || new Promise((ok, no) => {
+    if (window.YT && YT.Player) return ok();
+    window.onYouTubeIframeAPIReady = ok;
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { api = null; no(); }; document.head.append(s);
+  });
+  async function load(c) {
+    $("frame").textContent = "";
+    if (c.file) {
+      const v = document.createElement("video"); v.src = c.file; v.playsInline = true; v.preload = "auto"; v.controls = setup; $("frame").append(v);
+      const hold = () => { if (!started && !setup) { v.pause(); v.currentTime = c.from || 0; } };
+      v.play().then(hold).catch(() => {}); // the tap that picked the scene lets phones play sound later
+      const ready = new Promise((ok, no) => { if (v.readyState > 1) ok(); v.addEventListener("loadeddata", ok, { once: true }); v.addEventListener("error", () => no(new Error("missing")), { once: true }); });
+      v.addEventListener("webkitplaybacktargetavailabilitychanged", e => { if (e.availability === "available") $("cast").hidden = false; });
+      keep(c, v);
+      await ready;
+      return { play: () => v.play().catch(() => {}), pause: () => v.pause(), seek: t => v.currentTime = t, time: () => v.currentTime, playing: () => !v.paused || v.ended, mute: m => v.muted = m, end: () => { v.pause(); if (v.src.startsWith("blob:")) URL.revokeObjectURL(v.src); v.remove(); } };
+    }
+    const slot = document.createElement("div"); $("frame").append(slot);
+    await youtube();
+    return new Promise((ok, no) => {
+      const p = new YT.Player(slot, { width: "100%", height: "100%", videoId: c.youtube, playerVars: { playsinline: 1, rel: 0, start: Math.floor(c.from || 0) },
+        events: { onReady: () => ok({ play: () => p.playVideo(), pause: () => p.pauseVideo(), seek: t => p.seekTo(t, true), time: () => p.getCurrentTime(), playing: () => p.getPlayerState() === 1, mute: m => m ? p.mute() : p.unMute(), end: () => p.destroy() }),
+          onError: () => no(new Error("blocked")) } });
+    });
+  }
+
+  async function open(c) {
+    close(true); now = c; target = real(); rehearsing = landed = false;
+    $("theatre").hidden = false; document.body.style.overflow = "hidden";
+    $("tname").textContent = c.film; $("wait").hidden = setup; $("mark").hidden = !setup; $("try").hidden = setup;
+    $("tip").textContent = "Keep this page open and your sound up. It starts by itself.";
+    try { localStorage.setItem("scene", c.id); } catch {}
+    count("pick"); $("try").textContent = `Rehearse it now, ${long(lead(c) + 10)}`; $("ways").hidden = $("slip").hidden = true; if (casting) end(); findTV(c); $("send").setAttribute("aria-expanded", "false");
+    sharing($("ways"), `I'm starting ${year()} with ${c.film}. What's yours?`, location.origin + "/new-year?scene=" + c.id);
+    if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => lock = l).catch(() => {});
+    $("back").focus(); tick();
+    try { const p = await load(c); if (now !== c) return p.end(); here = player = p; if (setup) p.play(); }
+    catch { if (now === c) { $("wait").hidden = false; $("tip").textContent = "This video wouldn't load here. Pick another scene, or check your connection."; } }
+    if (player && !setup && Date.now() >= real()) soon(); // midnight has passed, so start the 10 seconds now
+    tick();
+  }
+  // Ten seconds, then the whole clip up to its moment.
+  function soon() {
+    if (!player) return;
+    player.pause(); player.seek(now.from || 0); rehearsing = true; started = fixed = 0; landed = false; $("bar").classList.remove("done"); $("slip").hidden = true;
+    target = Date.now() + (10 + lead(now)) * 1000; $("tname").textContent = now.film; $("wait").hidden = false; $("tap").hidden = true;
+    count("rehearse"); $("try").textContent = "Play it again"; tick();
+  }
+  function close(quiet) {
+    if (here) here.end(); if (player && player !== here) player.end(); here = null; $("tv").hidden = true;
+    if (lock) lock.release().catch(() => {});
+    player = now = lock = null; started = fixed = 0; $("frame").textContent = ""; $("tap").hidden = true; $("bar").classList.remove("done");
+    if (!quiet) { $("theatre").hidden = true; document.body.style.overflow = ""; }
+  }
+
+  function tick() {
+    const t = Date.now(), gap = real() - t, s = Math.max(0, Math.ceil(gap / 1000));
+    $("cd").textContent = Math.floor(s / 86400); $("ch").textContent = pad(Math.floor(s / 3600) % 24); $("cm").textContent = pad(Math.floor(s / 60) % 60); $("cs").textContent = pad(s % 60);
+    $("head").textContent = gap > 0 ? `Start ${year()} with your favourite moment.` : `Happy New Year. Welcome to ${year()}.`;
+    $("ask").textContent = setup ? "Setup: open a scene, and mark the second that should hit midnight." : gap > 0 ? "Pick your scene. It plays itself into midnight." : "Missed midnight? Pick a scene and play it now.";
+    $("count").hidden = gap <= 0;
+    if (!now || setup) return;
+    const begin = target - lead(now) * 1000, wait = Math.ceil((begin - t) / 1000);
+    if (!started && wait > 0) {
+      if (rehearsing) { $("left").textContent = wait; $("left").classList.remove("long"); $("starts").textContent = `${now.film} starts in`; $("tip").textContent = lead(now) < 1 ? "Sound up." : `Sound up. Midnight lands ${long(lead(now))} after that.`; return; }
+      const h = Math.floor(wait / 3600);
+      $("left").textContent = (h ? h + ":" : "") + pad(Math.floor(wait / 60) % 60) + ":" + pad(wait % 60);
+      $("left").classList.toggle("long", h > 9);
+      $("starts").textContent = `${now.film} starts at ${clock(begin)} on ${new Date(begin).getDate()} ${new Date(begin).toLocaleString("en", { month: "long" })}`;
+      return;
+    }
+    if (!player) return;
+    if (!started) { // go
+      started = t; $("wait").hidden = true; $("try").hidden = true;
+      if (t - target < 60000) player.seek((now.from || 0) + Math.max(0, t - begin) / 1000);
+      else { target = t; player.seek(now.from || 0); } // opened after midnight
+      player.play();
+      return;
+    }
+    // Phones may refuse sound without a tap: start silent and ask for one.
+    if (!player.slack && !player.playing() && t - started > 2500 && !fixed) { fixed = 1; player.mute(true); player.play(); $("tap").hidden = false; }
+    // Pull the clip back into time if loading made it late.
+    const should = (now.from || 0) + (t - begin) / 1000;
+    if (player.playing() && t < target - 1500 && Math.abs(player.time() - should) > (player.slack || .8) && t - started > (player.slack ? 4000 : 1200)) { started = t; player.seek(should + (player.slack ? .8 : .15)); }
+    if (t < target) $("tname").textContent = `${long(Math.ceil((target - t) / 1000))} to midnight`;
+    else { $("bar").classList.add("done"); $("tname").textContent = rehearsing && gap > 0 ? "That's how midnight will feel." : `Happy ${year()}.`; $("try").hidden = false;
+      if (!landed) { landed = true; if (!rehearsing) count("midnight"); $("ways").hidden = false; fortune(); $("send").setAttribute("aria-expanded", "true"); $("try").textContent = "Play it again"; } }
+  }
+
+  $("try").addEventListener("click", soon);
+  $("tap").addEventListener("click", () => { player.mute(false); player.play(); $("tap").hidden = true; });
+  $("back").addEventListener("click", () => { const id = now && now.id; close(); const b = document.querySelector(`[data-id="${id}"]`); if (b) b.focus(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && now) $("back").click(); });
+  $("mark").addEventListener("click", () => {
+    if (!player) return;
+    now.moment = marks[now.id] = Math.round(player.time() * 10) / 10;
+    $("tname").textContent = `${now.film}  moment: ${now.moment}`; list();
+  });
+  $("send").addEventListener("click", () => { const w = $("ways"); w.hidden = !w.hidden; $("send").setAttribute("aria-expanded", String(!w.hidden)); });
+
+  // The tiny fortune. Same taps, same fortune: nothing here is random.
+  let step = 0, taps = {}, times = {}, since = 0, began = 0;
+  function fortune() { step = 0; taps = {}; times = {}; $("slip").hidden = $("slip0").hidden = $("anonw").hidden = false; $("slip1").hidden = $("slip2").hidden = $("ways2").hidden = true; }
+  $("go").addEventListener("click", () => { began = performance.now(); $("slip0").hidden = $("anonw").hidden = true; $("slip1").hidden = false; next(); });
+  function next() {
+    const x = QUESTIONS[step]; if (!x) return read();
+    $("q").textContent = x.ask; $("opts").textContent = "";
+    for (const [k, label] of Object.entries(x.options)) { const b = document.createElement("button"); b.textContent = label; b.dataset.v = k; b.addEventListener("click", () => { taps[x.key] = k; times[x.key] = (performance.now() - since) / 1000; step++; next(); }); $("opts").append(b); }
+    since = performance.now(); $("q").focus({ preventScroll: true });
+  }
+  function read() {
+    const a = taps, R = READINGS, asked = k => QUESTIONS.find(x => x.key === k), scene = now ? now.id : "";
+    // The longest pause counts only if it clearly stands out from the others.
+    const all = Object.entries(times).sort((x, y) => y[1] - x[1]), slow = all[0][1] > 4 && all[0][1] < 120 && all[0][1] > all[3][1] * 1.6 ? all[0] : null;
+    const [type, line] = R.type[`${a.idea}-${a.sting}`], says = `${R.goal[a.goal]} ${R.block[a.block]}`;
+    $("who").textContent = type; $("says").textContent = says; $("rule").textContent = `Your one rule: ${R.plan[a.block].join(" ").replace(/^If/, "if")}`;
+    const row = text => { const p = document.createElement("p"); p.textContent = text; $("why").append(p); }; $("why").textContent = "";
+    row(line); if (slow) row(`You took ${Math.round(slow[1])} seconds on "${asked(slow[0]).ask.replace(/\.+$/, "")}", longer than on anything else. That might be the one worth thinking about.`);
+    [R.sting[a.sting], R.control[a.control], R.head[a.head]].forEach(row);
+    $("slip1").hidden = true; $("slip2").hidden = false; $("who").focus({ preventScroll: true }); $("slip").scrollIntoView({ block: "nearest" });
+    sharing($("ways2"), `I'm ${type} in 2027. "${R.goal[a.goal]}" What are you?`, location.origin + "/new-year" + (scene ? "?scene=" + scene : ""));
+    count("cookie");
+    if ($("anon").checked && !navigator.globalPrivacyControl) fetch("/api/fortune", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers: a, scene, slowest: slow ? slow[0] : "", seconds: (performance.now() - began) / 1000, hour: new Date().getHours(), from: q.get("from") || "" }) })
+      .then(r => r.json()).then(r => { if (r.crowd) row(`${r.crowd}% of people here said the same thing gets in their way. You're not the only one.`); }).catch(() => {});
+    $("story").onclick = () => story(type, R.goal[a.goal], R.block[a.block]);
+  }
+  $("tell").addEventListener("click", () => { $("ways2").hidden = !$("ways2").hidden; });
+  async function story(type, one, two) {
+    count("share", "Story card");
+    try { await Promise.all([document.fonts.load('900 60px "Mona Sans Variable"'), document.fonts.load('700 46px "Mona Sans Variable"')]); } catch {}
+    const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+    const c = cv.getContext("2d"), face = (w, px) => c.font = `${w} ${px}px "Mona Sans Variable","Mona Sans","Arial Black",sans-serif`;
+    if ("fontStretch" in c) c.fontStretch = "expanded"; if ("letterSpacing" in c) c.letterSpacing = "-3px";
+    const wrap = (t, w) => { const out = []; let l = ""; for (const x of t.split(" ")) if (l && c.measureText(l + " " + x).width > w) { out.push(l); l = x; } else l = l ? l + " " + x : x; return [...out, l]; };
+    c.fillStyle = "#1f3bff"; c.fillRect(0, 0, 1080, 1920); c.fillStyle = "#d4ff3a"; c.beginPath(); c.arc(540, 2620, 1250, 0, 7); c.fill();
+    c.fillStyle = "#fff"; face(700, 48); c.fillText("In 2027, I'm", 80, 250);
+    let px = 200, lines; do { face(900, px); lines = wrap(type, 920); px -= 6; } while (lines.some(l => c.measureText(l).width > 920) || lines.length > 2);
+    c.fillStyle = "#d4ff3a"; lines.forEach((l, i) => c.fillText(l, 76, 280 + (px + 6) * (i + .82)));
+    c.save(); c.translate(540, 1060); c.rotate(-.035); c.fillStyle = "#0a103340"; c.fillRect(-452, -286, 930, 610); c.fillStyle = "#fff"; c.fillRect(-465, -305, 930, 610);
+    px = 68; let a, b; do { face(800, px); a = wrap(one, 820); b = wrap(two, 820); px -= 2; } while ((a.length + b.length) * (px + 10) + 30 > 530);
+    let y = -((a.length + b.length) * (px + 10) + 30) / 2 + px * .85; c.fillStyle = "#0a1033"; for (const l of a) { c.fillText(l, -410, y); y += px + 10; } y += 30; c.fillStyle = "#1f3bff"; for (const l of b) { c.fillText(l, -410, y); y += px + 10; } c.restore();
+    c.fillStyle = "#0a1033"; c.textAlign = "center"; face(900, 66); c.fillText("Hackers Club", 540, 1680); if ("letterSpacing" in c) c.letterSpacing = "0px"; face(600, 36); c.fillText(location.host + "/new-year", 540, 1745);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png")), file = new File([blob], "my-2027.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    const l = document.createElement("a"); l.href = URL.createObjectURL(blob); l.download = file.name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000); $("story").textContent = "Saved";
+  }
+
+  function list() {
+    $("list").textContent = "";
+    CLIPS.forEach((c, i) => {
+      const b = document.createElement("button"), [bg, fg] = looks[i % looks.length], add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); };
+      b.className = "clip"; b.dataset.id = c.id; b.style.setProperty("--c", bg); b.style.setProperty("--t", fg);
+      if (c.thumb) { const im = new Image(); im.alt = ""; im.src = c.thumb; im.onerror = () => { im.remove(); b.classList.remove("pic"); }; b.classList.add("pic"); b.append(im); }
+      else if (c.file) { const f = document.createElement("video"); f.muted = f.playsInline = true; f.preload = "metadata"; f.tabIndex = -1; f.src = c.file + "#t=" + Math.max(.1, c.moment); b.classList.add("pic"); b.append(f); }
+      add("h3", c.film, b);
+      const foot = document.createElement("div"); add("p", c.scene + (c.by ? `, added by ${c.by}` : ""), foot); add("p", setup ? `moment: ${c.moment}` : Date.now() < real() ? "Plays at " + clock(real() - lead(c) * 1000) : `Takes ${long(lead(c) + 10)}`, foot); b.append(foot);
+      b.addEventListener("click", () => open(c)); $("list").append(b);
+    });
+  }
+  $("ask-form").addEventListener("submit", async e => {
+    e.preventDefault(); $("req").disabled = true; $("got").textContent = "";
+    try {
+      const res = await fetch("/api/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ film: $("film").value, scene: $("scene").value, website: $("website").value }) });
+      const out = await res.json(); if (!out.ok) throw new Error(out.error);
+      e.target.reset(); $("got").textContent = "Got it. Come back and check before midnight.";
+    } catch (err) { $("got").textContent = err.message === "setup" ? "Requests aren't switched on yet. Nothing was saved." : "That didn't save. Check your connection and try again."; }
+    $("req").disabled = false;
+  });
+
+  list(); tick(); setInterval(tick, 200);
+  const friend = CLIPS.find(c => c.id === q.get("scene"));
+  if (friend) { $("ask").scrollIntoView(); const b = document.querySelector(`[data-id="${friend.id}"]`); b.focus(); }
+}
+</script>
+</body>
+</html>

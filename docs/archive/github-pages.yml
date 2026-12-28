@@ -1,0 +1,43 @@
+name: Site
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["website/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every scene and make the list
+        run: node website/new-year/build.js
+      - name: Get the site ready
+        run: |
+          mkdir _site
+          (cd website && tar cf - --exclude=signup-sheet.gs --exclude=hello.txt --exclude=build.js .) | tar xf - -C _site
+          # Link previews need full addresses
+          SITE="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          sed -i "s#content=\"share.jpg\"#content=\"$SITE/share.jpg\"#" _site/index.html
+          sed -i "s#content=\"share.jpg\"#content=\"$SITE/new-year/share.jpg\"#" _site/new-year/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v4
