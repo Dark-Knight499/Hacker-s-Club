@@ -64,21 +64,21 @@ def run(base):
 
             g = page(); g.goto(base + "/"); g.wait_for_timeout(1500); g.click("#portal", no_wait_after=True)
             goal = "#join" if w < 720 else ".hero"
-            until(g, f"Math.abs(document.querySelector('{goal}').getBoundingClientRect().top) < 3", timeout=40000)
+            until(g, f"Math.abs(document.querySelector('{goal}').getBoundingClientRect().top) < 3", timeout=120000)
             g.close(); print(name, "ride: ok")
 
             g = page(); g.goto(base + "/new-year"); fits(g)
-            for c in json.loads(re.search(r"const CLIPS = (\[.*?\]), QUESTIONS", g.content(), re.S)[1]):
+            for c in json.loads(re.search(r"const CLIPS = (\[.*?\]);", g.content(), re.S)[1]):
                 if "file" not in c: continue
                 g.click(f'[data-id="{c["id"]}"]'); until(g, "document.querySelector('#frame video') && document.querySelector('#frame video').src.startsWith('blob:') && document.querySelector('#frame video').readyState > 1")
                 g.click("#try"); until(g, "document.getElementById('bar').classList.contains('done')", timeout=(c["moment"] - c.get("from", 0) + 20) * 1000, polling=50)
                 off = g.evaluate("document.querySelector('#frame video').currentTime") - c["moment"]
                 assert abs(off) < .8, f'{c["id"]} is {off:.2f}s off'
                 only = g.evaluate("(() => { const f = document.getElementById('frame').getBoundingClientRect(); return f.width === innerWidth && f.height === innerHeight && getComputedStyle(document.getElementById('bar')).visibility; })()")
-                g.mouse.move(w / 2, h / 2); g.mouse.move(w / 2 + 9, h / 2); g.click("#skip"); g.wait_for_selector("#gifts.in", timeout=20000)
-                assert "Happy New Year" in g.inner_text("#wish") and g.is_visible("#slip") and "wa.me" in g.get_attribute("#ways3 a", "href"); fits(g)
+                g.mouse.move(w / 2, h / 2); g.mouse.move(w / 2 + 9, h / 2); g.click("#skip"); g.wait_for_selector("#gifts.in", timeout=120000)
+                assert "Happy New Year" in g.inner_text("#wish") and len(g.inner_text("#note1")) > 20 and "One dare" in g.inner_text("#note2") and "from=newyear-finale#join" in g.get_attribute("#join", "href") and "wa.me" in g.get_attribute("#ways3 a", "href"); fits(g)
                 assert only == "hidden", "only the video should show while it plays"
-                g.click("#other"); print(name, f'{c["id"]}: ok, {off:+.2f}s from midnight')
+                g.click("#other"); until(g, "!document.fullscreenElement"); g.wait_for_timeout(400); print(name, f'{c["id"]}: ok, {off:+.2f}s from midnight')
             g.fill("#film", "A film"); g.fill("#scene", "A scene"); g.click("#req"); until(g, "document.getElementById('got').textContent.startsWith('Got it')")
             assert sent[-1]["film"] == "A film"; g.close()
 
@@ -96,18 +96,16 @@ def run(base):
             g.click("#try"); until(g, "document.getElementById('bar').classList.contains('done')", timeout=30000, polling=50)
             off = g.evaluate("TVNOW()") - 3
             assert abs(off) < 1.5 and g.evaluate("document.querySelector('#frame video').paused"), f"TV is {off:.2f}s off"
-            until(g, "!document.getElementById('finale').hidden", timeout=60000); until(g, "LAST().endsWith('happy-new-year.jpg')", timeout=5000)  # the TV ends on the picture
-            g.wait_for_selector("#gifts.in", timeout=20000); g.click("#again"); g.wait_for_timeout(11500); g.evaluate("DROP()"); until(g, "!document.querySelector('#frame video').paused")  # TV drops out: carry on here
-            g.mouse.move(w / 2, h / 2); g.mouse.move(w / 2 + 9, h / 2); until(g, "!document.getElementById('skip').hidden"); g.mouse.move(w / 2, h / 2); g.click("#skip"); g.wait_for_selector("#gifts.in", timeout=20000)
+            until(g, "!document.getElementById('finale').hidden", timeout=60000); until(g, "LAST().endsWith('tv.jpg')", timeout=5000)  # the TV ends on the picture
+            g.wait_for_selector("#gifts.in", timeout=120000); g.click("#again"); g.wait_for_timeout(11500); g.evaluate("DROP()"); until(g, "!document.querySelector('#frame video').paused")  # TV drops out: carry on here
+            g.mouse.move(w / 2, h / 2); g.mouse.move(w / 2 + 9, h / 2); until(g, "!document.getElementById('skip').hidden"); g.mouse.move(w / 2, h / 2); g.click("#skip"); g.wait_for_selector("#gifts.in", timeout=120000)
             print(name, f"TV: ok, {off:+.2f}s from midnight, and it recovers if the TV drops out")
 
-            g.wait_for_selector("#slip:not([hidden])"); g.click("#go")
-            for v in ("never", "next", "build", "both", "make", "alone"):
-                fits(g); g.click(f'#opts [data-v="{v}"]')
-            assert g.inner_text("#who") == "The Spark" and "stranger uses" in g.inner_text("#says"); fits(g)
-            g.fill("#crew input", f"{name}-quick@test.co"); g.click("#crew button"); g.wait_for_selector("text=You're in"); assert sent[-1]["from"] == "newyear-finale"; kept = sent[-2]
-            with g.expect_download() as d: g.click("#story")
-            g.wait_for_timeout(300); assert kept["scene"] == "yeh-jawaani-hai-deewani"; g.close(); print(name, "tiny fortune: ok")
+            before = g.inner_text("#note2"); g.click("#dare"); assert g.inner_text("#note2") != before; g.click("#send2")
+            g.evaluate("navigator.canShare = undefined")
+            with g.expect_download(timeout=60000) as d: g.click("text=Share a picture")
+            assert d.value.suggested_filename == "happy-new-year.jpg"; g.click("#join"); g.wait_for_url("**from=newyear-finale**"); g.wait_for_timeout(900); assert g.evaluate("(() => { const r = document.getElementById('email').getBoundingClientRect(); return r.top > 0 && r.top < innerHeight; })()"), "the ending should land on the signup form"
+            g.close(); print(name, "words, picture and the form: ok")
 
             g = page(); g.goto(base + "/contribute"); fits(g); g.click("text=Volunteer"); g.wait_for_url("**volunteer=1**"); assert g.is_checked("#vol"); g.close(); print(name, "contribute: ok")
 

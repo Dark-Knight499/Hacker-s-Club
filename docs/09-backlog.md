@@ -5,7 +5,7 @@
 - [ ] `git add .`, `git commit -m "Launch Hackers Club"`, `git push`
 - [ ] Import the repo at vercel.com/new and deploy
 - [ ] Connect Neon for Production, set `ADMIN_PASSWORD`, redeploy
-- [ ] On the live site: one signup and one fortune, then find both in `/admin`
+- [ ] On the live site: one signup and one rehearsal, then find both in `/admin`
 - [ ] Rehearse YJHD and confirm its second (3, or 11?). To change it, rename the file
 - [ ] Real iPhone and a cheap Android, with sound
 - [ ] Play on a real TV
@@ -22,7 +22,7 @@
 
 ## Good ideas, not started
 
-- **What 2027 looks like:** a post on 1 January with what the cookies said, once there are a few hundred
+- **What 2027 looks like:** a post on 1 January with the most-picked scenes, once there are a few hundred
 - **Slow start:** a second of darkness, then the ring fades in and the name appears. Great for screen recordings
 - **Brightening horizon:** the New Year glow grows as midnight gets closer
 - **Boarding pass:** a story-sized card after signing up, "I crossed the horizon". Needs a name field

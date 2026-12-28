@@ -33,13 +33,9 @@ Add `?from=` to links you share: `?from=instagram`, `?from=whatsapp`. The New Ye
 
 ## What else we collect
 
-**From the cookie:** the six answers, the clip, the question they paused on most, total seconds, hour of the day, and where they came from. Only if the "Add my taps" box is ticked.
-
 **From the New Year page:** counts of picks, rehearsals, midnight plays and shares, by clip and by app.
 
-**Never:** names, emails, IP addresses or any id with either of these. A cookie can't be matched to a signup, and it should stay that way: the page promises it. Both are skipped when a browser sends the Global Privacy Control signal.
-
-`/admin` shows both, with a separate CSV of every cookie answer. **Patterns worth looking for:** what gets in the way most (that's your next event topic), whether people who came from WhatsApp differ from Instagram, and which clip goes with which goal.
+**Never:** names, emails, IP addresses or any id with these counts. They can't be matched to a signup, and it should stay that way.
 
 ## Built-in care
 
@@ -60,4 +56,4 @@ Add `?from=` to links you share: `?from=instagram`, `?from=whatsapp`. The New Ye
 
 ## Quiet counts
 
-`public/count.js` sends rough time on page, how far down people scrolled, phone or computer, and which forms were started. No id, no cookie, nothing typed, and nothing at all if the browser asks not to be tracked. They sit in the `events` table and are never joined to signups.
+`public/count.js` sends rough time on page, how far down people scrolled, phone or computer, and which forms were started. No id, no cookie, nothing typed, and nothing at all if the browser asks not to be tracked. They sit in the `events` table and are never joined to signups. It also counts how quickly people picked their first scene.

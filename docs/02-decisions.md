@@ -46,3 +46,6 @@ Newest at the bottom. Dates are 2026.
 | 28 Dec | The ending is fireworks over the castle, after the video finishes | The scene people picked shouldn't be covered | Fireworks over the video at midnight |
 | 28 Dec | Quiet counts: time on page, scroll depth, phone or computer, forms started | We learn without asking, and nothing says who it was. Pages say so | Asking people more questions |
 | 28 Dec | Security pass before launch | See `05-signups-and-dashboard.md` | Launching first |
+| 28 Dec | **Changed:** the castle is only at the end, and it's a real 3D render | The drawn one looked flat, and an ending should be a surprise | A drawn castle on the opening |
+| 28 Dec | **Removed:** the fortune quiz | A quiz is work. A line from what they already did, plus a random dare, is a gift | Six questions (kept in `archive/fortune-quiz/`) |
+| 28 Dec | After the fireworks, people go to the real signup form | One form, one place | A second, email-only form |

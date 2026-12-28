@@ -26,11 +26,13 @@
 
 ## The page, from top to bottom
 
-- `public/scene.js` draws the night: a castle made of chess pieces under the landing page's black hole. Tapping the sky sends up a firework.
-- While a scene plays, only the video shows. Moving the mouse or tapping brings the buttons back for a moment.
-- When the video ends: fireworks, 2027 written in sparks, "Happy New Year", then the fortune cookie, sharing and a one-field signup. Sounds are made in the browser.
+- **Opening:** the horizon, the promise, the time left, and the scenes to pick from, all before scrolling. No castle here, so it stays a surprise.
+- **Playing:** only the video. Moving the mouse or tapping brings the buttons back.
+- **Ending:** `public/castle.js`. It starts close to the walls, pulls back, writes 2027 in sparks, then "Happy New Year". How it was made: `docs/castle/`.
+- **After that:** a line made from how they used the page (their scene, how long they took to pick, how many they tried), a random dare, and the way to the real signup form at `/?from=newyear-finale#join`.
+- **Sharing:** warmer messages, and a picture with the castle and the name of their scene.
 - YouTube clips give way to the fireworks 45 seconds after midnight.
-- On a TV, the ending is a picture of the castle (`public/happy-new-year.jpg`). The moving fireworks stay on the phone or laptop, unless you cast the whole tab.
+- On a TV, the ending is a picture (`public/castle/tv.jpg`), unless you cast the whole tab.
 - People who asked their device for less motion get a still picture.
 
 ## Timing
@@ -81,23 +83,6 @@ English lists of this are everywhere. Bollywood is barely covered, so that's our
 - It only works on the live https site, because the TV fetches the clip itself. Not on localhost, and not for YouTube clips.
 - TVs fall asleep after a few minutes of waiting, so connect close to midnight. To show the countdown on the TV as well, cast the whole tab from Chrome's menu.
 - **Tested only against a simulated TV.** Try a real one before the 31st.
-
-## The tiny fortune
-
-A small slip that appears after the fireworks. Questions and every line it can say are in `lib/fortune.mjs`.
-
-| Tap | Borrowed idea | What it changes |
-|---|---|---|
-| What would sting more, a flop or never trying? | Regulatory focus | Your type, and one "why" |
-| Where does your head go at midnight? | Past, present or future focus | One "why" |
-| A wild idea at 2 am, you... | How you act on ideas | Your type |
-| Was 2026 yours, or did it happen to you? | Locus of control | One "why" |
-| 2027 should be the year you... | Goal | The fortune's first line |
-| What gets in the way? | Obstacle | The second line, and an if-then rule |
-
-- 8 types, 16 fortunes, 4 rules. The longest pause is mentioned only if it clearly stands out.
-- After 30 cookies, people also see what share of the crowd has the same obstacle.
-- It's inspired by psychology. It isn't a validated test, and the page says so. Don't present it as one.
 
 ## Clip rules
 

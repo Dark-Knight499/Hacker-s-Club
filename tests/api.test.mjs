@@ -36,16 +36,13 @@ try {
   assert((await post("/api/request", { film: "Om Shanti Om", scene: "Picture abhi baaki hai" })).ok);
   assert.equal((await post("/api/request", { film: "", scene: "x" })).error, "empty");
 
-  const answers = { sting: "never", head: "next", idea: "build", control: "both", goal: "make", block: "alone" };
-  assert.equal((await post("/api/fortune", { answers: { ...answers, goal: "rich" } })).error, "answers");
-  for (let i = 0; i < 30; i++) { const r = await post("/api/fortune", { answers: { ...answers, block: i % 3 ? "alone" : "time" }, scene: "yjhd", slowest: "block", seconds: 31.4, hour: 14, email: "leak@x.com" }); assert(r.ok); assert.equal(r.crowd, i === 29 ? 67 : null); }
-  const saved = (await s.db.query("select * from fortunes")).rows; assert.equal(saved.length, 30); assert(!JSON.stringify(saved).includes("leak@"), "cookies hold no names");
   assert((await post("/api/event", { kind: "share", scene: "yjhd", detail: "WhatsApp" })).ok); assert.equal((await post("/api/event", { kind: "spy" })).error, "kind");
 
   const shut = await fetch(s.url + "/admin"); assert(!(await shut.text()).includes("asha@x.com"), "dashboard is private");
   assert.equal((await fetch(s.url + "/admin/export")).status, 401); assert.equal((await fetch(s.url + "/admin/export", { headers: { Cookie: "club=guess" } })).status, 401);
   for (const p of ["/", "/new-year", "/new-year/add", "/contribute", clip]) assert.equal((await fetch(s.url + p)).status, 200, p);
   assert(!(await (await fetch(s.url + "/new-year")).text()).includes("__CLIPS__"));
+  assert((await post("/api/event", { kind: "speed", scene: "yjhd", detail: "Under 10 seconds" })).ok);
   // Security
   for (const p of ["/", "/new-year", "/new-year/add", "/contribute", "/admin", clip]) {
     const h = (await fetch(s.url + p)).headers; assert(h.get("content-security-policy"), "CSP on " + p); assert.equal(h.get("x-content-type-options"), "nosniff", p); assert.equal(h.get("x-frame-options"), "DENY", p);
