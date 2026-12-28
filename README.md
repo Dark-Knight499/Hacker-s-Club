@@ -43,7 +43,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The pages work straight away. Forms need a database, so copy `.env.example` to `.env.local` and fill it in if you want to try them.
+Open http://localhost:3000. The pages work straight away. Forms and `/admin` need a database.
+
+**Connect a database**
+
+1. Make a free Postgres database on [Neon](https://neon.com) and copy its connection string.
+2. Copy `.env.example` to `.env` and fill in the two lines:
+
+```
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+ADMIN_PASSWORD=at-least-12-characters
+```
+
+3. Run `npm run db`. It saves a test signup, reads it back and removes it. The tables make themselves.
+
+`.env` is in `.gitignore`. Never commit it, and never paste a real connection string into an issue, a pull request or a chat.
 
 | Want to change | Look in |
 |---|---|
