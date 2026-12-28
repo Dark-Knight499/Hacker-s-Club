@@ -41,3 +41,8 @@ Newest at the bottom. Dates are 2026.
 | 28 Dec | **Changed:** the fortune is a small white slip on the celebration screen, with no cookie drawing | The big page and the drawn cookie looked suspicious, and it belongs to the moment after the clip | A separate fortune page (kept in the archive) |
 | 28 Dec | Play on TV: Chromecast in Chrome, AirPlay in Safari | New Year is watched together, on the big screen | Only casting the browser tab |
 | 28 Dec | A `/contribute` page | One link to send anyone who wants to help, coder or not | Only the README |
+| 28 Dec | **Changed:** a clip is one video, and its name holds everything | Two or three files with matching names meant too many ways to slip | `name.mp4` with `name.yaml` |
+| 28 Dec | The New Year page got its own world: a chess castle under the black hole | The old one looked plain next to the landing page | A flat blue sky |
+| 28 Dec | The ending is fireworks over the castle, after the video finishes | The scene people picked shouldn't be covered | Fireworks over the video at midnight |
+| 28 Dec | Quiet counts: time on page, scroll depth, phone or computer, forms started | We learn without asking, and nothing says who it was. Pages say so | Asking people more questions |
+| 28 Dec | Security pass before launch | See `05-signups-and-dashboard.md` | Launching first |

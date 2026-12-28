@@ -12,20 +12,26 @@
 
 - `site/new-year.html`: the page, at `/new-year`
 - `site/add.html`: "Add your scene", at `/new-year/add`
-- `public/clips/`: the clips. `name.mp4`, `name.yaml`, and `name.jpg` if you want your own thumbnail
+- `public/clips/`: the clips, one video each
 - `lib/clips.mjs`: reads and checks them
 
-## The .yaml file
+## Naming a clip
 
-| Line | Needed | Meaning |
-|---|---|---|
-| `film` | yes | Up to 60 letters |
-| `scene` | yes | Up to 80 letters |
-| `midnight` | yes | The time in the video that lands at 12:00, like `12.5` or `1:11.6` |
-| `start` | no | Start playing here instead of at the beginning |
-| `by` | no | Contributor's name, shown on the card |
-| `order` | no | Smaller numbers come first |
-| `youtube` | no | The 11 characters after `v=`, instead of an `.mp4` |
+`Film - Moment - second.mp4`. That's the only rule, and `lib/clips.mjs` is forgiving: any capitals, underscores, extra spaces, long or short dashes, `12.5`, `12,5s`, `1m11.6` or `at 12.5`. The moment can be left out. `4 to 12.5` starts later. A name after the second is the contributor's credit.
+
+- A film typed in all small or all capital letters is tidied up: `om shanti om` becomes Om Shanti Om.
+- The shortest wait comes first in the list.
+- The link is made from the film's name: `/new-year?scene=om-shanti-om`.
+- Optional: a `.jpg` with the same name as your own thumbnail, and a `.yaml` with the same name for a YouTube clip (`youtube:`) or a film with a colon in it (`film: "..."`).
+
+## The page, from top to bottom
+
+- `public/scene.js` draws the night: a castle made of chess pieces under the landing page's black hole. Tapping the sky sends up a firework.
+- While a scene plays, only the video shows. Moving the mouse or tapping brings the buttons back for a moment.
+- When the video ends: fireworks, 2027 written in sparks, "Happy New Year", then the fortune cookie, sharing and a one-field signup. Sounds are made in the browser.
+- YouTube clips give way to the fireworks 45 seconds after midnight.
+- On a TV, the ending is a picture of the castle (`public/happy-new-year.jpg`). The moving fireworks stay on the phone or laptop, unless you cast the whole tab.
+- People who asked their device for less motion get a still picture.
 
 ## Timing
 
@@ -37,7 +43,7 @@
 - If a phone blocks sound, the clip starts silent with a "Tap for sound" button.
 - **Rehearse it now** counts down 10 seconds, then plays the clip from its start to its moment. A clip whose moment is 1:12 in takes 1:22.
 - All through January, picking a clip starts those 10 seconds straight away.
-- `?setup` lets you mark a scene's exact second. `?scene=yjhd` opens on a friend's pick.
+- `?setup` lets you mark a scene's exact second. `?scene=yeh-jawaani-hai-deewani` opens on a friend's pick.
 
 ## Scenes now
 
@@ -70,7 +76,7 @@ English lists of this are everywhere. Bollywood is barely covered, so that's our
 
 ## Play on TV
 
-- A "Play on TV" button appears on the clip screen when a Chromecast is on the same Wi-Fi (Chrome) or an AirPlay TV is near (Safari).
+- "Play on TV" is on every clip screen. It finds a Chromecast on the same Wi-Fi (Chrome) or an AirPlay TV (Safari), and says what to do if it finds none.
 - The phone or laptop keeps the countdown and tells the TV when to start. If the TV drops out, the clip carries on where you are.
 - It only works on the live https site, because the TV fetches the clip itself. Not on localhost, and not for YouTube clips.
 - TVs fall asleep after a few minutes of waiting, so connect close to midnight. To show the countdown on the TV as well, cast the whole tab from Chrome's menu.
@@ -78,7 +84,7 @@ English lists of this are everywhere. Bollywood is barely covered, so that's our
 
 ## The tiny fortune
 
-A small slip that appears after a clip lands. Questions and every line it can say are in `lib/fortune.mjs`.
+A small slip that appears after the fireworks. Questions and every line it can say are in `lib/fortune.mjs`.
 
 | Tap | Borrowed idea | What it changes |
 |---|---|---|

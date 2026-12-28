@@ -13,4 +13,4 @@ export const POST = form(async d => {
   const [r] = await query("select count(*)::int as total, count(*) filter (where block = $1)::int as same from fortunes", [a.block]);
   // Percentages only mean something once enough people have played.
   return { crowd: r.total >= 30 ? Math.round((r.same / r.total) * 100) : null };
-});
+}, "fortune", 40);

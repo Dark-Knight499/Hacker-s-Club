@@ -30,7 +30,8 @@ A Next.js app (App Router, plain JavaScript) on Vercel.
 - `lib/fortune.mjs`: the tiny fortune's questions and every line it can say.
 - `lib/db.mjs`: the only file that talks to Postgres. Makes its own tables. Works with a password or with Vercel's short-lived tokens.
 - `app/admin/`: private dashboard and CSV, behind `ADMIN_PASSWORD` (`lib/admin.mjs`).
-- `public/clips/`: `name.mp4`, `name.yaml`, optional `name.jpg`. Checked by `lib/clips.mjs`, and a mistake fails the build.
+- `public/clips/`: one video per clip, named `Film - Moment - 12.5.mp4`. Read by `lib/clips.mjs`, and a mistake fails the build.
+- `public/scene.js`: the castle and fireworks. `public/count.js`: anonymous page counts.
 
 ## Run it
 

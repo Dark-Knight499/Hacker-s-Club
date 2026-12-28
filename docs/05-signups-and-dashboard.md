@@ -43,9 +43,12 @@ Add `?from=` to links you share: `?from=instagram`, `?from=whatsapp`. The New Ye
 
 ## Built-in care
 
-- The same email twice makes one row, and nobody can overwrite another person's details.
+- Every visit gets its own row, so typing someone else's email can't change or lock their signup. The dashboard counts each email once and marks repeats.
 - Forms only work from our own site. A hidden field catches simple bots.
-- There's no limit on how often one person can submit. If spam starts, turn on Attack Mode in Vercel's firewall.
+- Forms are limited per minute for each internet address, and the dashboard password to 10 tries in 10 minutes. The counts stay in memory and are never saved. Each server counts alone, so also add a rate limit rule for `/api/` in Vercel's Firewall. If a real attack starts, turn on Attack Mode.
+- Pages send a Content Security Policy: only our own scripts, Google Cast and YouTube can run.
+- Only real `.mp4`, `.jpg` and `.yaml` files can go in `public/clips`. Anything else fails the build.
+- Connect the database to **Production only**, so a preview of someone's pull request can never reach real signups.
 - Anything typed is stored as plain text, also in the CSV.
 
 ## Privacy
@@ -54,3 +57,7 @@ Add `?from=` to links you share: `?from=instagram`, `?from=whatsapp`. The New Ye
 - Ask before adding anyone to a WhatsApp group, because everyone there sees their number.
 - To remove someone: Neon > SQL Editor > `delete from signups where email = 'their@email.com';`
 - Message every volunteer within a day or two.
+
+## Quiet counts
+
+`public/count.js` sends rough time on page, how far down people scrolled, phone or computer, and which forms were started. No id, no cookie, nothing typed, and nothing at all if the browser asks not to be tracked. They sit in the `events` table and are never joined to signups.

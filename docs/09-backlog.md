@@ -6,7 +6,7 @@
 - [ ] Import the repo at vercel.com/new and deploy
 - [ ] Connect Neon for Production, set `ADMIN_PASSWORD`, redeploy
 - [ ] On the live site: one signup and one fortune, then find both in `/admin`
-- [ ] Rehearse YJHD and confirm its second (3, or 11?)
+- [ ] Rehearse YJHD and confirm its second (3, or 11?). To change it, rename the file
 - [ ] Real iPhone and a cheap Android, with sound
 - [ ] Play on a real TV
 - [ ] Send yourself the link on WhatsApp and look at the preview

@@ -15,6 +15,6 @@ export const POST = form(async d => {
 
   const email = clean(d.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "email";
-  // Same email again: keep one row, and let this visit add to it.
-  await query("insert into signups (id, email, doing, source) values ($1, $2, $3, $4) on conflict (email) do update set id = excluded.id", [id, email, clean(d.doing, 40), clean(d.from, 40)]);
-});
+  // Each visit gets its own row, so typing someone else's email can't touch or lock their signup.
+  await query("insert into signups (id, email, doing, source) values ($1, $2, $3, $4) on conflict (id) do update set email = excluded.email, doing = excluded.doing", [id, email, clean(d.doing, 40), clean(d.from, 40)]);
+}, "join", 60);

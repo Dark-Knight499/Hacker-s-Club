@@ -41,12 +41,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:a
 <section class="band clip"><div class="in">
   <h2>Add a clip in three steps</h2>
   <ol class="steps">
-    <li><h3>Find the second</h3><p>Pick a clip under 25 MB, ideally under 30 seconds, saved as MP4. Note the second that should land at midnight. <a href="/new-year/add">This tool</a> finds it and makes the files for you.</p></li>
-    <li><h3>Write a few lines</h3><p>Next to <code>om-shanti-om.mp4</code>, make <code>om-shanti-om.yaml</code>:</p><pre id="yaml">film: Om Shanti Om
-scene: Picture abhi baaki hai
-midnight: 12.5
-by: Your name</pre><button id="copy">Copy this</button></li>
-    <li><h3>Send it in</h3><p>Drop both files on <a href="https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips">this GitHub page</a>. Press "Propose changes", then "Create pull request". Someone watches it, approves it, and it's live.</p></li>
+    <li><h3>Find the second</h3><p>Pick a clip under 25 MB, ideally under 30 seconds, saved as MP4. Note the second that should land at midnight. <a href="/new-year/add">This tool</a> finds it and names the video for you.</p></li>
+    <li><h3>Name it</h3><p>The name is the whole form. Film, moment, second:</p><pre id="yaml">Om Shanti Om - Picture abhi baaki hai - 12.5.mp4</pre><p style="margin-top:12px">Capitals don't matter. Want credit? Add your name at the end: <code>... - 12.5 - Asha.mp4</code></p></li>
+    <li><h3>Send it in</h3><p>Drop that one video on <a href="https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips">this GitHub page</a>. Press "Propose changes", then "Create pull request". Someone watches it, approves it, and it's live.</p></li>
   </ol>
 </div></section>
 <section class="band"><div class="in two">
@@ -57,14 +54,13 @@ npm run dev</pre><p style="margin-top:14px">Open <code>localhost:3000</code>, ch
 </div></section>
 <section class="band end"><div class="in">
   <h2 id="thanks">Be the first name here.</h2>
-  <p id="names">Add <code>by: Your name</code> to your clip and you'll show up on this page and on the clip's card.</p>
+  <p id="names">Put your name at the end of your clip's name and you'll show up on this page and on the clip's card.</p>
   <p>Never opened a pull request before? Good. Write to <a href="mailto:harshrajivjain2005@gmail.com">harshrajivjain2005@gmail.com</a> and we'll help you through it.</p>
 </div></section>
 <script>
 {
   const people = __PEOPLE__, $ = id => document.getElementById(id);
   if (people.length) { $("thanks").textContent = "Built by these people."; $("names").textContent = people.join(", "); }
-  $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("yaml").textContent + "\n"); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select it and copy"; } setTimeout(() => $("copy").textContent = "Copy this", 2000); });
 }
 </script>
 </body>

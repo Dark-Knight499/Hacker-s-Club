@@ -64,7 +64,6 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
         <button id="fwd" class="line" aria-label="Forward a tenth of a second">+0.1s</button>
       </div>
       <div class="row">
-        <button id="shot" class="line">Use this frame as thumbnail</button>
         <button id="begin" class="line">Start playing from here</button>
         <button id="test" class="line">Rehearse it</button>
       </div>
@@ -85,9 +84,9 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
   <section class="last" id="last" hidden>
     <h2>Now send it in</h2>
     <ol>
-      <li>Unzip the file you just downloaded.</li>
+      <li>Find the video you just downloaded. We named it for you: <b id="called" style="overflow-wrap:anywhere"></b></li>
       <li>Open the upload page and sign in to GitHub.</li>
-      <li>Drag the <span id="folder">three</span> files onto the page.</li>
+      <li>Drag that one video onto the page.</li>
       <li>Press "Propose changes", then "Create pull request".</li>
     </ol>
     <a class="btn" href="https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips">Open the upload page</a>
@@ -96,7 +95,7 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
 <script>
 {
   const $ = id => document.getElementById(id), v = $("v"), tenth = n => Math.round(n * 10) / 10;
-  let file = null, moment = null, from = 0, picked = false, testing = 0;
+  let file = null, moment = null, from = 0, testing = 0;
 
   function pick(f) {
     $("bad").textContent = "";
@@ -104,7 +103,7 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
     if (!/\.mp4$/i.test(f.name)) return $("bad").textContent = "That isn't an MP4. Save it as MP4 so it plays on every phone.";
     if (f.size > 25 * 1024 * 1024) return $("bad").textContent = `That video is ${Math.ceil(f.size / 1048576)} MB. Cut it under 25 MB, around the moment itself.`;
     if (v.src) URL.revokeObjectURL(v.src);
-    file = f; moment = null; from = 0; picked = false; testing = 0;
+    file = f; moment = null; from = 0; testing = 0;
     v.src = URL.createObjectURL(f); $("drop").hidden = true; $("work").hidden = false; $("last").hidden = true; marks();
   }
   v.addEventListener("error", () => { if (!file) return; $("work").hidden = true; $("drop").hidden = false; $("bad").textContent = "Your browser can't play that video. Try saving it again as a normal MP4."; });
@@ -126,8 +125,7 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
     $("marks").textContent = moment === null ? "Play it, pause at the perfect second, then tap \"This is midnight\"." : `Midnight lands at ${moment}s.` + (from ? ` Starts playing from ${from}s.` : "");
     $("test").disabled = moment === null;
   }
-  $("hit").addEventListener("click", () => { v.pause(); moment = tenth(v.currentTime); if (from > moment) from = 0; if (!picked) frame(); marks(); });
-  $("shot").addEventListener("click", () => { v.pause(); picked = true; frame(); });
+  $("hit").addEventListener("click", () => { v.pause(); moment = tenth(v.currentTime); if (from > moment) from = 0; frame(); marks(); });
   $("begin").addEventListener("click", () => {
     const t = tenth(v.currentTime);
     if (moment !== null && t > moment) return $("marks").textContent = "The start has to come before midnight.";
@@ -152,38 +150,17 @@ form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--
   const card = () => { $("cf").textContent = $("film").value || "Your film"; $("cs").textContent = ($("scene").value || "Your moment") + ($("by").value.trim() ? `, added by ${$("by").value.trim()}` : ""); };
   $("f").addEventListener("input", card); card();
 
-  // A small zip writer (files are stored as they are, videos don't shrink anyway).
-  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
-  const crc = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = table[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
-  function zip(files) {
-    const parts = [], index = [], enc = new TextEncoder(); let at = 0;
-    for (const [name, data] of files) {
-      const n = enc.encode(name), sum = crc(data);
-      const head = (sig, extra) => { const b = new Uint8Array((extra ? 46 : 30) + n.length), d = new DataView(b.buffer), o = extra ? 2 : 0; d.setUint32(0, sig, true); if (extra) d.setUint16(4, 20, true); d.setUint16(4 + o, 20, true); d.setUint16(12 + o, 0x5c21, true); d.setUint32(14 + o, sum, true); d.setUint32(18 + o, data.length, true); d.setUint32(22 + o, data.length, true); d.setUint16(26 + o, n.length, true); if (extra) d.setUint32(42, at, true); b.set(n, extra ? 46 : 30); return b; };
-      index.push(head(0x02014b50, true)); const h = head(0x04034b50, false); parts.push(h, data); at += h.length + data.length;
-    }
-    const size = index.reduce((s, b) => s + b.length, 0), end = new DataView(new ArrayBuffer(22));
-    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, at, true);
-    return new Blob([...parts, ...index, end.buffer], { type: "application/zip" });
-  }
-
-  $("f").addEventListener("submit", async e => {
+  $("f").addEventListener("submit", e => {
     e.preventDefault(); $("note").textContent = "";
     if (moment === null) return $("note").textContent = "First find the second that should hit midnight.";
     const film = $("film").value.trim(), scene = $("scene").value.trim(), by = $("by").value.trim();
     if (!film || !scene) return $("note").textContent = "Add the film and the moment.";
-    const plain = (film + " " + scene).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "");
-    const id = plain.length > 1 ? plain : "scene-" + Date.now().toString(36);
-    const yaml = [`film: ${JSON.stringify(film)}`, `scene: ${JSON.stringify(scene)}`, `midnight: ${moment}`, from && `start: ${from}`, by && `by: ${JSON.stringify(by)}`].filter(Boolean).join("\n") + "\n";
-    $("save").disabled = true;
-    try {
-      const jpg = await new Promise(ok => $("thumb").toBlob(ok, "image/jpeg", .84));
-      const bytes = async b => new Uint8Array(await b.arrayBuffer());
-      const out = zip([[id + ".mp4", await bytes(file)], [id + ".jpg", await bytes(jpg)], [id + ".yaml", new TextEncoder().encode(yaml)]]);
-      const a = document.createElement("a"); a.href = URL.createObjectURL(out); a.download = id + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      $("folder").textContent = "three"; $("last").hidden = false; $("last").scrollIntoView({ behavior: "smooth" });
-    } catch { $("note").textContent = "That didn't work. Try a shorter video."; }
-    $("save").disabled = false;
+    // The name carries everything, so there's nothing else to fill in. Some characters can't be in a file name.
+    const ok = t => t.replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ").replace(/\s+[-\u2013\u2014]+\s+/g, " ").replace(/\s+/g, " ").trim();
+    if (!ok(film) || !ok(scene)) return $("note").textContent = "Add the film and the moment in letters.";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = `${ok(film)} - ${ok(scene)} - ${from ? from + " to " : ""}${moment}${ok(by) ? " - " + ok(by) : ""}.mp4`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    $("called").textContent = a.download; $("last").hidden = false; $("last").scrollIntoView({ behavior: "smooth" });
   });
 }
 </script>

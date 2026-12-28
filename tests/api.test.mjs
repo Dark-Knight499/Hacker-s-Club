@@ -1,9 +1,14 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { readClips, readName } from "../lib/clips.mjs";
 import assert from "node:assert/strict";
 import { start } from "./server.mjs";
 
 const s = await start(), id = n => String(n).repeat(32).slice(0, 32);
 const post = async (path, body, headers = {}) => { const r = await fetch(s.url + path, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: typeof body === "string" ? body : JSON.stringify(body) }); return { status: r.status, ...(await r.json()) }; };
-const all = async () => (await s.db.query("select * from signups order by created_at")).rows;
+const clip = readClips().clips[0].file, all = async () => (await s.db.query("select * from signups order by created_at")).rows;
 try {
   // Many people at once, on a brand new database
   const crowd = await Promise.all(Array.from({ length: 12 }, (_, i) => post("/api/join", { step: 1, id: id("x") .slice(0, 20) + i, email: `p${i}@x.com`, doing: "Working" })));
@@ -14,18 +19,20 @@ try {
   let a = (await all()).find(r => r.email === "asha@x.com");
   assert.equal([a.doing, a.place, a.field, a.year, a.phone, a.volunteer, a.source].join("|"), "Studying|DJ Sanghvi|IT|4th year|+91 98765 43210|Design|instagram");
 
+  // A stranger types Asha's email: her row stays hers, and she can still add to it
   assert((await post("/api/join", { step: 1, id: id("b"), email: "asha@x.com" })).ok);
-  assert((await post("/api/join", { step: 2, id: id("b"), place: "Hacked", linkedin: "in/asha" })).ok);
-  a = (await all()).find(r => r.email === "asha@x.com");
-  assert.equal(a.place, "DJ Sanghvi", "details can't be overwritten"); assert.equal(a.linkedin, "in/asha"); assert.equal((await all()).length, 13, "same email, one row");
+  assert((await post("/api/join", { step: 2, id: id("b"), place: "Hacked", phone: "666" })).ok);
+  assert((await post("/api/join", { step: 2, id: id("a"), linkedin: "in/asha", place: "Changed" })).ok);
+  a = (await all()).find(r => r.id === id("a"));
+  assert.equal([a.place, a.phone, a.linkedin].join("|"), "DJ Sanghvi|+91 98765 43210|in/asha", "nobody can touch someone else's signup"); assert.equal((await all()).length, 14);
 
   assert.equal((await post("/api/join", { step: 1, id: id("c"), email: "nope" })).error, "email");
   assert.equal((await post("/api/join", { step: 2, id: id("z") })).error, "unknown");
   assert.equal((await post("/api/join", "{broken")).status, 400);
   assert.equal((await post("/api/join", { email: "x".repeat(6000) })).status, 413);
   assert.equal((await post("/api/join", { step: 1, id: id("d"), email: "d@x.com" }, { Origin: "https://elsewhere.com" })).status, 403);
-  assert((await post("/api/join", { step: 1, id: id("e"), email: "bot@x.com", website: "spam" })).ok); assert.equal((await all()).length, 13, "bots are ignored");
-  assert((await post("/api/join", { step: 1, id: id("f"), email: "f@x.com", doing: "'); drop table signups; --" })).ok); assert.equal((await all()).length, 14);
+  assert((await post("/api/join", { step: 1, id: id("e"), email: "bot@x.com", website: "spam" })).ok); assert.equal((await all()).length, 14, "bots are ignored");
+  assert((await post("/api/join", { step: 1, id: id("f"), email: "f@x.com", doing: "'); drop table signups; --" })).ok); assert.equal((await all()).length, 15);
   assert((await post("/api/request", { film: "Om Shanti Om", scene: "Picture abhi baaki hai" })).ok);
   assert.equal((await post("/api/request", { film: "", scene: "x" })).error, "empty");
 
@@ -37,8 +44,17 @@ try {
 
   const shut = await fetch(s.url + "/admin"); assert(!(await shut.text()).includes("asha@x.com"), "dashboard is private");
   assert.equal((await fetch(s.url + "/admin/export")).status, 401); assert.equal((await fetch(s.url + "/admin/export", { headers: { Cookie: "club=guess" } })).status, 401);
-  for (const p of ["/", "/new-year", "/new-year/add", "/contribute", "/clips/yjhd.mp4"]) assert.equal((await fetch(s.url + p)).status, 200, p);
+  for (const p of ["/", "/new-year", "/new-year/add", "/contribute", clip]) assert.equal((await fetch(s.url + p)).status, 200, p);
   assert(!(await (await fetch(s.url + "/new-year")).text()).includes("__CLIPS__"));
+  // Security
+  for (const p of ["/", "/new-year", "/new-year/add", "/contribute", "/admin", clip]) {
+    const h = (await fetch(s.url + p)).headers; assert(h.get("content-security-policy"), "CSP on " + p); assert.equal(h.get("x-content-type-options"), "nosniff", p); assert.equal(h.get("x-frame-options"), "DENY", p);
+  }
+  const crypto = await import("node:crypto"), sign = (t, key) => `club=${t}.${crypto.createHmac("sha256", key).update("hackers-club-admin " + t).digest("hex")}`;
+  const door = async Cookie => (await fetch(s.url + "/admin/export", { headers: { Cookie } })).status, soon = Date.now() + 1e6;
+  assert.equal(await door(sign(soon, "a-test-password")), 200, "a real login opens"); assert.equal(await door(sign(Date.now() - 1, "a-test-password")), 401, "old logins stop working");
+  assert.equal(await door(sign(soon, "wrong")), 401); assert.equal(await door(sign(soon, "a-test-password").replace(String(soon), String(soon + 5))), 401, "the end date can't be edited"); assert.equal(await door("club=undefined"), 401);
+  const flood = await Promise.all(Array.from({ length: 200 }, () => post("/api/request", { film: "spam", scene: "x" }))); assert(flood.filter(r => r.ok).length <= 10, "floods are slowed"); assert.equal(flood.at(-1).status, 429);
   console.log("API: all good");
 } finally { await s.stop(); }
 
@@ -48,4 +64,16 @@ try {
   assert.equal((await r.json()).error, "setup"); assert((await (await fetch(off.url + "/admin")).text()).includes("Set a password first"));
   console.log("Without a database: says so clearly");
 } finally { await off.stop(); }
+// Hostile files in a clip pull request must fail the check that runs before every deploy
+const evil = fs.mkdtempSync(path.join(os.tmpdir(), "clips-")), dir = path.join(evil, "public/clips"); fs.cpSync("public/clips", dir, { recursive: true });
+const check = () => spawnSync(process.execPath, [path.resolve("scripts/check-clips.mjs")], { cwd: evil, encoding: "utf8" });
+assert.equal(check().status, 0, "good clips pass");
+for (const [name, body] of [["x.html", "<script>1</script>"], ["x.svg", "<svg/>"], ["fake.mp4", "not a video"], ["wake up sid.mov", "x"], ["fake.jpg", "<script>"], ["x.mp4.html", "x"]]) { fs.writeFileSync(path.join(dir, name), body); const r = check(); assert.equal(r.status, 1, name); assert(r.stderr.includes(name), name); fs.rmSync(path.join(dir, name)); }
+fs.symlinkSync("/etc/passwd", path.join(dir, "x - 1.yaml")); assert.equal(check().status, 1, "links are refused");
+console.log("Hostile clip files: refused");
+for (const n of ["Om Shanti Om - Picture abhi baaki hai - 12.5", "om shanti om - picture abhi baaki hai - 12.5s", "OM_SHANTI_OM - PICTURE ABHI BAAKI HAI - 12,5", "  om shanti om –  picture abhi baaki hai – at 12.5 "]) { const r = readName(n); assert.deepEqual([r.film, r.scene, r.midnight], ["Om Shanti Om", "Picture abhi baaki hai", 12.5], n); }
+assert.deepEqual({ ...readName("3 Idiots - All is well - 5 to 1m12.5 - Asha") }, { film: "3 Idiots", scene: "All is well", midnight: 72.5, start: 5, by: "Asha" }); assert.equal(readName("wake up sid"), null);
+const real = fs.readdirSync(dir).find(f => f.endsWith(".mp4")); fs.rmSync(path.join(dir, "x - 1.yaml")); fs.copyFileSync(path.join(dir, real), path.join(dir, "wake up sid.MP4")); let c = check(); assert.equal(c.status, 1); assert(c.stderr.includes("Name it like this"));
+fs.renameSync(path.join(dir, "wake up sid.MP4"), path.join(dir, "WAKE UP SID - rain - 2.MP4")); c = check(); assert.equal(c.status, 0, c.stderr); assert(c.stdout.includes("wake-up-sid"));
+console.log("Messy clip names: understood");
 process.exit(0);

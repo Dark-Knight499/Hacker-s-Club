@@ -6,41 +6,33 @@
 
 Our New Year page plays your favourite movie moment **exactly at midnight**. Is yours missing? Add it. No coding.
 
-**1. Get your files ready.** Put these two in one place, with the same name:
+**1. Cut your video.** MP4, under 25 MB, ideally under 30 seconds.
+
+**2. Name it.** The film, the moment, and the second that should land at 12:00:
 
 ```
-om-shanti-om.mp4
-om-shanti-om.yaml
+Om Shanti Om - Picture abhi baaki hai - 12.5.mp4
 ```
 
-**2. Write three lines** in the `.yaml` file:
+**3. [Drop it here](https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips)**, press **Propose changes**, then **Create pull request**. Once we approve it, it goes live.
 
-```yaml
-film: Om Shanti Om
-scene: Picture abhi baaki hai
-midnight: 12.5
-```
+That's all. One video, no other files.
 
-`midnight` is the second in your video that should land at 12:00. `1:11.6` works too.
-
-**3. [Drop both files here](https://github.com/Dark-Knight499/Hacker-s-Club/upload/main/public/clips)**, press **Propose changes**, then **Create pull request**. Done. Once we approve it, it goes live.
-
-> **Even easier:** open `/new-year/add` on our site. Want other ways to help? See `/contribute`. Pick your video, tap the midnight second, and it makes the files for you.
+> **Even easier:** open `/new-year/add` on our site. Pick your video, tap the midnight second, and it names the file for you. Want other ways to help? See `/contribute`.
 
 <details>
-<summary><b>Rules and extras</b></summary>
+<summary><b>What if I get the name wrong?</b></summary>
 
-- MP4 only, under 25 MB, ideally under 30 seconds.
-- File names use small letters, numbers and dashes.
-- If a name has a colon, use quotes: `film: "Avengers: Endgame"`
+You mostly can't. All of these work:
 
-You can also add:
+- `om shanti om - picture abhi baaki hai - 12.5.mp4` (any capitals)
+- `Om_Shanti_Om - 12,5s.MP4` (underscores, commas, no moment)
+- `Endgame - The snap - 1m11.6.mp4` (minutes)
 
-| Add | What it does |
-|---|---|
-| `by: Your name` | Shows your name on the card |
-| `start: 4` | Starts playing later in the video |
-| `om-shanti-om.jpg` | Your own thumbnail. Without it, we use the midnight frame |
+If something is missing, the check tells you exactly what to change. Two extras, if you want them:
+
+- **Start later:** `Om Shanti Om - The line - 4 to 12.5.mp4` starts at second 4.
+- **Get credit:** add your name at the end, `... - 12.5 - Asha.mp4`.
 
 </details>
 
