@@ -10,8 +10,4 @@ docs/private/
 __pycache__/
 _to_delete/
 
-# Full film scenes stay on this computer. The public site plays them from YouTube.
-# The last two lines are the videos that were already public.
-public/clips/*.mp4
-!public/clips/Avengers Endgame*.mp4
-!public/clips/Yeh Jawaani*.mp4
+# All full film scenes in public/clips are published with the site.

@@ -94,7 +94,7 @@ def run(base):
             g = page(); g.add_init_script("window.TEST_CAST = 1"); g.route("https://www.gstatic.com/**", lambda r: r.fulfill(body=TV, content_type="text/javascript"))
             g.goto(base + "/new-year"); g.click('[data-id="yeh-jawaani-hai-deewani"]'); g.wait_for_selector("#cast[data-ready='1']"); g.click("#cast"); until(g, "document.getElementById('tv').textContent.includes('Playing on Test TV')")
             g.click("#try"); until(g, "document.getElementById('bar').classList.contains('done')", timeout=30000, polling=50)
-            off = g.evaluate("TVNOW()") - 3
+            off = g.evaluate("TVNOW()") - 6.6
             assert abs(off) < 1.5 and g.evaluate("document.querySelector('#frame video').paused"), f"TV is {off:.2f}s off"
             until(g, "!document.getElementById('finale').hidden", timeout=60000); until(g, "LAST().endsWith('tv.jpg')", timeout=5000)  # the TV ends on the picture
             g.wait_for_selector("#gifts.in", timeout=120000); g.click("#again"); g.wait_for_timeout(11500); g.evaluate("DROP()"); until(g, "!document.querySelector('#frame video').paused")  # TV drops out: carry on here

@@ -1,8 +1,10 @@
 # Every scene on the New Year page: its row, and its place on the big screen (feature 1 to 6).
 # If the video is in public/clips, that plays, and its midnight is the number in its name.
 # If not, YouTube plays, with these seconds: start, midnight, and end (when the fireworks begin).
+# permission: "waiting", or who said yes and when, like "Dharma, mail of 3 Jan 2027". See them all with: npm run clips
 - film: "Avengers: Infinity War"
   scene: "Thanos snaps his fingers"
+  permission: waiting
   youtube: "zWhEgdh0X9c"
   start: 45.6
   midnight: 70.1
@@ -11,6 +13,7 @@
 
 - film: "Back to the Future"
   scene: "The lightning strike"
+  permission: waiting
   youtube: "4vHPWrOaYD8"
   start: 88.6
   midnight: 112.6
@@ -20,6 +23,7 @@
 
 - film: "Die Hard"
   scene: "Hans lets go"
+  permission: waiting
   youtube: "cnQEo4bazIo"
   start: 49.6
   midnight: 69.7
@@ -28,6 +32,7 @@
 
 - film: "Forrest Gump"
   scene: "The New Year's Eve ball"
+  permission: waiting
   youtube: "9czDjY0EtGM"
   start: 75
   midnight: 98.2
@@ -36,6 +41,7 @@
 
 - film: "Friends"
   scene: "Ross and Rachel's first kiss"
+  permission: waiting
   youtube: "YVRmfWT84ME"
   start: 130.2
   midnight: 152.4
@@ -44,6 +50,7 @@
 
 - film: "How to Lose a Guy in 10 Days"
   scene: "The kiss on the bridge"
+  permission: waiting
   youtube: "dJQFM2u8OmE"
   start: 189.1
   midnight: 206.7
@@ -52,6 +59,7 @@
 
 - film: "Om Shanti Om"
   scene: "Picture abhi baaki hai"
+  permission: waiting
   youtube: "D6eJo5XdMhc"
   start: 38.6
   midnight: 70.2
@@ -61,6 +69,7 @@
 
 - film: "Rocky"
   scene: "The top of the steps"
+  permission: waiting
   youtube: "_YYmfM2TfUA"
   start: 120.5
   midnight: 139.9
@@ -69,6 +78,7 @@
 
 - film: "Spider-Man: Into the Spider-Verse"
   scene: "The leap of faith"
+  permission: waiting
   youtube: "yoS74R-qKIY"
   start: 28.6
   midnight: 45.4
@@ -78,6 +88,7 @@
 
 - film: "SpongeBob SquarePants"
   scene: "Goofy Goober Rock"
+  permission: waiting
   youtube: "6oqDVSk3omk"
   start: 66
   midnight: 83.1
@@ -86,6 +97,7 @@
 
 - film: "Stranger Things"
   scene: "Max wakes up"
+  permission: waiting
   youtube: "bV0RAcuG2Ao"
   start: 185.2
   midnight: 206.9
@@ -94,6 +106,7 @@
 
 - film: "The Apartment"
   scene: "The lights go out"
+  permission: waiting
   youtube: "r8rQPZHCvuw"
   start: 53.3
   midnight: 76.8
@@ -102,6 +115,7 @@
 
 - film: "The Great Gatsby"
   scene: "The toast"
+  permission: waiting
   youtube: "2zHHkSu1br4"
   start: 48.8
   midnight: 67.5
@@ -111,6 +125,7 @@
 
 - film: "The Incredibles"
   scene: "Where's my super suit?"
+  permission: waiting
   youtube: "5kw9A39j57c"
   start: 0
   midnight: 18.5
@@ -119,6 +134,7 @@
 
 - film: "The Lord of the Rings"
   scene: "So it begins"
+  permission: waiting
   youtube: "QYSYAHDKtvM"
   start: 0
   midnight: 17.2
@@ -126,6 +142,7 @@
 
 - film: "The Matrix"
   scene: "Neo flies"
+  permission: waiting
   youtube: "42JkG-REhIg"
   start: 55.1
   midnight: 91.6
@@ -134,6 +151,7 @@
 
 - film: "Trading Places"
   scene: "Merry New Year!"
+  permission: waiting
   youtube: "5HL0HpZ9ESc"
   start: 3
   midnight: 12.2
@@ -142,6 +160,7 @@
 
 - film: "When Harry Met Sally"
   scene: "The New Year's Eve kiss"
+  permission: waiting
   youtube: "0c2w8i1KOd8"
   start: 120.5
   midnight: 143.1
@@ -150,6 +169,7 @@
 
 - film: "Wicked"
   scene: "Defying Gravity"
+  permission: waiting
   youtube: "y0MMcipv-Yg"
   start: 395.5
   midnight: 409.9
@@ -158,10 +178,12 @@
 
 - film: "Avengers Endgame"
   scene: "The snap"
+  permission: waiting
   genre: "Action"
   feature: 2
 
 - film: "Yeh Jawaani Hai Deewani"
   scene: "The New Year call"
+  permission: waiting
   genre: "Love stories"
   feature: 1
