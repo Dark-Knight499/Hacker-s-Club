@@ -21,9 +21,10 @@
 `Film - Moment - second.mp4`. That's the only rule, and `lib/clips.mjs` is forgiving: any capitals, underscores, extra spaces, long or short dashes, `12.5`, `12,5s`, `1m11.6` or `at 12.5`. The moment can be left out. `4 to 12.5` starts later. A name after the second is the contributor's credit.
 
 - A film typed in all small or all capital letters is tidied up: `om shanti om` becomes Om Shanti Om.
-- The shortest wait comes first in the list.
+- The shortest wait comes first in each row.
 - The link is made from the film's name: `/new-year?scene=om-shanti-om`.
 - Optional: a `.jpg` with the same name as your own thumbnail, and a `.yaml` with the same name for a YouTube clip (`youtube:`) or a film with a colon in it (`film: "..."`).
+- In that `.yaml`, `genre: "Comedy"` picks the row, `feature: 1` puts it among the big ones on top (1, 2, 3 is the order), and `end: 72.2` starts the fireworks at that second of the video. All optional. A scene without a genre goes in the row "Sent in by you".
 
 ## The page, from top to bottom
 

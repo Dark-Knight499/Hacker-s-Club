@@ -55,3 +55,5 @@ Newest at the bottom. Dates are 2026.
 | 29 Dec | The ending shows only the castle and the wish. A dare, sharing and joining wait below, for people who scroll | Two cards covered the best moment | Cards on top of the castle |
 | 29 Dec | The way through the black hole opens in five greens, then arcs rise behind the pawn | One flat lime felt empty | A plain lime screen |
 | 29 Dec | **Changed:** uploads go ahead now, behind a switch that starts off. Approve one by one, publish in one batch | These clips are for this New Year, so waiting until January makes no sense | After New Year; a deployment per clip |
+| 29 Dec | **Changed:** back to one flat lime opening, without the green rings and arcs | The plain one looked better | Five greens and arcs |
+| 29 Dec | Scenes sit in rows by kind of story, with three big ones on top. Every row ends with "Your scene here" | Twenty equal boxes gave no place to start, and people should see that they can add their own | One flat grid; one "Add yours" card at the end |

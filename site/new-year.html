@@ -23,13 +23,19 @@ button:hover,.btn:hover{background:#fff}
 /* The opening: a promise, the time left, and the scenes, all before you scroll */
 .sky{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:16px var(--edge) clamp(56px,8vh,96px);display:flex;flex-direction:column}
 .sky::before{content:"";position:absolute;z-index:-2;--w:max(210vw,1500px);left:50%;top:calc(66svh - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 78.4%,var(--blue) 81%,#0d1a80 86%,#03061a00 96%)}
-.sky::after{content:"";position:absolute;z-index:-1;left:50%;top:66svh;width:max(210vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid var(--pale)}
+.sky::after{content:"";position:absolute;z-index:-1;left:50%;top:66svh;width:max(210vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid var(--pale);box-shadow:0 900px var(--night),0 1800px var(--night),0 2700px var(--night)}
 .home{align-self:start;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:19px}
 .sky h1{margin-top:clamp(20px,5vh,56px);font-size:clamp(36px,5.3vw,78px);max-width:14em}
 .count{display:flex;gap:clamp(18px,3vw,44px);margin-top:clamp(18px,3.4vh,36px)}
 .count div{font-size:15px;font-weight:600;color:var(--soft);line-height:1.3}.count b{display:block;color:#fff;font-size:clamp(38px,4.6vw,68px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .choose{margin-top:auto;padding-top:clamp(30px,6vh,64px)}.choose h2{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em;margin-bottom:18px}
-#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+#list{display:grid;gap:clamp(30px,5vh,52px)}
+.top{display:grid;grid-template-columns:1.9fr 1fr;gap:20px}.top .clip{min-height:clamp(200px,29vh,290px)}.top .clip:first-child{grid-row:span 2}.top .clip:only-child{grid-column:1/-1}.top .clip:first-child h3{font-size:clamp(34px,4.4vw,66px);line-height:1}
+.shelf>div:first-child{display:flex;align-items:center;gap:10px;min-height:44px}.shelf>div:first-child h3{margin-right:auto;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.03em}
+.arrow{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff59}.arrow:hover{background:var(--lime);color:var(--navy)}.arrow:disabled{opacity:.3;pointer-events:none}.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--edge);margin:0 calc(-1*var(--edge));padding:12px var(--edge) 18px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip .clip{flex:0 0 clamp(250px,22vw,330px);min-height:clamp(180px,14.5vw,216px);padding:18px 20px;gap:5px;scroll-snap-align:start}.strip .clip h3{font-size:clamp(21px,1.7vw,25px);line-height:1.08}.strip .clip p{font-size:15px}.strip .clip.add svg{width:36px;height:36px}
+.yours{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 40px;padding:clamp(24px,3vw,44px);background:var(--lime);color:var(--navy)}.yours h3{font-size:clamp(26px,3.2vw,48px);letter-spacing:-.045em;line-height:1}.yours p{margin-top:12px;font-weight:600;max-width:34em}.yours .btn{background:var(--navy);color:#fff;justify-self:start}
 .clip{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-align:left;min-height:clamp(250px,37vh,380px);padding:24px;background:var(--c);color:var(--t);box-shadow:0 18px 50px #0006;transition:transform .3s,box-shadow .3s}
 .clip:hover{background:var(--c);transform:translateY(-8px);box-shadow:0 26px 60px #000a,0 0 0 3px var(--lime)}.clip>*{position:relative;z-index:1}
 .clip img,.clip video{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.clip:hover img,.clip:hover video{transform:scale(1.05)}
@@ -75,7 +81,7 @@ button:hover,.btn:hover{background:#fff}
 .then .share i{width:72px;height:72px;border-radius:50%;background:#fff;transition:background .2s,transform .2s}.then .share a:hover i,.then .share button:hover i{background:var(--lime);transform:translateY(-4px)}
 .share i{display:grid;place-items:center;flex:none;color:var(--navy)}.share i::before{content:"";width:46%;height:46%;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .bar .share a,.bar .share button{gap:9px}.bar .share i{width:20px;height:20px}.bar .share i::before{width:100%;height:100%}
-@media(max-width:760px){#ask-form{grid-template-columns:minmax(0,1fr)}#list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--edge));padding:8px var(--edge) 14px;gap:14px;scrollbar-width:none}#list::-webkit-scrollbar{display:none}.clip{flex:0 0 76vw;scroll-snap-align:center;min-height:40svh;padding:20px}.sky::before{top:calc(56svh - .15*var(--w))}.sky::after{top:56svh}.sky{padding-bottom:34px}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.then{min-height:78svh}.then .share i{width:62px;height:62px}.then .share{gap:20px 20px}}
+@media(max-width:760px){#ask-form{grid-template-columns:minmax(0,1fr)}.top{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--edge));padding:8px var(--edge) 14px;gap:14px;scrollbar-width:none}.top::-webkit-scrollbar{display:none}.top .clip{flex:0 0 76vw;scroll-snap-align:center;min-height:40svh;padding:20px}.top .clip:first-child h3{font-size:clamp(26px,2.3vw,34px)}.strip{gap:12px}.strip .clip{flex-basis:62vw;min-height:42vw;padding:16px}.yours{grid-template-columns:minmax(0,1fr)}.sky::before{top:calc(56svh - .15*var(--w))}.sky::after{top:56svh}.sky{padding-bottom:34px}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.then{min-height:78svh}.then .share i{width:62px;height:62px}.then .share{gap:20px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -368,7 +374,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
     else {
       if (!landed) { landed = true; $("bar").classList.add("done"); $("skip").hidden = false; $("tname").textContent = `Happy ${year()}.`; if (!rehearsing) count("midnight"); }
       // YouTube videos can be long, so those give way to the fireworks after 45 seconds
-      if (player.ended() || t > target + (now.file ? 600000 : 45000)) finale();
+      if (player.ended() || now.end && t - target > (now.end - now.moment) * 1000 || t > target + (now.file ? 600000 : 45000)) finale();
     }
   }
 
@@ -406,16 +412,35 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
 
   function list() {
     $("list").textContent = "";
-    CLIPS.forEach((c, i) => {
-      const b = document.createElement("button"), [bg, fg] = looks[i % looks.length], add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); };
+    const make = (tag, name, to) => { const e = document.createElement(tag); e.className = name; to.append(e); return e; }, arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    // The big ones on top, then what people sent in, then a row for each kind of story, longest row first.
+    const big = CLIPS.filter(c => c.feature).sort((a, b) => a.feature - b.feature), sent = CLIPS.filter(c => !c.feature && !c.genre), kinds = new Map();
+    for (const c of CLIPS) if (!c.feature && c.genre) kinds.set(c.genre, [...(kinds.get(c.genre) || []), c]);
+    const rows = [...kinds].sort((a, b) => b[1].length - a[1].length); if (sent.length) rows.unshift(["Sent in by you", sent]);
+    let i = 0;
+    const card = (c, to) => {
+      const b = document.createElement("button"), [bg, fg] = looks[i++ % looks.length], add = (tag, text, to) => { const e = document.createElement(tag); e.textContent = text; to.append(e); };
       b.className = "clip"; b.dataset.id = c.id; b.style.setProperty("--c", bg); b.style.setProperty("--t", fg);
-      if (c.thumb) { const im = new Image(); im.alt = ""; im.src = c.thumb; im.onerror = () => { im.remove(); b.classList.remove("pic"); }; b.classList.add("pic"); b.append(im); }
+      if (c.thumb) { const im = new Image(); im.alt = ""; im.loading = "lazy"; im.onerror = () => { const small = c.thumb.replace("maxresdefault", "mqdefault"); if (im.src !== small && small !== c.thumb) return im.src = small; im.remove(); b.classList.remove("pic"); }; im.src = c.thumb; b.classList.add("pic"); b.append(im); }
       else if (c.file) { const f = document.createElement("video"); f.muted = f.playsInline = true; f.preload = "metadata"; f.tabIndex = -1; f.src = c.file + "#t=" + Math.max(.1, c.moment); b.classList.add("pic"); b.append(f); }
       add("h3", c.film, b);
       const foot = document.createElement("div"); add("p", [c.scene, c.by && `added by ${c.by}`].filter(Boolean).join(", "), foot); add("p", setup ? `moment: ${c.moment}` : Date.now() < real() ? "Plays at " + clock(real() - lead(c) * 1000) : `Takes ${long(lead(c) + 10)}`, foot); b.append(foot);
-      b.addEventListener("click", () => open(c)); $("list").append(b);
+      b.addEventListener("click", () => open(c)); to.append(b);
+    };
+    if (big.length) { const top = make("div", "top", $("list")); big.forEach(c => card(c, top)); }
+    rows.forEach(([name, clips], n) => {
+      const shelf = make("section", "shelf", $("list")), head = make("div", "", shelf), strip = make("div", "strip", shelf); shelf.setAttribute("aria-label", name); strip.dataset.row = name;
+      make("h3", "", head).textContent = name;
+      const [l, r] = [["Earlier scenes", "M15 5L8 12L15 19", -1], ["More scenes", "M9 5L16 12L9 19", 1]].map(([say, d, way]) => { const a = make("button", "arrow", head); a.type = "button"; a.innerHTML = arrow(d); a.setAttribute("aria-label", `${say}: ${name}`); a.addEventListener("click", () => strip.scrollBy({ left: way * strip.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" })); return a; });
+      const ends = () => { const far = strip.scrollWidth - strip.clientWidth; l.hidden = r.hidden = far < 4; l.disabled = strip.scrollLeft < 4; r.disabled = strip.scrollLeft > far - 4; };
+      clips.forEach(c => card(c, strip));
+      // Every row ends with an empty seat.
+      const seat = make("a", "clip add", strip); seat.href = "/new-year/add"; seat.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4V44M4 24H44"/></svg><h3>Your scene here</h3><p>Add one in a few minutes.</p>';
+      strip.addEventListener("scroll", ends, { passive: true }); new ResizeObserver(ends).observe(strip); ends();
+      if (n === Math.min(1, rows.length - 1)) invite();
     });
-    const more = document.createElement("a"); more.className = "clip add"; more.href = "/new-year/add"; more.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4V44M4 24H44"/></svg><h3>Add yours</h3><p>One video. A few minutes.</p>'; $("list").append(more);
+    if (!rows.length) invite();
+    function invite() { const y = make("section", "yours", $("list")); y.innerHTML = '<div><h3>Which moment would you start the year with?</h3><p>Add it here and other people can start their year with it too. Put your name on the card if you like.</p></div><a class="btn" href="/new-year/add">Add your scene</a>'; }
   }
   $("ask-form").addEventListener("submit", async e => {
     e.preventDefault(); $("req").disabled = true; $("got").textContent = "";
@@ -429,7 +454,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
 
   // New scenes appear by themselves. Never while someone has a scene open: nothing moves during their countdown.
   let fresh = null, asked = Date.now();
-  const show = () => { if (!fresh || now) return; const on = document.activeElement && document.activeElement.dataset.id, left = $("list").scrollLeft; CLIPS.splice(0, CLIPS.length, ...fresh); fresh = null; list(); $("list").scrollLeft = left; const b = on && document.querySelector(`[data-id="${CSS.escape(on)}"]`); if (b) b.focus({ preventScroll: true }); };
+  const show = () => { if (!fresh || now) return; const on = document.activeElement && document.activeElement.dataset.id, at = new Map([...document.querySelectorAll("[data-row]")].map(s => [s.dataset.row, s.scrollLeft])); CLIPS.splice(0, CLIPS.length, ...fresh); fresh = null; list(); document.querySelectorAll("[data-row]").forEach(s => s.scrollLeft = at.get(s.dataset.row) || 0); const b = on && document.querySelector(`[data-id="${CSS.escape(on)}"]`); if (b) b.focus({ preventScroll: true }); };
   const news = async () => { if (document.hidden || Date.now() - asked < 55000) return; asked = Date.now(); try { const r = await fetch("/api/clips", { cache: "no-store" }), l = r.ok && await r.json(); if (Array.isArray(l) && l.length && JSON.stringify(l) !== JSON.stringify(CLIPS)) { fresh = l; show(); } } catch {} };
   if (!setup) { setInterval(news, 300000); document.addEventListener("visibilitychange", news); }
   list(); tick(); setInterval(tick, 200);

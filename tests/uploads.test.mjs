@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { start } from "./server.mjs";
 import { bucket, github } from "./bucket.mjs";
 
-const B = await bucket(), DIR = "public/clips/", mine = fs.readdirSync(DIR), G = await github(Object.fromEntries(mine.map(f => [DIR + f, fs.readFileSync(DIR + f)])));
+const B = await bucket(), DIR = "public/clips/", mine = fs.readdirSync(DIR), had = new Set(mine.filter(f => /\.(mp4|ya?ml)$/i.test(f)).map(f => f.replace(/\.\w+$/, ""))).size, G = await github(Object.fromEntries(mine.map(f => [DIR + f, fs.readFileSync(DIR + f)])));
 const env = { ...B.env, ...G.env, ADMIN_PASSWORD: "a-test-password" }, s = await start(env);
 Object.assign(process.env, env, { DATABASE_URL: s.link });
 const U = await import("../lib/uploads.mjs"), { writeName, readName } = await import("../lib/clips.mjs"), { cleanerReady } = await import("../lib/video.mjs"), { query } = await import("../lib/db.mjs");
@@ -40,7 +40,7 @@ try {
 
   // What was committed passes the check that runs before every deployment
   const site = fs.mkdtempSync(path.join(os.tmpdir(), "site-")), build = () => { fs.rmSync(path.join(site, "public"), { recursive: true, force: true }); fs.mkdirSync(path.join(site, DIR), { recursive: true }); fs.cpSync("content", path.join(site, "content"), { recursive: true }); for (const [k, v] of Object.entries(G.now())) if (!k.includes("pushed")) fs.writeFileSync(path.join(site, k), G.bytes(v)); const c = spawnSync(process.execPath, [path.resolve("scripts/check.mjs")], { cwd: site, encoding: "utf8" }); assert.equal(c.status, 0, c.stderr); return c.stdout; };
-  assert(build().includes("4 clips")); await U.takeDown(b.id); assert(build().includes("3 clips")); assert.equal((await row(b.id)).state, "removed"); console.log("The site still builds after publishing and after taking down");
+  assert(build().includes(`${had + 2} clips`)); await U.takeDown(b.id); assert(build().includes(`${had + 1} clips`)); assert.equal((await row(b.id)).state, "removed"); console.log("The site still builds after publishing and after taking down");
 
   // Permits
   await wipe(); const p = await ask({}), who = jar();
