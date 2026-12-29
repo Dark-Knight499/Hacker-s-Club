@@ -12,8 +12,10 @@
 
 - `public/icons/`: WhatsApp, X, Telegram and GitHub icons from [Simple Icons](https://simpleicons.org) (CC0)
 - `site/new-year.html`: the page, at `/new-year`
-- `site/add.html`: "Add your scene", at `/new-year/add`
+- `site/add.html`: "Add your scene", at `/new-year/add`. A YouTube link with a start, a midnight and a fireworks second, or a video.
+- `lib/links.mjs`: the YouTube links people send. They wait on the dashboard until someone puts them live, then show up within a minute, without a new deployment.
 - `public/clips/`: the clips, one video each
+- `content/scenes.yaml`: the list of scenes, each with its row and a YouTube link. If the video is in `public/clips`, it plays. If not, YouTube plays. The full film scenes stay on the laptop (`.gitignore`), so the public site uses YouTube for them.
 - `lib/clips.mjs`: reads and checks them
 
 ## Naming a clip
@@ -23,12 +25,14 @@
 - A film typed in all small or all capital letters is tidied up: `om shanti om` becomes Om Shanti Om.
 - The shortest wait comes first in each row.
 - The link is made from the film's name: `/new-year?scene=om-shanti-om`.
-- Optional: a `.jpg` with the same name as your own thumbnail, and a `.yaml` with the same name for a YouTube clip (`youtube:`) or a film with a colon in it (`film: "..."`).
-- In that `.yaml`, `genre: "Comedy"` picks the row, `feature: 1` puts it among the big ones on top (1, 2, 3 is the order), and `end: 72.2` starts the fireworks at that second of the video. All optional. A scene without a genre goes in the row "Sent in by you".
+- Optional: a `.jpg` with the same name as your own thumbnail, but `public/previews` comes first.
+- In `content/scenes.yaml`, `genre: "Comedy"` picks the row, `feature: 1` puts it among the big ones on top (1, 2, 3 is the order), and `end: 72.2` starts the fireworks at that second of the video. All optional. A scene without a genre goes in the row "Sent in by you".
 
 ## The page, from top to bottom
 
-- **Opening:** the horizon, the promise, the time left, and the scenes to pick from, all before scrolling. No castle here, so it stays a surprise.
+- **Opening film:** 5, 4, 3, 2, 1, then seven scenes, 10.7 seconds, no sound (`public/previews/open.mp4`, upright for phones in `open-tall.mp4`). It has Skip and "Pick this one". It runs once per visit, never for a friend's link and never in the last 10 minutes before midnight. Add `?intro=1` to see it again. The words are in `REEL` in the page.
+- **The horizon:** the promise, the time left, and a screen that shows one scene after another. On a phone it goes through all of them, 3 seconds each, and people can swipe.
+- **The scenes:** a row for each kind. A card moves when you point at it. Its photo and clip are `public/previews/<scene link>.jpg` and `.mp4`, with `-tall` for phones and `-big` for the screen on top. Without them the card still works.
 - **Playing:** only the video. Moving the mouse or tapping brings the buttons back.
 - **Ending:** `public/castle.js`. It starts close to the walls, pulls back, writes 2027 in sparks, then "Happy New Year". How it was made: `docs/castle/`.
 - **After that, for people who scroll:** a line made from how they used the page (their scene, how long they took to pick, how many they tried), a random dare, and the way to the real signup form at `/?from=newyear-finale#join`.

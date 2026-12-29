@@ -13,7 +13,7 @@ def main():
             b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"])
             plain = p.chromium.launch(args=["--disable-gpu", "--disable-3d-apis", "--autoplay-policy=no-user-gesture-required"])
             def page(when=None, zone="Asia/Kolkata", browser=b, **o):
-                c = browser.new_context(timezone_id=zone, viewport={"width": 900, "height": 620}, **o); g = c.new_page(); g.errors = []
+                c = browser.new_context(timezone_id=zone, viewport={"width": 900, "height": 620}, **o); g = c.new_page(); g.errors = []; g.add_init_script("try { sessionStorage.setItem('opened', 1) } catch {}")
                 g.on("pageerror", lambda e: g.errors.append(str(e)))
                 if when: g.add_init_script("(() => { const R = Date, d = %d - R.now(); Date = class extends R { constructor(...a) { a.length ? super(...a) : super(R.now() + d); } static now() { return R.now() + d; } }; })()" % (dt.datetime.fromisoformat(when).replace(tzinfo=zoneinfo.ZoneInfo(zone)).timestamp() * 1000))
                 g.goto(base + "/new-year"); return g
@@ -24,12 +24,12 @@ def main():
             vt, done = "document.querySelector('#frame video').currentTime", "document.getElementById('bar').classList.contains('done')"
 
             def midnight(zone):
-                g = page("2026-12-31T23:59:48", zone); g.click(clip); assert "11:59:57 pm" in g.inner_text("#starts"), g.inner_text("#starts")
-                until(g, done, 25000); off = g.evaluate(f"{vt} - 3 - (Date.now() - new Date(2027, 0, 1)) / 1000"); assert abs(off) < .8, f"{off:.2f}s off"; assert not g.errors, g.errors; g.context.close()
+                g = page("2026-12-31T23:59:48", zone); g.click(clip); assert "11:59:53 pm" in g.inner_text("#starts"), g.inner_text("#starts")
+                until(g, done, 25000); off = g.evaluate(f"{vt} - 6.6 - (Date.now() - new Date(2027, 0, 1)) / 1000"); assert abs(off) < .8, f"{off:.2f}s off"; assert not g.errors, g.errors; g.context.close()
             for z in ("Asia/Kolkata", "America/New_York", "Pacific/Auckland", "Asia/Kathmandu"): case(f"real midnight in {z}", lambda: midnight(z))
             def late():
                 g = page("2026-12-31T23:59:30"); g.click(slow); until(g, "!document.querySelector('#frame video')?.paused", 15000); g.wait_for_timeout(2500)
-                off = g.evaluate(f"{vt} - (71.6 - (new Date(2027, 0, 1) - Date.now()) / 1000)"); assert abs(off) < 1.2, f"{off:.2f}s off"; g.context.close()
+                off = g.evaluate(f"{vt} - (37.9 - (new Date(2027, 0, 1) - Date.now()) / 1000)"); assert abs(off) < 1.2, f"{off:.2f}s off"; g.context.close()
             case("opened 30 seconds before midnight: joins in the right place", late)
             def after(when):
                 g = page(when); assert "Happy New Year" in g.inner_text("#head"), g.inner_text("#head"); g.click(clip); until(g, done, 25000); assert not g.errors, g.errors; g.context.close()
@@ -55,7 +55,7 @@ def main():
                 g = page(); g.click(clip); g.click("#back"); g.click(slow); g.click("#back"); g.click(clip); g.wait_for_timeout(1500); assert g.evaluate("document.querySelectorAll('#frame video').length") == 1; g.keyboard.press("Escape"); assert g.is_hidden("#theatre"); assert not g.errors, g.errors; g.context.close()
             case("changing scenes quickly leaves one video, Escape closes", flip)
             def odd():
-                g = page(); g.goto(base + "/new-year?scene=<script>alert(1)</script>&from=%22%3E%3Cimg%20src=x%3E"); assert g.evaluate("document.querySelectorAll('img[src=x]').length") == 0; g.goto(base + "/new-year?scene=YEH-JAWAANI-HAI-DEEWANI"); assert g.evaluate("document.activeElement.dataset.id") == "yeh-jawaani-hai-deewani"; assert not g.errors, g.errors; g.context.close()
+                g = page(); g.goto(base + "/new-year?scene=<script>alert(1)</script>&from=%22%3E%3Cimg%20src=x%3E"); assert g.evaluate("document.querySelectorAll('img[src=x]').length") == 0; g.goto(base + "/new-year?scene=ROCKY"); assert g.evaluate("[document.activeElement.id, document.getElementById('sname').textContent].join()") == "sgo,Rocky"; assert not g.errors, g.errors; g.context.close()
             case("nasty links do nothing, shared links work in any capitals", odd)
             def small(w):
                 g = page(); g.set_viewport_size({"width": w, "height": 568})

@@ -29,6 +29,7 @@ A Next.js app (App Router, plain JavaScript) on Vercel.
 - `app/api/event`: anonymous counts. Never add a name, email, IP or id to them, or link them to signups.
 - `lib/db.mjs`: the only file that talks to Postgres. Makes its own tables. Works with a password or with Vercel's short-lived tokens.
 - `app/admin/`: private dashboard and CSV, behind `ADMIN_PASSWORD` (`lib/admin.mjs`).
+- `content/scenes.yaml`: all scenes, their rows, and YouTube links for when the video is not in `public/clips`.
 - `public/clips/`: one video per clip, named `Film - Moment - 12.5.mp4`. Read by `lib/clips.mjs`, and a mistake fails the build.
 - `content/`: dares and house rules, one per line, read by `lib/content.mjs`.
 - `public/castle.js`: the ending, a Blender castle lit live by fireworks (`docs/castle/`). `public/count.js`: anonymous page counts.

@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { start } from "./server.mjs";
 import { bucket, github } from "./bucket.mjs";
 
-const B = await bucket(), DIR = "public/clips/", mine = fs.readdirSync(DIR), had = new Set(mine.filter(f => /\.(mp4|ya?ml)$/i.test(f)).map(f => f.replace(/\.\w+$/, ""))).size, G = await github(Object.fromEntries(mine.map(f => [DIR + f, fs.readFileSync(DIR + f)])));
+const B = await bucket(), DIR = "public/clips/", mine = fs.readdirSync(DIR).filter(f => /^(Avengers Endgame|Yeh)/.test(f)), /* the videos that are in git */ had = (await import("../lib/clips.mjs")).readClips().clips.length, G = await github(Object.fromEntries(mine.map(f => [DIR + f, fs.readFileSync(DIR + f)])));
 const env = { ...B.env, ...G.env, ADMIN_PASSWORD: "a-test-password" }, s = await start(env);
 Object.assign(process.env, env, { DATABASE_URL: s.link });
 const U = await import("../lib/uploads.mjs"), { writeName, readName } = await import("../lib/clips.mjs"), { cleanerReady } = await import("../lib/video.mjs"), { query } = await import("../lib/db.mjs");
@@ -32,8 +32,8 @@ try {
   const a = await whole({ film: "wake up sid", scene: "rain", by: "Asha" }); assert(a.ok); assert.equal((await row(a.id)).state, "waiting"); assert.deepEqual(stored(a.id), [`waiting/${a.id}.mp4`]);
   assert(!(await (await fetch(s.url + "/admin/scenes", { redirect: "manual" })).text()).includes("waiting/"), "the public can't see what's waiting");
   if (!cleanerReady()) { console.log("Skipped the rest: ffmpeg isn't installed here. Run npm install."); throw null; }
-  const b = await whole({ film: "Lakshya", scene: "The climb", moment: 71.6 }, another(long));
-  await U.approve(a.id, { film: "Wake Up Sid", scene: "Rain on the balcony", by: "Asha", moment: "3", start: "" }); await U.approve(b.id, { film: "Lakshya", scene: "The climb", by: "", moment: "71.6", start: "" });
+  const b = await whole({ film: "Lakshya", scene: "The climb", moment: 37.9 }, another(long));
+  await U.approve(a.id, { film: "Wake Up Sid", scene: "Rain on the balcony", by: "Asha", moment: "3", start: "" }); await U.approve(b.id, { film: "Lakshya", scene: "The climb", by: "", moment: "37.9", start: "" });
   let r = await row(a.id); assert.equal(r.state, "approved", r.note); assert.equal(r.name, "Wake Up Sid - Rain on the balcony - 3 - Asha"); r = await row(b.id); assert.equal(r.name, "Lakshya - The climb - 15"); assert(r.clean_size < 2.5e6);
   assert.equal(await U.publish(), "sent"); assert.equal(G.commits.length, 1, "two scenes, one commit"); assert(G.now()["public/clips/Lakshya - The climb - 15.jpg"]); assert(G.now()[DIR + mine[0]], "nothing else is touched");
   await U.sweep(); assert.equal((await row(a.id)).state, "live"); assert.deepEqual(stored(a.id), []); console.log("Send, approve, publish in one commit, clean up: works");

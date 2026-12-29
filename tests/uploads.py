@@ -18,7 +18,7 @@ def run(base):
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]); errors = []
         def person(w, h):
-            g = b.new_context(viewport={"width": w, "height": h}).new_page()
+            g = b.new_context(viewport={"width": w, "height": h}).new_page(); g.add_init_script("try { sessionStorage.setItem('opened', 1) } catch {}")
             g.on("pageerror", lambda e: errors.append(str(e))); g.on("console", lambda m: errors.append(m.text) if "Security Policy" in m.text or "CORS" in m.text else None); return g
         def fits(g): assert g.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, "wider than the screen"
 

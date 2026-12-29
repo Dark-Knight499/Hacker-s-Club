@@ -38,7 +38,7 @@ def run(base):
         for name, w, h in (("phone", 390, 844), ("desktop", 1280, 800)):
             errors, sent = [], []
             def page():
-                g = browser.new_page(viewport={"width": w, "height": h})
+                g = browser.new_page(viewport={"width": w, "height": h}); g.add_init_script("try { sessionStorage.setItem('opened', 1) } catch {}") # the opening has its own check
                 g.on("pageerror", lambda e: errors.append(str(e)))
                 g.on("console", lambda m: errors.append(m.text) if "Content Security Policy" in m.text else None)
                 g.on("request", lambda q: sent.append(json.loads(q.post_data)) if q.post_data and "/api/" in q.url and "/api/event" not in q.url else None)

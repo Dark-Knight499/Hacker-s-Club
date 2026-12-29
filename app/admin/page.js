@@ -1,13 +1,16 @@
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { allowed, enter, leave, strong } from "../../lib/admin.mjs";
 import { connected, query } from "../../lib/db.mjs";
 import { setUp } from "../../lib/uploads.mjs";
+import { board, decide } from "../../lib/links.mjs";
 import "./admin.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Hackers Club dashboard", robots: { index: false } };
 
 async function login(data) { "use server"; redirect((await enter(data.get("password"))) ? "/admin" : "/admin?wrong=1"); }
+async function answer(data) { "use server"; if (!(await allowed())) redirect("/admin"); await decide(String(data.get("id")), String(data.get("state"))); revalidatePath("/admin"); }
 async function logout() { "use server"; await leave(); redirect("/admin"); }
 
 const when = d => new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -29,7 +32,7 @@ export default async function Admin({ searchParams }) {
 
   const by = col => query(`select ${col} as name, count(distinct email)::int as n from signups where ${col} <> '' group by 1 order by 2 desc, 1 limit 10`);
   const day = "(created_at at time zone 'Asia/Kolkata')::date", today = "(now() at time zone 'Asia/Kolkata')::date";
-  const [[t], days, doing, place, field, year, source, people, asks, acts, [up]] = await Promise.all([
+  const [[t], days, doing, place, field, year, source, people, asks, acts, [up], links] = await Promise.all([
     query(`select count(distinct email)::int as total, count(distinct email) filter (where ${day} > ${today} - 7)::int as week, count(distinct email) filter (where ${day} = ${today})::int as today, count(distinct email) filter (where volunteer <> '')::int as vol, (count(distinct email) - count(distinct email) filter (where phone <> ''))::int as nophone from signups`),
     query(`select to_char(d, 'FMDD') as d, to_char(d, 'YYYY-MM-DD') as k, (select count(*)::int from signups where ${day} = d::date) as n from generate_series(${today} - 13, ${today}, interval '1 day') d order by 2`),
     by("doing"), by("place"), by("field"), by("year"), by("source"),
@@ -37,6 +40,7 @@ export default async function Admin({ searchParams }) {
     query("select * from requests order by created_at desc limit 200"),
     query("select kind, scene, detail, count(*)::int as n from events group by 1, 2, 3 order by 4 desc"),
     query("select count(*)::int as n from uploads where state = 'waiting'"),
+    board(),
   ]);
   const high = Math.max(1, ...days.map(d => d.n)), vols = people.filter(p => p.volunteer);
   const acted = (kind, by) => Object.entries(acts.filter(a => a.kind === kind && a[by]).reduce((m, a) => ({ ...m, [a[by]]: (m[a[by]] || 0) + a.n }), {})).map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n);
@@ -46,6 +50,8 @@ export default async function Admin({ searchParams }) {
     <Shell>
       <div className="top"><h1>Who&apos;s in</h1><div className="btns">{setUp().bucket && <a className="btn" href="/admin/scenes">Scenes to approve{up.n > 0 && ` (${up.n})`}</a>}<a className="btn" href="/admin/export">Download CSV</a><form action={logout}><button>Log out</button></form></div></div>
       <div className="nums"><div><b>{t.total}</b>total</div><div><b>{t.week}</b>last 7 days</div><div><b>{t.today}</b>today</div><div><b>{t.vol}</b>volunteers</div><div><b>{t.nophone}</b>left before screen 2</div></div>
+      <h2 id="links">YouTube scenes{links.some(l => l.state === "waiting") && ` (${links.filter(l => l.state === "waiting").length} waiting)`}</h2>
+      {links.length ? <div className="scroll"><table><thead><tr><th>Scene</th><th>Times</th><th>Added by</th><th>Status</th><th></th></tr></thead><tbody>{links.map(l => <tr key={l.id}><td className="w"><b>{l.film}</b><br />{l.scene}</td><td>{l.start}s to {l.moment}s{l.finish ? `, ends ${l.finish}s` : ""}</td><td>{l.by_name}</td><td>{l.state === "live" ? "On the site" : "Waiting"}</td><td><div className="btns"><a className="btn" target="_blank" rel="noopener" href={`/new-year?${new URLSearchParams({ yt: l.youtube, film: l.film, moment: l.scene, from: l.start, at: l.moment, ...(l.finish ? { end: l.finish } : {}) })}`}>Watch it</a><form action={answer}><input type="hidden" name="id" value={l.id} /><input type="hidden" name="state" value={l.state === "live" ? "declined" : "live"} /><button>{l.state === "live" ? "Take it down" : "Put it live"}</button></form>{l.state === "waiting" && <form action={answer}><input type="hidden" name="id" value={l.id} /><input type="hidden" name="state" value="declined" /><button>No</button></form>}</div></td></tr>)}</tbody></table></div> : <p>Nobody has sent one yet. They come from the Add your scene page, and appear on the site within a minute after you put them live.</p>}
       <h2>Last 14 days</h2>
       <div className="days">{days.map(d => <div key={d.k} title={`${d.k}: ${d.n}`}><span>{d.n || ""}</span><i style={{ height: `${(d.n / high) * 120}px` }} /><span>{d.d}</span></div>)}</div>
       <h2>Volunteers to message</h2>

@@ -36,6 +36,11 @@ try {
   assert((await post("/api/request", { film: "Om Shanti Om", scene: "Picture abhi baaki hai" })).ok);
   assert.equal((await post("/api/request", { film: "", scene: "x" })).error, "empty");
 
+  // YouTube scenes: any kind of link, sensible times, nothing public before a yes
+  const yt = (d = {}) => post("/api/links", { youtube: "https://youtu.be/2zHHkSu1br4?t=48", film: "Gatsby", scene: "The toast", from: 48.8, moment: 67.5, end: 92, ...d });
+  assert((await yt()).ok); assert.equal((await yt()).error, "twice"); assert.equal((await yt({ youtube: "https://evil.com/watch?v=2zHHkSu1br4" })).error, "link"); assert.equal((await yt({ moment: 10 })).error, "moment"); assert.equal((await yt({ end: 5 })).error, "end"); assert.equal((await yt({ film: "" })).error, "empty");
+  assert.deepEqual(await (await fetch(s.url + "/api/links")).json(), [], "a scene waits for a yes"); await s.db.query("update links set state = 'live'"); const [on] = await (await fetch(s.url + "/api/links")).json(); assert.equal([on.film, on.youtube, on.from, on.moment, on.end].join("|"), "Gatsby|2zHHkSu1br4|48.8|67.5|92");
+
   assert((await post("/api/event", { kind: "share", scene: "yjhd", detail: "WhatsApp" })).ok); assert.equal((await post("/api/event", { kind: "spy" })).error, "kind");
 
   const shut = await fetch(s.url + "/admin"); assert(!(await shut.text()).includes("asha@x.com"), "dashboard is private");

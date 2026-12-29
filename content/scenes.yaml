@@ -1,0 +1,167 @@
+# Every scene on the New Year page: its row, and its place on the big screen (feature 1 to 6).
+# If the video is in public/clips, that plays, and its midnight is the number in its name.
+# If not, YouTube plays, with these seconds: start, midnight, and end (when the fireworks begin).
+- film: "Avengers: Infinity War"
+  scene: "Thanos snaps his fingers"
+  youtube: "zWhEgdh0X9c"
+  start: 45.6
+  midnight: 70.1
+  end: 96
+  genre: "Action"
+
+- film: "Back to the Future"
+  scene: "The lightning strike"
+  youtube: "4vHPWrOaYD8"
+  start: 88.6
+  midnight: 112.6
+  end: 128
+  genre: "Other worlds"
+  feature: 6
+
+- film: "Die Hard"
+  scene: "Hans lets go"
+  youtube: "cnQEo4bazIo"
+  start: 49.6
+  midnight: 69.7
+  end: 84
+  genre: "Action"
+
+- film: "Forrest Gump"
+  scene: "The New Year's Eve ball"
+  youtube: "9czDjY0EtGM"
+  start: 75
+  midnight: 98.2
+  end: 116
+  genre: "Feel-good"
+
+- film: "Friends"
+  scene: "Ross and Rachel's first kiss"
+  youtube: "YVRmfWT84ME"
+  start: 130.2
+  midnight: 152.4
+  end: 159
+  genre: "Love stories"
+
+- film: "How to Lose a Guy in 10 Days"
+  scene: "The kiss on the bridge"
+  youtube: "dJQFM2u8OmE"
+  start: 189.1
+  midnight: 206.7
+  end: 222
+  genre: "Love stories"
+
+- film: "Om Shanti Om"
+  scene: "Picture abhi baaki hai"
+  youtube: "D6eJo5XdMhc"
+  start: 38.6
+  midnight: 70.2
+  end: 72.2
+  genre: "Feel-good"
+  feature: 3
+
+- film: "Rocky"
+  scene: "The top of the steps"
+  youtube: "_YYmfM2TfUA"
+  start: 120.5
+  midnight: 139.9
+  end: 161
+  genre: "Action"
+
+- film: "Spider-Man: Into the Spider-Verse"
+  scene: "The leap of faith"
+  youtube: "yoS74R-qKIY"
+  start: 28.6
+  midnight: 45.4
+  end: 78
+  genre: "Other worlds"
+  feature: 5
+
+- film: "SpongeBob SquarePants"
+  scene: "Goofy Goober Rock"
+  youtube: "6oqDVSk3omk"
+  start: 66
+  midnight: 83.1
+  end: 119
+  genre: "Feel-good"
+
+- film: "Stranger Things"
+  scene: "Max wakes up"
+  youtube: "bV0RAcuG2Ao"
+  start: 185.2
+  midnight: 206.9
+  end: 223
+  genre: "Other worlds"
+
+- film: "The Apartment"
+  scene: "The lights go out"
+  youtube: "r8rQPZHCvuw"
+  start: 53.3
+  midnight: 76.8
+  end: 96
+  genre: "Love stories"
+
+- film: "The Great Gatsby"
+  scene: "The toast"
+  youtube: "2zHHkSu1br4"
+  start: 48.8
+  midnight: 67.5
+  end: 92
+  genre: "Love stories"
+  feature: 4
+
+- film: "The Incredibles"
+  scene: "Where's my super suit?"
+  youtube: "5kw9A39j57c"
+  start: 0
+  midnight: 18.5
+  end: 40
+  genre: "Feel-good"
+
+- film: "The Lord of the Rings"
+  scene: "So it begins"
+  youtube: "QYSYAHDKtvM"
+  start: 0
+  midnight: 17.2
+  genre: "Other worlds"
+
+- film: "The Matrix"
+  scene: "Neo flies"
+  youtube: "42JkG-REhIg"
+  start: 55.1
+  midnight: 91.6
+  genre: "Action"
+  end: 93
+
+- film: "Trading Places"
+  scene: "Merry New Year!"
+  youtube: "5HL0HpZ9ESc"
+  start: 3
+  midnight: 12.2
+  end: 24
+  genre: "Feel-good"
+
+- film: "When Harry Met Sally"
+  scene: "The New Year's Eve kiss"
+  youtube: "0c2w8i1KOd8"
+  start: 120.5
+  midnight: 143.1
+  end: 166
+  genre: "Love stories"
+
+- film: "Wicked"
+  scene: "Defying Gravity"
+  youtube: "y0MMcipv-Yg"
+  start: 395.5
+  midnight: 409.9
+  end: 433
+  genre: "Other worlds"
+
+- film: "Avengers Endgame"
+  scene: "The snap"
+  genre: "Action"
+  feature: 2
+
+- film: "Yeh Jawaani Hai Deewani"
+  scene: "The New Year call"
+  genre: "Love stories"
+  feature: 1

@@ -57,3 +57,5 @@ Newest at the bottom. Dates are 2026.
 | 29 Dec | **Changed:** uploads go ahead now, behind a switch that starts off. Approve one by one, publish in one batch | These clips are for this New Year, so waiting until January makes no sense | After New Year; a deployment per clip |
 | 29 Dec | **Changed:** back to one flat lime opening, without the green rings and arcs | The plain one looked better | Five greens and arcs |
 | 29 Dec | Scenes sit in rows by kind of story, with three big ones on top. Every row ends with "Your scene here" | Twenty equal boxes gave no place to start, and people should see that they can add their own | One flat grid; one "Add yours" card at the end |
+| 29 Dec | The New Year page opens like a film: 5 to 1, then what midnight could be, with Skip. Cards are clean photos that move when you point at them | Logos, grey boxes and text over faces made it look bad | YouTube's own thumbnails |
+| 29 Dec | People can add a scene with a YouTube link and three times. It waits for a yes on the dashboard, and their own page works right away | Most people have a link, not a file | Only uploads through GitHub |

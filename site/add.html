@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Add your scene</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Add your favourite scene to the Hackers Club New Year page. No code needed.">
+<meta name="description" content="Paste a YouTube link, pick the second that hits midnight, and it's on the Hackers Club New Year page.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wdth.css">
 <style>
 :root{color-scheme:dark;--lime:#d4ff3a;--navy:#0a1033;--blue:#1f3bff;--night:#03061a}
@@ -13,18 +13,25 @@ body{margin:0;background:var(--night);color:#fff;font:17px/1.5 "Mona Sans Variab
 h1,h2,h3,p,ol{margin:0}[hidden]{display:none!important}
 h1,h2,h3,.big{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-main{max-width:1180px;margin:auto;padding:18px max(4vw,18px) 90px}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:16px max(5vw,20px) 90px}
+main::before{content:"";position:absolute;z-index:-2;--w:max(210vw,1500px);left:50%;top:calc(var(--rise,72svh) - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 78.4%,var(--blue) 81%,#0d1a80 86%,#03061a00 96%)}
+main::after{content:"";position:absolute;z-index:-1;left:50%;top:var(--rise,72svh);width:max(210vw,1500px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid #f5ffd6;box-shadow:0 900px var(--night),0 1800px var(--night)}
+main.busy::before,main.busy::after{display:none}main>*{max-width:1240px;margin-inline:auto}
 .home{display:inline-block;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:20px}
 h1{font-size:clamp(38px,6.4vw,88px);margin-top:14px}
-.lead{font-size:clamp(18px,1.7vw,21px);margin:14px 0 30px;max-width:36em}
+.lead{font-size:clamp(18px,1.7vw,22px);margin-top:16px}main>.lead{max-width:1240px}
 h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px}
 button,.btn{min-height:52px;padding:0 20px;border:0;background:var(--lime);color:var(--navy);font:600 17px "Mona Sans Variable",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 button:hover,.btn:hover{background:#fff}button[disabled]{opacity:.45;cursor:not-allowed;background:var(--lime)}
 .line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.line:hover{color:var(--navy)}
-.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;min-height:clamp(240px,34vw,400px);padding:24px;background:radial-gradient(circle at 50% 130%,var(--lime) 0 2%,#5b8cff 26%,var(--blue) 42%,#0d1a80 66%,var(--night));cursor:pointer}
-.drop.over{box-shadow:inset 0 0 0 4px var(--lime)}
-.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop .big{font-size:clamp(28px,4.4vw,56px)}
-.drop:focus-within{outline:3px solid #fff}
+.ways{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:clamp(28px,6vh,64px)}
+.way{padding:clamp(24px,3vw,44px);background:var(--navy)}.way h2{font-size:clamp(26px,2.8vw,42px)}.way p{color:#c9d3ff}.way.yt{background:var(--lime);color:var(--navy)}.way.yt p{color:inherit;font-weight:600;margin-top:12px}
+.paste{display:flex;gap:10px;margin-top:6px}.paste input{flex:1;height:62px;padding:0 18px;border:0;border-radius:0;background:#fff;color:var(--navy);font:600 19px "Mona Sans Variable",system-ui,sans-serif}.paste input::placeholder{color:#0a1033a6}.paste button{min-height:62px;background:var(--navy);color:#fff}.paste button:hover{background:var(--blue)}.yt :focus-visible{outline-color:var(--navy)}
+.drop{position:relative;cursor:pointer;box-shadow:inset 0 0 0 2px #ffffff40}.drop.over,.drop:hover{box-shadow:inset 0 0 0 4px var(--lime)}.drop:focus-within{outline:3px solid #fff}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.times label{padding:14px 16px 12px;background:var(--navy);font-size:16px}.times label.main{background:var(--lime);color:var(--navy)}.times input{display:block;width:100%;height:46px;margin-top:2px;border:0;background:none;color:inherit;font:900 30px "Mona Sans Variable",system-ui,sans-serif;font-stretch:115%;letter-spacing:-.03em;padding:0;font-variant-numeric:tabular-nums}.times input:focus{outline:none}.times label:focus-within{outline:3px solid #fff;outline-offset:2px}.times input::placeholder{color:#ffffff80}.times .main input::placeholder{color:#0a103380}.times button{min-height:36px;padding:0 12px;font-size:15px;margin-top:6px;background:#ffffff1f;color:#fff}.times .main button{background:var(--navy);color:#fff}.times button:hover{background:#fff;color:var(--navy)}
+.screen{aspect-ratio:16/9}.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;max-height:none;border:0;object-fit:contain}
+.mine{margin-top:22px;padding-top:22px;border-top:2px solid #ffffff2e}.mine p{margin-bottom:12px}
 .work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .screen{position:relative;background:#000}video{display:block;width:100%;max-height:62vh}
 .over9{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,18vw,220px);pointer-events:none;text-shadow:0 0 40px #000}
@@ -35,38 +42,46 @@ form input{display:block;width:100%;height:50px;border:0;border-bottom:2px solid
 form input:focus{outline:none;border-color:var(--lime);box-shadow:0 2px 0 var(--lime)}form input::placeholder{color:#ffffff8c}
 .card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:270px;padding:20px;background:var(--blue)}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card::after{content:"";position:absolute;inset:0;background:linear-gradient(#03061a00 25%,#03061acc 68%,#03061af5)}
-.card>:not(canvas){position:relative;z-index:1}.card h3{font-size:30px}.card p{font-weight:600;font-size:16px}
+.card>:not(canvas):not(img){position:relative;z-index:1}.card h3{font-size:30px}.card p{font-weight:600;font-size:16px}
 .note{font-weight:600;margin-top:14px}.note:empty{display:none}
 .last{margin-top:clamp(40px,5vw,72px);padding:clamp(24px,4vw,48px);background:var(--lime);color:var(--navy)}
 progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}progress::-webkit-progress-bar{background:#ffffff2e}progress::-webkit-progress-value{background:var(--lime)}progress::-moz-progress-bar{background:var(--lime)}
 .last p{font-size:19px;font-weight:600}.last ol{padding-left:1.3em;font-size:19px;display:grid;gap:10px;font-weight:600}.last .btn{background:var(--navy);color:#fff;margin-top:22px}.last .btn:hover{background:var(--blue)}
-@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.work,.ways{grid-template-columns:minmax(0,1fr)}.paste{flex-direction:column}.paste input{flex:none;width:100%}.paste button{justify-content:center}.times{gap:8px}.times label{padding:12px 10px 10px;font-size:14px}.times input{font-size:22px}.times button{width:100%;justify-content:center;padding:0 4px;font-size:14px}}
 </style>
 </head>
 <body>
-<main>
-  <a class="home" href="/new-year">Hackers Club</a>
+<main id="main">
+  <a class="home" href="/new-year" style="display:block">Hackers Club</a>
   <h1>Add your scene.</h1>
-  <p class="lead" id="lead">Pick a video, tap the second that should hit midnight, and send it in. Your video stays on your device until you choose to share it.</p>
+  <p class="lead" id="lead">Choose the second that should land on midnight. We line up the rest.</p>
 
-  <div class="drop" id="drop">
-    <div><p class="big">Drop your video here</p><p>or tap to choose one. MP4, under 25 MB, ideally under 30 seconds.</p></div>
-    <input type="file" id="file" accept="video/mp4,.mp4" aria-label="Choose your video">
+  <div class="ways" id="ways">
+    <form class="way yt" id="paste" novalidate>
+      <h2>Paste a YouTube link</h2>
+      <div class="paste"><input id="link" name="v" inputmode="url" autocomplete="off" aria-label="YouTube link" placeholder="youtube.com/watch?v=..."><button>Next</button></div>
+      <p>The easiest way. Nothing to download.</p>
+    </form>
+    <div class="way drop" id="drop">
+      <h2>Or upload a video</h2><p>Drop it here, or tap to choose. MP4, under 25 MB.</p>
+      <input type="file" id="file" accept="video/mp4,.mp4" aria-label="Choose your video">
+    </div>
   </div>
   <p class="note" id="bad" role="alert"></p>
 
-  <div class="work" id="work" hidden>
+  <div class="work" id="work" hidden style="margin-top:28px">
     <section>
-      <h2>Find the second</h2>
-      <div class="screen"><video id="v" controls playsinline preload="auto"></video><div class="over9 big" id="num" aria-live="off"></div></div>
-      <div class="row">
-        <button id="hit">This is midnight</button>
-        <button id="back" class="line" aria-label="Back a tenth of a second">-0.1s</button>
-        <button id="fwd" class="line" aria-label="Forward a tenth of a second">+0.1s</button>
+      <div class="screen" id="screen"><video id="v" controls playsinline preload="auto"></video><div class="over9 big" id="num" aria-live="off"></div></div>
+      <div class="times">
+        <label for="t0">Starts at<input id="t0" inputmode="decimal" autocomplete="off" value="0:00"><button type="button" id="begin">Use this second</button></label>
+        <label for="t1" class="main">Midnight at<input id="t1" inputmode="decimal" autocomplete="off" placeholder="0:00"><button type="button" id="hit">Use this second</button></label>
+        <label for="t2" id="stop">Fireworks at<input id="t2" inputmode="decimal" autocomplete="off" placeholder="45s later"><button type="button" id="over">Use this second</button></label>
       </div>
       <div class="row">
-        <button id="begin" class="line">Start playing from here</button>
-        <button id="test" class="line">Rehearse it</button>
+        <button id="test">Rehearse it</button>
+        <button id="back" class="line" aria-label="Back a tenth of a second">-0.1s</button>
+        <button id="fwd" class="line" aria-label="Forward a tenth of a second">+0.1s</button>
+        <button id="change" class="line">Change video</button>
       </div>
       <p class="marks" id="marks" role="status"></p>
     </section>
@@ -75,9 +90,9 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
         <label for="film">Film, show or song<input id="film" maxlength="60" required autocomplete="off" placeholder="Om Shanti Om"></label>
         <label for="scene">The moment<input id="scene" maxlength="80" required autocomplete="off" placeholder="Picture abhi baaki hai"></label>
         <label for="by">Your name <span>(optional, shown on the card)</span><input id="by" maxlength="40" autocomplete="off"></label>
-        <div class="card"><canvas id="thumb" width="900" height="376"></canvas><h3 id="cf"></h3><p id="cs"></p></div>
+        <div class="card"><canvas id="thumb" width="900" height="376"></canvas><img id="pic" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"><h3 id="cf"></h3><p id="cs"></p></div>
         <button id="save">Download my scene</button>
- <progress id="bar" max="100" value="0" aria-label="Sending" hidden></progress>
+        <progress id="bar" max="100" value="0" aria-label="Sending" hidden></progress>
         <p class="note" id="note" role="alert" style="margin:0"></p>
       </form>
     </section>
@@ -85,8 +100,9 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
 
   <section class="last" id="sent" tabindex="-1" hidden>
     <h2>It's with us.</h2>
-    <p>Someone from the club watches every scene. If it fits, it goes live here, usually within a day.</p>
-    <button class="btn" id="more">Add another</button> <a class="btn" href="/new-year">See all scenes</a>
+    <p>Someone from the club watches every scene. If it fits, it goes live for everyone.</p>
+    <p id="own" hidden style="margin-top:14px">You don't have to wait. Your own page already works, and you can send it to friends.</p>
+    <a class="btn" id="ownlink" hidden>Play mine now</a> <button class="btn" id="more">Add another</button> <a class="btn" href="/new-year">See all scenes</a>
   </section>
 
   <section class="last" id="last" hidden>
@@ -103,9 +119,9 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
 <script>
 {
   const $ = id => document.getElementById(id), v = $("v"), tenth = n => Math.round(n * 10) / 10;
-  let file = null, moment = null, from = 0, testing = 0, direct = false, busy = false;
+  let file = null, tube = "", yt = null, moment = null, from = 0, stop = null, testing = 0, direct = false, busy = false;
   // Are we taking scenes right here? If not, the GitHub way below still works.
-  fetch("/api/upload", { cache: "no-store" }).then(r => r.json()).then(o => { if (!o.open) return; direct = true; $("save").textContent = "Send my scene"; $("lead").textContent = "Pick a video, tap the second that should hit midnight, and send it. Someone from the club watches it before it goes live."; }).catch(() => {});
+  fetch("/api/upload", { cache: "no-store" }).then(r => r.json()).then(o => { if (!o.open) return; direct = true; if (!tube) $("save").textContent = "Send my scene"; }).catch(() => {});
 
   function pick(f) {
     $("bad").textContent = "";
@@ -113,10 +129,50 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
     if (!/\.mp4$/i.test(f.name)) return $("bad").textContent = "That isn't an MP4. Save it as MP4 so it plays on every phone.";
     if (f.size > 25 * 1024 * 1024) return $("bad").textContent = `That video is ${Math.ceil(f.size / 1048576)} MB. Cut it under 25 MB, around the moment itself.`;
     if (v.src) URL.revokeObjectURL(v.src);
-    file = f; moment = null; from = 0; testing = 0;
-    v.src = URL.createObjectURL(f); $("drop").hidden = true; $("work").hidden = false; $("last").hidden = true; marks();
+    file = f; tube = ""; moment = stop = null; from = 0; testing = 0;
+    v.src = URL.createObjectURL(f); work(true); $("save").textContent = direct ? "Send my scene" : "Download my scene";
   }
-  v.addEventListener("error", () => { if (!file) return; $("work").hidden = true; $("drop").hidden = false; $("bad").textContent = "Your browser can't play that video. Try saving it again as a normal MP4."; });
+  function work(on) { $("ways").hidden = on; $("work").hidden = !on; $("last").hidden = true; $("main").classList.toggle("busy", on); v.hidden = Boolean(tube); $("stop").hidden = !tube; $("thumb").hidden = Boolean(tube); $("pic").hidden = !tube; $("note").textContent = ""; fill(); marks(); }
+
+  // A YouTube link in any shape people copy it, with its "start at" time if it has one.
+  function readLink(text) {
+    let s = text.trim(), u; if (/^[\w-]{11}$/.test(s)) return { id: s, at: 0 };
+    try { u = new URL(/^https?:/i.test(s) ? s : "https://" + s); } catch { return null; }
+    const host = u.hostname.toLowerCase().replace(/^(www|m|music)\./, ""), id = host === "youtu.be" ? u.pathname.split("/")[1] : host === "youtube.com" ? u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/]+)/) || [])[1] : "";
+    const t = (u.searchParams.get("t") || u.searchParams.get("start") || "").match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [];
+    return /^[\w-]{11}$/.test(id || "") ? { id, at: (t[1] || 0) * 3600 + (t[2] || 0) * 60 + +(t[3] || 0) } : null;
+  }
+  let api; const youtube = () => api = api || new Promise((ok, no) => { window.onYouTubeIframeAPIReady = ok; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { api = null; no(); }; document.head.append(s); });
+  async function paste(text) {
+    $("bad").textContent = ""; const l = readLink(text); if (!l) return $("bad").textContent = "That doesn't look like a YouTube link. Copy it from the video's Share button.";
+    if (yt) { try { yt.destroy(); } catch {} yt = null; } v.pause(); file = null; tube = l.id; moment = stop = null; from = Math.floor(l.at); testing = 0;
+    const pic = $("pic"); pic.onload = () => { if (pic.naturalWidth < 200 && pic.src.includes("maxres")) pic.src = `https://i.ytimg.com/vi/${l.id}/mqdefault.jpg`; }; pic.src = `https://i.ytimg.com/vi/${l.id}/maxresdefault.jpg`;
+    $("save").textContent = "Send my scene"; work(true); $("marks").textContent = "Getting the video...";
+    const slot = document.createElement("div"); $("screen").prepend(slot);
+    try { await youtube(); if (tube !== l.id) return slot.remove();
+      const p = new YT.Player(slot, { width: "100%", height: "100%", videoId: l.id, playerVars: { playsinline: 1, rel: 0, iv_load_policy: 3, start: from }, events: {
+        onReady: () => { if (tube !== l.id) return p.destroy(); yt = p; marks(); const d = p.getVideoData && p.getVideoData(); if (d && d.title && !$("film").value) $("film").placeholder = d.title.slice(0, 60); },
+        onError: e => { if (tube !== l.id) return; leave(); $("bad").textContent = e.data === 101 || e.data === 150 ? "The owner of this video doesn't let it play on other sites. Try another upload of the same scene." : "YouTube can't find that video. Check the link."; } } });
+    } catch { if (tube === l.id) { leave(); $("bad").textContent = "YouTube didn't load. Check your connection and try again."; } }
+  }
+  function leave() { testing = 0; v.pause(); if (yt) { try { yt.destroy(); } catch {} } yt = null; for (const f of $("screen").querySelectorAll("iframe,div:not(#num)")) f.remove(); if (v.src) { URL.revokeObjectURL(v.src); file = null; v.removeAttribute("src"); v.load(); } tube = ""; $("file").value = ""; work(false); }
+  // The same few controls for both kinds of video.
+  const play = { time: () => tube ? yt ? yt.getCurrentTime() : 0 : v.currentTime, seek: t => { t = Math.max(0, t); if (tube) { if (yt) yt.seekTo(t, true); } else v.currentTime = t; }, go: () => { if (tube) { if (yt) yt.playVideo(); } else v.play().catch(() => {}); }, pause: () => { if (tube) { if (yt) yt.pauseVideo(); } else v.pause(); } };
+  // 1:23.4 or 83.4, both are fine
+  const show = n => n === null ? "" : `${Math.floor(tenth(n) / 60)}:${(tenth(n) % 60).toFixed(1).padStart(4, "0").replace(/\.0$/, "")}`;
+  const typed = t => { const m = t.trim().replace(",", ".").match(/^(?:(\d+):)?(?:(\d+):)?(\d+(?:\.\d+)?)\s*s?$/); return !m ? NaN : m[2] !== undefined ? m[1] * 3600 + m[2] * 60 + +m[3] : (m[1] || 0) * 60 + +m[3]; };
+  function fill() { $("t0").value = show(from); $("t1").value = show(moment); $("t2").value = show(stop); }
+  function set(which, t) {
+    if (Number.isNaN(t)) { fill(); return $("marks").textContent = "Type a time like 1:23.4"; } t = tenth(t);
+    if (which === "t0") from = t; if (which === "t1") { moment = t; if (from > t || t - from > 180) from = tenth(Math.max(0, t - 20)); if (stop !== null && stop <= t) stop = null; if (!tube) frame(); } if (which === "t2") stop = t;
+    fill(); marks();
+    if (which === "t0" && moment !== null && from > moment) { from = 0; fill(); $("marks").textContent = "The start has to come before midnight."; }
+    if (which === "t2" && moment !== null && stop <= moment) { stop = null; fill(); $("marks").textContent = "The fireworks have to come after midnight."; }
+  }
+  for (const k of ["t0", "t1", "t2"]) { $(k).addEventListener("focus", () => $(k).select()); $(k).addEventListener("change", () => { const e = $(k).value.trim(); if (!e) { if (k === "t2") stop = null; if (k === "t0") from = 0; fill(); return marks(); } set(k, typed(e)); if (!Number.isNaN(typed(e))) { play.pause(); play.seek(typed(e)); } }); $(k).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $(k).blur(); } }); }
+  $("paste").addEventListener("submit", e => { e.preventDefault(); paste($("link").value); });
+  $("change").addEventListener("click", () => { leave(); $("link").focus(); });
+  v.addEventListener("error", () => { if (!file) return; leave(); $("bad").textContent = "Your browser can't play that video. Try saving it again as a normal MP4."; });
   $("file").addEventListener("change", e => pick(e.target.files[0]));
   for (const k of ["dragover", "dragleave", "drop"]) $("drop").addEventListener(k, e => { e.preventDefault(); $("drop").classList.toggle("over", k === "dragover"); if (k === "drop") pick(e.dataTransfer.files[0]); });
 
@@ -132,25 +188,22 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
     t.width = 900; t.height = Math.round(900 * tall / w); t.getContext("2d").drawImage(v, 0, y, w, tall, 0, 0, t.width, t.height);
   }
   function marks() {
-    $("marks").textContent = moment === null ? "Play it, pause at the perfect second, then tap \"This is midnight\"." : `Midnight lands at ${moment}s.` + (from ? ` Starts playing from ${from}s.` : "");
+    $("marks").textContent = moment === null ? "Play it, pause at the big moment, and press \"Use this second\" under Midnight." : `It starts ${Math.round(moment - from)} seconds before midnight. Rehearse it to check.`;
     $("test").disabled = moment === null;
   }
-  $("hit").addEventListener("click", () => { v.pause(); moment = tenth(v.currentTime); if (from > moment) from = 0; frame(); marks(); });
-  $("begin").addEventListener("click", () => {
-    const t = tenth(v.currentTime);
-    if (moment !== null && t > moment) return $("marks").textContent = "The start has to come before midnight.";
-    from = t; marks();
-  });
-  $("back").addEventListener("click", () => { v.pause(); v.currentTime = Math.max(0, v.currentTime - .1); });
-  $("fwd").addEventListener("click", () => { v.pause(); v.currentTime += .1; });
+  $("hit").addEventListener("click", () => { play.pause(); set("t1", play.time()); });
+  $("begin").addEventListener("click", () => set("t0", play.time()));
+  $("over").addEventListener("click", () => set("t2", play.time()));
+  $("back").addEventListener("click", () => { play.pause(); play.seek(play.time() - .1); });
+  $("fwd").addEventListener("click", () => { play.pause(); play.seek(play.time() + .1); });
 
   $("test").addEventListener("click", () => {
     const me = testing = Math.random(), zero = performance.now() + 10000, lead = Math.min(10, moment - from); let on = false;
-    v.pause(); v.currentTime = moment - lead; v.play().then(() => { if (!on) v.pause(); }).catch(() => {});
+    play.pause(); play.seek(moment - lead); if (!tube) v.play().then(() => { if (!on) v.pause(); }).catch(() => {});
     const step = now => {
       if (testing !== me) return $("num").textContent = "";
       const left = (zero - now) / 1000;
-      if (!on && left <= lead) { on = true; v.currentTime = moment - left; v.play().catch(() => {}); }
+      if (!on && left <= lead) { on = true; play.seek(moment - left + (tube ? .15 : 0)); play.go(); }
       $("num").textContent = left > 0 ? Math.ceil(left) : "";
       if (left > 0) requestAnimationFrame(step);
     };
@@ -165,35 +218,46 @@ progress{appearance:none;width:100%;height:10px;border:0;background:#ffffff2e}pr
     x.upload.onprogress = e => { if (e.lengthComputable) $("bar").value = Math.min(97, e.loaded / e.total * 97); };
     x.onload = () => x.status < 300 ? ok() : no(new Error("net")); x.onerror = x.ontimeout = () => no(new Error("net")); x.send(f);
   });
+  function done(own) { play.pause(); $("work").hidden = true; $("sent").hidden = false; $("own").hidden = $("ownlink").hidden = !own; if (own) $("ownlink").href = own; $("sent").focus(); }
+  const TUBE = { link: "That YouTube link doesn't work. Go back and paste it again.", twice: "Someone already sent this moment. Thank you though!", moment: "Check the times. The scene can start at most 3 minutes before midnight.", end: "The fireworks have to come after midnight.", full: "We have a lot of scenes to watch right now. Try again tomorrow.", long: NO.long, slow: "That was fast. Wait a minute and try again." };
+  async function sendLink(d) {
+    if (busy) return; busy = true; $("save").disabled = true; $("save").textContent = "Sending..."; $("note").textContent = "";
+    const own = "/new-year?" + new URLSearchParams({ yt: d.youtube, film: d.film, moment: d.scene, from: d.from, at: d.moment, ...(d.end ? { end: d.end } : {}) });
+    try { await ask("/api/links", d); done(own); }
+    catch (e) { $("note").textContent = TUBE[e.message] || "It didn't get through, but you can still play it yourself: "; if (!TUBE[e.message] || e.message === "twice" || e.message === "full") { const a = document.createElement("a"); a.href = own; a.textContent = " Play mine now"; a.style.color = "inherit"; $("note").append(a); } }
+    busy = false; $("save").disabled = false; $("save").textContent = "Send my scene";
+  }
   async function send(d) {
     if (busy) return; busy = true; const f = file; $("save").disabled = true; $("save").textContent = "Sending..."; $("bar").hidden = false; $("bar").value = 0; $("note").textContent = "Keep this page open.";
     try {
       const go = await ask("/api/upload", d); await carry(go.url, f); $("note").textContent = "Checking it...";
       for (let i = 0; ; i++) try { await ask("/api/upload/done", { id: go.id }); break; } catch (e) { if (i > 2 || NO[e.message] && e.message !== "slow") throw e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
-      $("work").hidden = true; $("sent").hidden = false; $("sent").focus();
+      done();
     } catch (e) { $("note").textContent = NO[e.message] || "It didn't get through. Check your connection and press send again. Your details are still here."; }
     busy = false; $("save").disabled = false; $("save").textContent = "Send my scene"; $("bar").hidden = true;
     if (!$("sent").hidden) $("note").textContent = "";
   }
   addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
-  $("more").addEventListener("click", () => { v.pause(); if (v.src) URL.revokeObjectURL(v.src); file = null; v.removeAttribute("src"); v.load(); $("file").value = ""; $("scene").value = ""; $("sent").hidden = true; $("drop").hidden = false; card(); $("file").focus(); });
+  $("more").addEventListener("click", () => { $("scene").value = $("link").value = ""; $("sent").hidden = true; leave(); card(); $("link").focus(); });
 
   const card = () => { $("cf").textContent = $("film").value || "Your film"; $("cs").textContent = ($("scene").value || "Your moment") + ($("by").value.trim() ? `, added by ${$("by").value.trim()}` : ""); };
   $("f").addEventListener("input", card); card();
 
   $("f").addEventListener("submit", e => {
     e.preventDefault(); $("note").textContent = "";
-    if (moment === null) return $("note").textContent = "First find the second that should hit midnight.";
+    if (moment === null) return $("note").textContent = "First choose the second that should land on midnight.";
     const film = $("film").value.trim(), scene = $("scene").value.trim(), by = $("by").value.trim();
     if (!film || !scene) return $("note").textContent = "Add the film and the moment.";
     // The name carries everything, so there's nothing else to fill in. Some characters can't be in a file name.
     const ok = t => t.replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ").replace(/\s+[-\u2013\u2014]+\s+/g, " ").replace(/\s+/g, " ").trim();
     if (!ok(film) || !ok(scene)) return $("note").textContent = "Add the film and the moment in letters.";
+    if (tube) return sendLink({ youtube: tube, film, scene, by, from, moment, end: stop });
     if (direct) return send({ film, scene, by, moment, from, size: file.size });
     const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = `${ok(film)} - ${ok(scene)} - ${from ? from + " to " : ""}${moment}${ok(by) ? " - " + ok(by) : ""}.mp4`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     $("called").textContent = a.download; $("last").hidden = false; $("last").scrollIntoView({ behavior: "smooth" });
   });
+  const q = new URLSearchParams(location.search); if (q.get("v")) { $("link").value = q.get("v"); paste(q.get("v")); } else if (q.get("how") === "video") $("file").focus();
 }
 </script>
 </body>
