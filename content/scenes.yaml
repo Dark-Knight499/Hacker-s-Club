@@ -180,10 +180,10 @@
   scene: "The snap"
   permission: granted
   genre: "Action"
-  feature: 2
+  feature: 1
 
 - film: "Yeh Jawaani Hai Deewani"
   scene: "The New Year call"
   permission: granted
   genre: "Love stories"
-  feature: 1
+  feature: 2

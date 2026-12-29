@@ -25,7 +25,8 @@ button:hover,.btn:hover{background:#fff}
 #open::after{content:"";position:absolute;inset:0;background:linear-gradient(#03061a8c,#03061a00 22%,#03061a00 46%,#03061ad9)}#open>:not(video){position:absolute;z-index:1}
 #open .home{left:var(--edge);top:16px}#pass{right:var(--edge);top:16px;min-height:48px}
 #five{inset:0;display:grid;place-items:center;font-size:min(74vh,78vw);letter-spacing:-.07em;color:var(--lime);line-height:.8}#five.hit,#what.hit{animation:hit .34s cubic-bezier(.2,1.2,.3,1)}@keyframes hit{from{transform:scale(1.28);opacity:.2}}
-#line{left:var(--edge);right:var(--edge);bottom:max(clamp(26px,6vh,64px),env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}#line span{display:block;font-size:clamp(24px,3vw,46px);font-weight:800;font-stretch:120%;letter-spacing:-.035em;line-height:1.1}#what{display:block;font-size:clamp(76px,15vw,250px);color:var(--lime);line-height:.92;letter-spacing:-.06em;transform-origin:0 100%}#line button{min-height:60px;padding:0 30px;font-size:19px}
+#line{left:var(--edge);right:var(--edge);bottom:max(clamp(26px,6vh,64px),env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}#line span{display:block;font-size:clamp(24px,3vw,46px);font-weight:800;font-stretch:120%;letter-spacing:-.035em;line-height:1.1}#what{display:block;font-size:clamp(76px,15vw,250px);color:var(--lime);line-height:.92;letter-spacing:-.06em;transform-origin:0 100%}#pickit{right:var(--edge);bottom:max(clamp(26px,6vh,64px),env(safe-area-inset-bottom));min-height:64px;padding:0 34px;font-size:20px}@media(max-width:900px){#pickit{left:var(--edge);justify-content:center;bottom:max(24px,env(safe-area-inset-bottom))}#line{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 88px)}}
+#picked{position:fixed;inset:0;z-index:12;background:var(--lime);color:var(--navy);display:grid;align-content:center;padding:0 var(--edge);pointer-events:none}#picked b{font-size:clamp(70px,14vw,230px);letter-spacing:-.06em;line-height:.92}#picked span{margin-top:18px;font-size:clamp(22px,2.6vw,40px);font-weight:750;letter-spacing:-.02em}
 /* The opening of the page: the horizon, a promise, the time left, and a screen showing what you could pick */
 .sky{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:16px var(--edge) clamp(40px,7vh,84px);display:flex;flex-direction:column}
 .sky::before{content:"";position:absolute;z-index:-2;--w:max(210vw,1500px);left:50%;top:calc(76svh - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 78.4%,var(--blue) 81%,#0d1a80 86%,#03061a00 96%)}
@@ -36,9 +37,9 @@ button:hover,.btn:hover{background:#fff}
 .count{display:flex;gap:clamp(18px,2.2vw,36px);margin-top:clamp(24px,4.4vh,44px)}
 .count div{font-size:15px;font-weight:600;color:#fff;line-height:1.3}.count b{display:block;font-size:clamp(36px,3.5vw,56px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .show{position:relative;background:var(--night);box-shadow:0 40px 110px #03061acc}
-.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer}.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.screen video{opacity:0;transition:opacity .35s}.screen.on video{opacity:1}
-.info{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px 16px}.info h2{font-size:clamp(20px,1.9vw,30px);line-height:1.06}.info p{margin-top:5px;font-size:16px;line-height:1.4;color:var(--soft)}.info button{flex:none}
-.spots{display:flex;gap:6px;padding:0 20px 14px}.spots button{flex:1;min-height:32px;padding:0;background:none;display:grid;align-items:center}.spots i{display:block;width:100%;height:4px;background:#ffffff40;overflow:hidden}.spots i::after{content:"";display:block;height:100%;background:var(--lime);width:0}.spots .was i::after{width:100%}.spots .is i::after{width:100%;animation:fill var(--hold,4s) linear}.show.rest .is i::after{animation-play-state:paused}.spots button:hover i{background:#ffffff8c}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer}.screen{touch-action:pan-y;user-select:none;isolation:isolate}.screen::after{z-index:2}.side,.side img,.side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.side.front{z-index:1}.side img{pointer-events:none}.side video{opacity:0;transition:opacity .15s}.side.on video{opacity:1}
+.info{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px 16px}.info h2{font-size:clamp(20px,1.9vw,30px);line-height:1.06}.info p{margin-top:5px;font-size:16px;line-height:1.4;color:var(--soft)}.info button{flex:none}.info>div{min-width:0}.info h2,.info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info h2{padding-bottom:.1em}
+.spots{display:flex;gap:6px;padding:0 20px 14px}.spots button{flex:1;min-height:32px;padding:0;background:none;display:grid;align-items:center}.spots i{display:block;width:100%;height:4px;background:#ffffff40;overflow:hidden}.spots i::after{content:"";display:block;height:100%;background:var(--lime);width:0}.spots .was i::after{width:100%}.spots .is i::after{width:100%;animation:fill 2.5s linear}.show.rest .is i::after{animation-play-state:paused}.spots button:hover i{background:#ffffff8c}
 @keyframes fill{from{width:0}}
 /* The scenes */
 .choose{padding:clamp(20px,4vh,48px) 0 0}.choose>h2{padding:0 var(--edge);font-size:clamp(30px,3.6vw,56px);letter-spacing:-.045em;margin-bottom:clamp(26px,4vh,44px)}
@@ -93,7 +94,7 @@ button:hover,.btn:hover{background:#fff}
 .then .share i{width:72px;height:72px;border-radius:50%;background:#fff;transition:background .2s,transform .2s}.then .share a:hover i,.then .share button:hover i{background:var(--lime);transform:translateY(-4px)}
 .share i{display:grid;place-items:center;flex:none;color:var(--navy)}.share i::before{content:"";width:46%;height:46%;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .bar .share a,.bar .share button{gap:9px}.bar .share i{width:20px;height:20px}.bar .share i::before{width:100%;height:100%}
-@media(max-width:900px){#ask-form{grid-template-columns:minmax(0,1fr)}.sky{min-height:0;padding-bottom:20px}.sky::before,.sky::after{display:none}.show::before{content:"";position:absolute;z-index:-2;--w:1500px;left:50%;top:calc(-34px - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 78.4%,var(--blue) 81%,#0d1a80 86%,#03061a00 96%)}.show::after{content:"";position:absolute;z-index:-1;left:50%;top:-34px;width:1500px;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid var(--pale)}.hero{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:78px}.hero h1{font-size:clamp(36px,10.4vw,60px)}.count{margin-top:22px}.show{box-shadow:none}.show{--hold:3s}.screen{aspect-ratio:4/5;max-height:62svh;width:100%;touch-action:pan-y}.info{position:absolute;left:0;right:0;bottom:46px;flex-direction:column;align-items:stretch;gap:14px;padding:90px 18px 18px;background:linear-gradient(#03061a00,#03061ae0 62%);pointer-events:none}.info button{justify-content:center;pointer-events:auto}.info h2{font-size:28px}.info p{color:#fff}.spots{padding:0;height:46px;align-items:center}#line button{width:100%;justify-content:center}.clip{flex-basis:74vw}.arrow{display:none}.yours{grid-template-columns:minmax(0,1fr)}.paste{flex-direction:column}.paste input{flex:none;width:100%}.paste button{justify-content:center}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.then{min-height:78svh}.then .share i{width:62px;height:62px}.then .share{gap:20px 20px}}
+@media(max-width:900px){#ask-form{grid-template-columns:minmax(0,1fr)}.sky{min-height:0;padding-bottom:20px}.sky::before,.sky::after{display:none}.show::before{content:"";position:absolute;z-index:-2;--w:1500px;left:50%;top:calc(-34px - .15*var(--w));width:calc(1.3*var(--w));aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,var(--lime) 77%,#5b8cff 78.4%,var(--blue) 81%,#0d1a80 86%,#03061a00 96%)}.show::after{content:"";position:absolute;z-index:-1;left:50%;top:-34px;width:1500px;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--night);border-top:4px solid var(--pale)}.hero{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:78px}.hero h1{font-size:clamp(36px,10.4vw,60px)}.count{margin-top:22px}.show{box-shadow:none}.screen{aspect-ratio:4/5;max-height:62svh;width:100%;touch-action:pan-y}.info{position:absolute;left:0;right:0;bottom:46px;flex-direction:column;align-items:stretch;gap:14px;padding:90px 18px 18px;background:linear-gradient(#03061a00,#03061ae0 62%);pointer-events:none}.info button{justify-content:center;pointer-events:auto}.info h2{font-size:28px}.info p{color:#fff}.spots{padding:0;height:46px;align-items:center}#line button{width:100%;justify-content:center}.clip{flex-basis:74vw}.arrow{display:none}.yours{grid-template-columns:minmax(0,1fr)}.paste{flex-direction:column}.paste input{flex:none;width:100%}.paste button{justify-content:center}.bar div{gap:8px}.bar button{min-height:48px;padding:0 16px;font-size:16px}.then{min-height:78svh}.then .share i{width:62px;height:62px}.then .share{gap:20px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -103,8 +104,10 @@ button:hover,.btn:hover{background:#fff}
   <span class="home">Hackers Club</span>
   <button id="pass" class="line" type="button">Skip</button>
   <div id="five" class="big" aria-hidden="true"></div>
-  <div id="line" hidden><div><span>Start <i id="yy" style="font-style:normal">the year</i> with</span><b id="what" class="big"></b></div><button id="pickit" type="button">Pick this one</button></div>
+  <div id="line" hidden><div><span>Start <i id="yy" style="font-style:normal">the year</i> with</span><b id="what" class="big"></b></div></div>
+  <button id="pickit" type="button" hidden>Pick this</button>
 </section>
+<div id="picked" aria-hidden="true" hidden><b class="big">Picked.</b><span id="pname"></span></div>
 <script>
 { // Once per visit. Never for a friend's link, close to midnight, or for people who asked for less movement or data.
   const o = document.getElementById("open"), v = document.getElementById("reel"), t = new Date(), left = new Date(t.getFullYear() + 1, 0, 1) - t; let seen = 0; try { seen = sessionStorage.getItem("opened"); } catch { seen = 1; }
@@ -121,8 +124,8 @@ button:hover,.btn:hover{background:#fff}
       </div>
     </div>
     <section class="show" id="show" aria-label="A few to start with">
-      <div class="screen" id="screen"><img id="still" alt=""><video id="moving" muted loop playsinline tabindex="-1" aria-hidden="true"></video></div>
-      <div class="info"><div><h2 id="sname"></h2><p id="sline"></p></div><button type="button" id="sgo">Start with this</button></div>
+      <div class="screen" id="screen"><div class="side"><img alt=""><video muted loop playsinline tabindex="-1" aria-hidden="true"></video></div><div class="side"><img alt=""><video muted loop playsinline tabindex="-1" aria-hidden="true"></video></div></div>
+      <div class="info"><div><h2 id="sname"></h2><p id="sline"></p></div><button type="button" id="sgo">Pick this</button></div>
       <div class="spots" id="spots"></div>
     </section>
   </div>
@@ -478,7 +481,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
       const b = make("button", "clip", to), shot = make("div", "shot", b); b.type = "button"; b.dataset.id = c.id;
       if (c.thumb) { const im = new Image(); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; shot.append(im); picture(im, c); }
       make("b", "", shot, setup ? String(c.moment) : when(c)); make("h3", "", b, c.film); make("p", "", b, [c.scene, c.by && `added by ${c.by}`].filter(Boolean).join(", "));
-      b.addEventListener("click", () => open(c)); b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") move(b); }); b.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && moving === b) move(null); }); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) move(b); }); b.addEventListener("blur", () => { if (moving === b) move(null); });
+      b.addEventListener("click", () => pick(c)); b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") move(b); }); b.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && moving === b) move(null); }); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) move(b); }); b.addEventListener("blur", () => { if (moving === b) move(null); });
     };
     rows.forEach(([name, clips], n) => {
       const shelf = make("section", "shelf", $("list")), head = make("div", "", shelf), strip = make("div", "strip", shelf); shelf.setAttribute("aria-label", name); strip.dataset.row = name;
@@ -497,35 +500,49 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
   }
 
   // The screen on the horizon: the big ones, one after the other. It stops when you point at it.
-  let spot = 0, spots = [], turn = 0, hold = 16;
+  let spot = 0, spots = [], turn = 0, stay = false, front = 0; const hold = 10, sides = [...$("screen").children]; // hold: quarter seconds each. stay: a friend sent this scene, so it waits until you move on
   function stage(first) {
-    spots = [...(first ? [first] : []), ...CLIPS.filter(c => c.feature && c !== first).sort((a, b) => a.feature - b.feature)]; const phone = innerWidth < 900; if (phone) spots.push(...CLIPS.filter(c => !spots.includes(c) && c.thumb)); else spots = spots.slice(0, 6); if (!spots.length) spots = CLIPS.slice(0, 5); hold = phone ? 12 : 16; $("sgo").textContent = phone ? "Pick this" : "Start with this";
-    $("spots").textContent = ""; $("spots").hidden = spots.length < 2; if (spots.length > 8) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Next scene"); b.append(document.createElement("i")); b.addEventListener("click", () => spotlight((spot + 1) % spots.length)); $("spots").append(b); } else spots.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Show ${c.film}`); b.append(document.createElement("i")); b.addEventListener("click", () => spotlight(i)); $("spots").append(b); });
-    if (spots.length) spotlight(0);
+    spots = [...(first ? [first] : []), ...CLIPS.filter(c => c.feature && c !== first).sort((a, b) => a.feature - b.feature)]; const phone = innerWidth < 900; if (phone) spots.push(...CLIPS.filter(c => !spots.includes(c) && c.thumb)); else spots = spots.slice(0, 6); if (!spots.length) spots = CLIPS.slice(0, 5); 
+    $("spots").textContent = ""; $("spots").hidden = spots.length < 2; if (spots.length > 8) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Next scene"); b.append(document.createElement("i")); b.addEventListener("click", () => turnTo(1)); $("spots").append(b); } else spots.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Show ${c.film}`); b.append(document.createElement("i")); b.addEventListener("click", () => spotlight(i, i < spot ? -1 : 1)); $("spots").append(b); });
+    stay = Boolean(first); $("show").classList.toggle("rest", stay); if (spots.length) spotlight(0);
   }
-  function spotlight(i) {
-    spot = i; turn = 0; const c = spots[i], v = $("moving"), src = innerWidth < 900 ? c.tall || c.loop : c.show || c.loop;
-    $("screen").classList.remove("on"); picture($("still"), c); $("sname").textContent = c.film; $("sline").textContent = [c.scene, Date.now() < real() ? `plays at ${when(c)}` : ""].filter(Boolean).join(", ");
-    if (src && !calm) { v.src = src; v.play().catch(() => {}); } else v.removeAttribute("src");
+  function fill(side, c) {
+    if (side.dataset.scene === c.id) return; side.dataset.scene = c.id; side.classList.remove("on"); picture(side.firstElementChild, c);
+    const v = side.lastElementChild, src = !calm && (innerWidth < 900 ? c.tall || c.loop : c.show || c.loop); if (src) { v.preload = "auto"; v.src = src; } else v.removeAttribute("src");
+  }
+  function spotlight(i, way = 1) {
+    if (i && stay) { stay = false; $("show").classList.remove("rest"); }
+    const c = spots[i], old = sides[front], first = !old.dataset.scene; if (!first) front = 1 - front; const side = sides[front], v = side.lastElementChild; spot = i; turn = 0;
+    fill(side, c); side.classList.add("front"); if (!first) old.classList.remove("front");
+    if (v.getAttribute("src")) { v.currentTime = 0; v.play().catch(() => {}); }
+    if (!first && !calm && side.animate) { const how = { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" }; side.animate([{ transform: `translateX(${way * 100}%)` }, { transform: "none" }], how); old.animate([{ transform: "none" }, { transform: `translateX(${way * -30}%)` }], how); }
+    $("sname").textContent = c.film; $("sline").textContent = [c.scene, Date.now() < real() ? `plays at ${when(c)}` : ""].filter(Boolean).join(", ");
     [...$("spots").children].forEach((b, k) => { b.className = k < i && spots.length < 9 ? "was" : ""; if (k === i || spots.length > 8) { void b.offsetWidth; b.className = "is"; } });
+    if (spots.length > 1) setTimeout(() => { if (spot === i && sides[front] === side) { old.lastElementChild.pause(); fill(old, spots[(i + 1) % spots.length]); } }, 340); // the next one loads while this one plays
   }
-  $("moving").addEventListener("playing", () => $("screen").classList.add("on"));
-  for (const [k, on] of [["pointerenter", 1], ["pointerleave", 0], ["focusin", 1], ["focusout", 0]]) $("show").addEventListener(k, e => { if (e.pointerType !== "touch") $("show").classList.toggle("rest", Boolean(on)); });
-  if (!calm) setInterval(() => { if (now || document.hidden || spots.length < 2 || $("show").classList.contains("rest")) return; if (++turn >= hold) spotlight((spot + 1) % spots.length); }, 250);
-  $("sgo").addEventListener("click", () => open(spots[spot]));
-  let x0 = null; $("screen").addEventListener("pointerdown", e => x0 = e.clientX); // swipe for the next one, tap to pick it
-  $("screen").addEventListener("pointerup", e => { const d = x0 === null ? 0 : e.clientX - x0; x0 = null; if (Math.abs(d) > 40) spotlight((spot + (d < 0 ? 1 : -1) + spots.length) % spots.length); else open(spots[spot]); });
-  $("screen").addEventListener("pointercancel", () => x0 = null);
+  const turnTo = way => spotlight((spot + way + spots.length) % spots.length, way);
+  for (const x of sides) x.lastElementChild.addEventListener("playing", () => x.classList.add("on"));
+  for (const [k, on] of [["pointerenter", 1], ["pointerleave", 0], ["focus", 1], ["blur", 0]]) $("sgo").addEventListener(k, e => { if (e.pointerType !== "touch") $("show").classList.toggle("rest", stay || Boolean(on)); }); // it only waits while you're on the button
+  if (!calm) setInterval(() => { if (now || stay || document.hidden || !$("open").hidden && !$("open").classList.contains("gone") || spots.length < 2 || $("show").classList.contains("rest")) return; if (++turn >= hold) turnTo(1); }, 250);
+  let meant = null; $("sgo").addEventListener("pointerdown", () => meant = spots[spot]); $("sgo").addEventListener("click", () => { const c = meant || spots[spot]; meant = null; pick(c); });
+  let x0 = null; $("screen").addEventListener("pointerdown", e => { x0 = e.clientX; meant = spots[spot]; }); // swipe for the next one, tap to pick it
+  $("screen").addEventListener("pointerup", e => { const d = x0 === null ? 0 : e.clientX - x0, c = meant || spots[spot]; x0 = meant = null; if (Math.abs(d) > 40) turnTo(d < 0 ? 1 : -1); else pick(c); });
+  $("screen").addEventListener("pointercancel", () => x0 = meant = null);
+  // Say it was picked, then lift away to the countdown that is already waiting underneath.
+  function pick(c) {
+    open(c); const p = $("picked"); if (calm || !p.animate) return; $("pname").textContent = [c.film, c.scene].filter(Boolean).join(", "); p.hidden = false; p.getAnimations().forEach(a => a.cancel());
+    p.animate([{ transform: "none" }, { transform: "none", offset: .6, easing: "cubic-bezier(.7,0,.2,1)" }, { transform: "translateY(-100%)" }], 900).onfinish = () => p.hidden = true;
+  }
 
   // The opening film. Words follow the video, so they can't drift apart.
-  const REEL = [["a kiss.", "yeh-jawaani-hai-deewani"], ["a toast.", "the-great-gatsby"], ["a leap.", "spider-man-into-the-spider-verse"], ["a win.", "rocky"], ["a song.", "spongebob-squarepants"], ["magic.", "wicked"], ["drama.", "om-shanti-om"]];
+  const REEL = [["a toast.", "the-great-gatsby"], ["a kiss.", "yeh-jawaani-hai-deewani"], ["a leap.", "spider-man-into-the-spider-verse"], ["a win.", "rocky"], ["a song.", "spongebob-squarepants"], ["magic.", "wicked"], ["drama.", "om-shanti-om"]];
   function intro(then) {
     const o = $("open"), v = $("reel"); if (o.hidden) return then(); $("yy").textContent = year(); let last = "", over = false; const began = performance.now();
     const hit = (el, text) => { if (last === text) return; last = text; el.textContent = text; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); };
-    const bye = c => { if (over) return; over = true; try { sessionStorage.setItem("opened", 1); } catch {} document.documentElement.classList.remove("opening"); o.classList.add("gone"); v.pause(); setTimeout(() => { o.hidden = true; v.removeAttribute("src"); v.load(); }, 600); then(); if (c) open(c); };
+    const bye = c => { if (over) return; over = true; try { sessionStorage.setItem("opened", 1); } catch {} document.documentElement.classList.remove("opening"); o.classList.add("gone"); v.pause(); setTimeout(() => { o.hidden = true; v.removeAttribute("src"); v.load(); }, 600); then(); if (c) pick(c); };
     const at = () => Math.floor((v.currentTime - 3) / 1.1), scene = () => CLIPS.find(c => c.id === (REEL[Math.min(REEL.length - 1, at())] || [])[1]);
-    const step = () => { if (over) return; const t = v.currentTime; if (v.ended || !t && performance.now() - began > 4000) return bye(); if (t && t < 3) hit($("five"), String(5 - Math.floor(t / .6))); else if (t) { $("five").hidden = true; $("line").hidden = false; const k = REEL[Math.min(REEL.length - 1, at())]; hit($("what"), k[0]); $("pickit").hidden = !scene(); } requestAnimationFrame(step); };
-    $("pass").addEventListener("click", () => bye()); $("pickit").addEventListener("click", () => bye(scene())); addEventListener("keydown", e => { if (e.key === "Escape") bye(); }); addEventListener("wheel", () => bye(), { once: true, passive: true }); step();
+    const step = () => { if (over) return; const t = v.currentTime; if (v.ended || !t && performance.now() - began > 4000) return bye(); if (t && t < 3) hit($("five"), String(5 - Math.floor(t / .6))); else if (t) { $("five").hidden = true; $("line").hidden = false; const k = REEL[Math.min(REEL.length - 1, at())]; hit($("what"), k[0]); $("pickit").hidden = !scene(); } v.playbackRate = t < 3 ? 1.5 : 1.15; requestAnimationFrame(step); };
+    $("pass").addEventListener("click", () => bye()); let mean = null; $("pickit").addEventListener("pointerdown", () => mean = scene()); $("pickit").addEventListener("click", () => bye(mean || scene())); addEventListener("keydown", e => { if (e.key === "Escape") bye(); }); addEventListener("wheel", () => bye(), { once: true, passive: true }); step();
   }
   $("ask-form").addEventListener("submit", async e => {
     e.preventDefault(); $("req").disabled = true; $("got").textContent = "";
