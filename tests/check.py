@@ -68,16 +68,18 @@ def run(base):
             g.close(); print(name, "ride: ok")
 
             g = page(); g.goto(base + "/new-year"); fits(g)
-            beat = {k.strip('"'): float(v) for k, v in re.findall(r'("[\w-]+"): ([\d.]+)', re.search(r"const BEAT = \{(.*?)\};", g.content())[1])}  # seconds between the big moment and the castle
+            after = {k.strip('"'): float(v) for k, v in re.findall(r'("[\w-]+"): ([\d.]+)', re.search(r"const AFTER = \{(.*?)\};", g.content())[1])}  # seconds between the big moment and the castle
             for c in json.loads(re.search(r"const CLIPS = (\[.*?\]);", g.content(), re.S)[1]):
                 if "file" not in c: continue
                 g.click(f'[data-id="{c["id"]}"]'); until(g, "document.querySelector('#frame video') && document.querySelector('#frame video').src.startsWith('blob:') && document.querySelector('#frame video').readyState > 1")
                 g.click("#try"); until(g, "document.getElementById('theatre').classList.contains('playing')"); g.wait_for_timeout(900)
                 only = g.evaluate("(() => { const f = document.getElementById('frame').getBoundingClientRect(); return f.width === innerWidth && f.height === innerHeight && getComputedStyle(document.getElementById('bar')).visibility; })()"); assert only == "hidden", f"only the video should show while it plays: {only}"
                 until(g, "document.getElementById('bar').classList.contains('done')", timeout=(c["moment"] - c.get("from", 0) + 20) * 1000, polling=50)
-                off = g.evaluate("document.querySelector('#frame video').currentTime") - c["moment"] - beat.get(c["id"], 1.5)
+                off = g.evaluate("document.querySelector('#frame video').currentTime") - c["moment"]
                 assert abs(off) < .8, f'{c["id"]} is {off:.2f}s off'
-                assert g.is_visible("#finale") and "in" in g.get_attribute("#wish", "class").split(), "the castle and the greeting come at midnight, not later"
+                assert g.is_hidden("#finale"), "the moment has to play before the castle"; until(g, "!document.getElementById('finale').hidden", polling=30)
+                late = g.evaluate("document.querySelector('#frame video').currentTime") - c["moment"] - after.get(c["id"], 2); assert abs(late) < .5, f'{c["id"]}: the castle is {late:.2f}s off'
+                assert "in" in g.get_attribute("#wish", "class").split(), "the greeting comes with the castle"
                 g.wait_for_selector("#gifts.in", timeout=120000)
                 assert "Happy New Year" in g.inner_text("#wish") and len(g.inner_text("#note1")) > 20 and "One dare" in g.inner_text("#note2") and "from=newyear-finale#join" in g.get_attribute("#join", "href") and "wa.me" in g.get_attribute("#ways3 a", "href"); fits(g)
                 g.click("#other"); until(g, "!document.fullscreenElement"); g.wait_for_timeout(400); print(name, f'{c["id"]}: ok, {off:+.2f}s from midnight')

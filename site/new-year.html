@@ -218,9 +218,11 @@ button:hover,.btn:hover{background:#fff}
   const real = () => { const d = new Date(), first = d.getMonth() === 0; return +new Date(d.getFullYear() + (first ? 0 : 1), 0, 1); };
   const clock = ms => { const d = new Date(ms); return (d.getHours() % 12 || 12) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (d.getHours() < 12 ? " am" : " pm"); };
   const year = () => new Date(real()).getFullYear();
-  // The castle comes at 12:00:00 sharp. The big moment plays this many seconds before it, so nobody misses the kiss or the snap. A film that counts down itself gets 0.
-  const BEAT = { "yeh-jawaani-hai-deewani": 0, "avengers-endgame": .5, "avengers-infinity-war": .6, "the-matrix": .4, "the-great-gatsby": .35, "the-lord-of-the-rings": 1.2, "forrest-gump": .8, "the-apartment": 1, "spongebob-squarepants": 1.8, "die-hard": 1.8 };
-  const lead = c => setup ? Math.max(0, (c.moment || 0) - (c.from || 0)) : Math.max(0, (c.moment || 0) - (c.from || 0) + (BEAT[c.id] ?? 1.5)); // seconds of clip before midnight
+  const lead = c => Math.max(0, (c.moment || 0) - (c.from || 0)); // seconds of clip before midnight
+  // The big moment plays at 12:00:00. The castle comes this many seconds after it, once the line, the snap or the kiss has landed.
+  // In Yeh Jawaani Hai Deewani they finish saying "Happy New Year" 1.5 seconds after midnight, and the castle comes one second later.
+  const AFTER = { "yeh-jawaani-hai-deewani": 2.5, "avengers-endgame": 1.3, "avengers-infinity-war": 1.4, "the-matrix": 1, "the-lord-of-the-rings": 1.5, "forrest-gump": 1.4, "spongebob-squarepants": 2.5, "die-hard": 2.5, "spider-man-into-the-spider-verse": 2.5 };
+  const after = c => (c.file ? AFTER[c.id] ?? 2 : c.end ? Math.min(45, c.end - c.moment) : 2) * 1000;
   const long = s => s < 60 ? `${Math.round(s)}s` : `${Math.floor(Math.round(s) / 60)}:${pad(Math.round(s) % 60)}`;
   let now = null, player = null, target = 0, started = 0, fixed = 0, rehearsing = false, landed = false, eager = false, lock = null, marks = {};
 
@@ -423,7 +425,7 @@ button:hover,.btn:hover{background:#fff}
     if (!quiet) { $("theatre").hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   }
 
-  // At midnight: the castle, the fireworks, the wish, then the small gifts.
+  // Right after the moment: the castle, the fireworks, the wish, then the small gifts.
   const boom = Scene($("boom")); let ended = false;
   function curtain() { boom.stop(); ended = false; $("finale").hidden = true; $("wish").classList.remove("in"); $("gifts").classList.remove("in"); $("finale").classList.remove("gifts-in"); $("theatre").classList.remove("playing", "peek"); $("skip").hidden = true; }
   function finale() {
@@ -475,7 +477,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
     if (t < target) { $("tname").textContent = `${long(Math.ceil((target - t) / 1000))} to midnight`; if (target - t < 1000) setTimeout(tick, target - t); } // the last second is timed exactly
     else {
       if (!landed) { landed = true; $("bar").classList.add("done"); $("skip").hidden = false; $("tname").textContent = `Happy ${year()}.`; if (!rehearsing) count("midnight"); }
-      finale(); // the castle, right now
+      const rest = target + after(now) - t; if (rest <= 0 || player.ended()) finale(); else if (rest < 1000) setTimeout(tick, rest); // the castle
     }
   }
 

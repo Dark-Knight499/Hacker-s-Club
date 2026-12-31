@@ -25,7 +25,7 @@ def main():
 
             def midnight(zone):
                 g = page("2026-12-31T23:59:48", zone); g.click(clip); assert "11:59:53 pm" in g.inner_text("#starts"), g.inner_text("#starts")
-                until(g, done, 25000); off = g.evaluate(f"{vt} - 6.6 - (Date.now() - new Date(2027, 0, 1)) / 1000"); assert abs(off) < .8, f"{off:.2f}s off"; assert g.is_visible("#finale") and "in" in g.get_attribute("#wish", "class").split(), "no castle at midnight"; assert not g.errors, g.errors; g.context.close()
+                until(g, done, 25000); off = g.evaluate(f"{vt} - 6.6 - (Date.now() - new Date(2027, 0, 1)) / 1000"); assert abs(off) < .8, f"{off:.2f}s off"; assert g.is_hidden("#finale"), "they have to say Happy New Year first"; until(g, "!document.getElementById('finale').hidden", 6000, 30); t = g.evaluate("(Date.now() - new Date(2027, 0, 1)) / 1000"); assert 2.4 < t < 3.2, f"castle at {t:.2f}"; assert "in" in g.get_attribute("#wish", "class").split(), "no greeting"; assert not g.errors, g.errors; g.context.close()
             for z in ("Asia/Kolkata", "America/New_York", "Pacific/Auckland", "Asia/Kathmandu"): case(f"real midnight in {z}", lambda: midnight(z))
             def late():
                 g = page("2026-12-31T23:59:30"); g.click(slow); until(g, "!document.querySelector('#frame video')?.paused", 15000); g.wait_for_timeout(2500)
@@ -69,7 +69,7 @@ def main():
                 g = page(); g.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } })"); g.goto(base + "/new-year"); g.click(clip); assert g.is_visible("#theatre"); assert not g.errors, g.errors; g.context.close()
             case("private window with storage blocked", nostore)
             def memory():
-                g = page("2026-12-31T23:59:50"); g.click(clip); g.wait_for_timeout(1200); g.evaluate("document.getElementById('boom').getContext('webgl').getExtension('WEBGL_lose_context').loseContext()"); until(g, done, 25000); g.wait_for_timeout(500); assert "tv.jpg" in g.evaluate("getComputedStyle(document.getElementById('finale')).backgroundImage"), "no castle"; assert not g.errors, g.errors; g.context.close()
+                g = page("2026-12-31T23:59:50"); g.click(clip); g.wait_for_timeout(1200); g.evaluate("document.getElementById('boom').getContext('webgl').getExtension('WEBGL_lose_context').loseContext()"); until(g, done, 25000); g.wait_for_timeout(3500); assert "tv.jpg" in g.evaluate("getComputedStyle(document.getElementById('finale')).backgroundImage"), "no castle"; assert not g.errors, g.errors; g.context.close()
             case("the phone cleared its graphics memory: a castle still comes", memory)
             def awake():
                 g = page(); g.add_init_script("""window.locks = []; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { const l = { released: false, release: async () => { l.released = true; } }; locks.push(l); return l; } } }); window.away = h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); if (h) locks.at(-1).released = true; document.dispatchEvent(new Event('visibilitychange')); };"""); g.goto(base + "/new-year"); g.click(clip); g.wait_for_timeout(500); g.evaluate("away(true)"); g.wait_for_timeout(200); g.evaluate("away(false)"); g.wait_for_timeout(500); assert g.evaluate("locks.length === 2 && !locks[1].released"), "the screen can fall asleep"; assert not g.errors, g.errors; g.context.close()

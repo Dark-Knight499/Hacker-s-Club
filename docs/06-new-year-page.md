@@ -38,7 +38,7 @@
 - **After that, for people who scroll:** a line made from how they used the page (their scene, how long they took to pick, how many they tried), a random dare, and the way to the real signup form at `/?from=newyear-finale#join`.
 - **Sound:** made in the browser: a crack, a thump, a roar with an echo, and sparks. The speaker button turns it off.
 - **Sharing:** warmer messages, and a picture with the castle and the name of their scene.
-- The castle and "Happy New Year" come at 12:00:00 sharp, for every scene. The big moment plays about a second and a half before, so nobody misses it. `BEAT` in `site/new-year.html` sets that per scene: 0 for a film that counts down itself.
+- The big moment plays at 12:00:00, and the castle with "Happy New Year" comes 1 to 2.5 seconds after it. `AFTER` in `site/new-year.html` sets that per scene. In Yeh Jawaani Hai Deewani they say "Happy New Year" at midnight, and the castle comes one second after they finish.
 - A phone that cleared its graphics memory while waiting gets the finished picture of the castle, and the screen is kept awake again each time someone comes back to the page.
 - On a TV, the ending is a picture (`public/castle/tv.jpg`), unless you cast the whole tab.
 - People who asked their device for less motion get a still picture.
