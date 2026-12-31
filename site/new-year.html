@@ -23,8 +23,8 @@ button:hover,.btn:hover{background:#fff}
 /* 5, 4, 3, 2, 1, then a fast look at what midnight could be */
 .opening{overflow:hidden}#open{position:fixed;inset:0;z-index:8;background:var(--night);overflow:hidden;transition:opacity .55s,visibility .55s}#open.gone{opacity:0;visibility:hidden}#open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #open::after{content:"";position:absolute;inset:0;background:linear-gradient(#03061a8c,#03061a00 22%,#03061a00 46%,#03061ad9)}#open>:not(video){position:absolute;z-index:1}
-#open .home{left:var(--edge);top:16px}#pass{right:var(--edge);top:16px;min-height:48px}
-#five{inset:0;display:grid;place-items:center;font-size:min(74vh,78vw);letter-spacing:-.07em;color:var(--lime);line-height:.8}#five.hit,#what.hit{animation:hit .34s cubic-bezier(.2,1.2,.3,1)}@keyframes hit{from{transform:scale(1.28);opacity:.2}}
+#room{inset:0;width:100%;height:100%;transition:opacity .25s}#open .home,#pass{z-index:2!important}#room.out{opacity:0}#open .home{left:var(--edge);top:16px}#pass{right:var(--edge);top:16px;min-height:48px}
+#what.hit{animation:hit .34s cubic-bezier(.2,1.2,.3,1)}@keyframes hit{from{transform:scale(1.28);opacity:.2}}
 #line{left:var(--edge);right:var(--edge);bottom:max(clamp(26px,6vh,64px),env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}#line span{display:block;font-size:clamp(24px,3vw,46px);font-weight:800;font-stretch:120%;letter-spacing:-.035em;line-height:1.1}#what{display:block;font-size:clamp(76px,15vw,250px);color:var(--lime);line-height:.92;letter-spacing:-.06em;transform-origin:0 100%}#pickit{right:var(--edge);bottom:max(clamp(26px,6vh,64px),env(safe-area-inset-bottom));min-height:64px;padding:0 34px;font-size:20px}@media(max-width:900px){#pickit{left:var(--edge);justify-content:center;bottom:max(24px,env(safe-area-inset-bottom))}#line{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 88px)}}
 #picked{position:fixed;inset:0;z-index:12;background:var(--lime);color:var(--navy);display:grid;align-content:center;padding:0 var(--edge);pointer-events:none}#picked b{font-size:clamp(70px,14vw,230px);letter-spacing:-.06em;line-height:.92}#picked span{margin-top:18px;font-size:clamp(22px,2.6vw,40px);font-weight:750;letter-spacing:-.02em}
 /* The opening of the page: the horizon, a promise, the time left, and a screen showing what you could pick */
@@ -34,7 +34,7 @@ button:hover,.btn:hover{background:#fff}
 .home{align-self:start;padding:12px 0;color:#fff;font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-decoration:none;font-size:19px}
 .hero{flex:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:clamp(28px,4.5vw,84px);padding-top:clamp(12px,2vh,28px)}
 .hero h1{font-size:clamp(38px,4.7vw,76px);line-height:.98}
-.count{display:flex;gap:clamp(18px,2.2vw,36px);margin-top:clamp(24px,4.4vh,44px)}
+.how{margin:18px 0 0;font-size:clamp(17px,1.35vw,21px);font-weight:650;letter-spacing:-.015em;color:var(--lime)}.count{display:flex;gap:clamp(18px,2.2vw,36px);margin-top:clamp(24px,4.4vh,44px)}
 .count div{font-size:15px;font-weight:600;color:#fff;line-height:1.3}.count b{display:block;font-size:clamp(36px,3.5vw,56px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .show{position:relative;background:var(--night);box-shadow:0 40px 110px #03061acc}
 .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer}.screen{touch-action:pan-y;user-select:none;isolation:isolate}.screen::after{z-index:2}.side,.side img,.side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.side.front{z-index:1}.side img{pointer-events:none}.side video{opacity:0;transition:opacity .15s}.side.on video{opacity:1}
@@ -77,13 +77,18 @@ button:hover,.btn:hover{background:#fff}
 .playing{grid-template-rows:minmax(0,1fr)!important}.playing .bar{position:absolute;z-index:3;left:0;right:0;bottom:0;background:linear-gradient(#0000,#000d 45%);padding-top:80px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .playing #try{background:#03061a80;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}.playing:not(.peek){cursor:none}.playing.peek .bar,.playing .bar:focus-within:has(:focus-visible){opacity:1;visibility:visible}
 #tap{position:absolute;z-index:4;left:50%;bottom:8vh;transform:translateX(-50%)}
+#cast{gap:10px}#cast svg,#tvgo svg{flex:none;width:23px;height:23px;fill:currentColor}
+#tvask{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#03061ad9;overflow:auto}#tvask[hidden]{display:none}#tvask>div{width:min(560px,100%);padding:clamp(24px,4vw,40px);background:#fff;color:var(--navy)}#tvask h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.045em;line-height:1}
+#wifi{margin-top:16px;padding:16px 18px;background:var(--lime);font-size:19px;font-weight:750;line-height:1.3}#tvst{display:flex;align-items:center;gap:11px;margin-top:18px;font-weight:650;line-height:1.35}#tvst::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:#aab2cf}#tvst.look::before{background:var(--blue);animation:look 1s infinite alternate}#tvst.yes::before{background:#1fa64a}#tvst.no::before{background:#e0451f}@keyframes look{to{opacity:.2}}
+#tvgo,#tvopen{width:100%;justify-content:center;margin-top:18px;min-height:58px;gap:12px;background:var(--blue);color:#fff;font-size:18px}#tvgo:hover,#tvopen:hover{background:var(--navy)}#tvgo[hidden],#tvopen[hidden]{display:none}#tvhelp{margin:22px 0 0;padding:20px 0 0 20px;border-top:2px solid #dfe4f3;font-size:15px;line-height:1.45}#tvhelp li+li{margin-top:9px}#tvscreen{margin-top:26px}#tvscreen h3{font-size:22px;letter-spacing:-.035em}#tvsc0{margin-top:7px;font-size:16px;line-height:1.4}#tvsc{margin:12px 0 0;padding:0 0 0 22px;font-size:16px;font-weight:600;line-height:1.4}#tvsc li+li{margin-top:7px}#tvsc li::marker{font-weight:900}
+#tvno{margin-top:22px;min-height:48px;padding:0 18px;background:#e9edf8;color:var(--navy);font-size:16px}#tvno:hover{background:var(--lime)}
 .tv{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;padding:20px;background:#000;font-weight:700;font-size:clamp(20px,3vw,34px)}
 .share{display:flex;flex-wrap:wrap;gap:8px;width:100%}.share a,.share button{min-height:48px;padding:0 17px;background:#fff;color:var(--navy);font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}.share a:hover,.share button:hover{background:var(--lime)}
 /* The ending: first only the castle and the wish. Everything else waits below, for people who scroll. */
 #finale{position:absolute;inset:0;z-index:5;overflow-y:auto;background:var(--night);scrollbar-width:none}#finale::-webkit-scrollbar{display:none}#finale canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 #dim{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none}
-.wish{position:relative;height:100svh;pointer-events:none;text-align:center;padding:clamp(28px,5.4vh,60px) 5vw 0;text-shadow:0 2px 40px #03061a}
-.wish>div{opacity:0;transform:scale(.88);transition:opacity .9s,transform 1.1s cubic-bezier(.2,1.4,.4,1)}.wish.in>div{opacity:1;transform:none}
+.wish{position:relative;height:100svh;pointer-events:none;text-align:center;padding:clamp(28px,5.4vh,60px) 5vw 0;text-shadow:0 2px 40px #03061a,0 0 14px rgba(3,6,26,.85),0 1px 3px rgba(3,6,26,.6)}
+.wish>div{opacity:0;transform:scale(.88);transition:opacity .9s,transform 1.1s cubic-bezier(.2,1.4,.4,1)}.wish.in>div{opacity:1;transform:none}.wish.now>div{transition:opacity .12s,transform .5s cubic-bezier(.2,1.6,.4,1)}
 .wish h2{font-size:min(9.6vw,15svh);letter-spacing:-.05em;line-height:.9}.wish div p{margin-top:16px;font-size:clamp(19px,2vw,28px);font-weight:700;color:var(--lime)}
 .nudge{position:absolute;left:var(--edge);right:var(--edge);bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;opacity:0;transition:opacity .8s}.gifts-in .nudge{opacity:1}.gifts-in .nudge button{pointer-events:auto}
 .round{width:54px;min-height:54px;padding:0;justify-content:center;border-radius:50%;background:#03061a99;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}.round:hover{color:var(--navy)}.round svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -103,15 +108,21 @@ button:hover,.btn:hover{background:#fff}
   <video id="reel" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <span class="home">Hackers Club</span>
   <button id="pass" class="line" type="button">Skip</button>
-  <div id="five" class="big" aria-hidden="true"></div>
+  <canvas id="room" aria-hidden="true"></canvas>
   <div id="line" hidden><div><span>Start <i id="yy" style="font-style:normal">the year</i> with</span><b id="what" class="big"></b></div></div>
   <button id="pickit" type="button" hidden>Pick this</button>
 </section>
 <div id="picked" aria-hidden="true" hidden><b class="big">Picked.</b><span id="pname"></span></div>
+<script src="/room.js"></script>
 <script>
 { // Once per visit. Never for a friend's link, close to midnight, or for people who asked for less movement or data.
   const o = document.getElementById("open"), v = document.getElementById("reel"), t = new Date(), left = new Date(t.getFullYear() + 1, 0, 1) - t; let seen = 0; try { seen = sessionStorage.getItem("opened"); } catch { seen = 1; }
-  if (/[?&]intro=1/.test(location.search) || !seen && !/[?&](scene|yt|setup)\b/.test(location.search) && t.getMonth() > 0 && left > 6e5 && !matchMedia("(prefers-reduced-motion:reduce)").matches && !(navigator.connection && navigator.connection.saveData)) { o.hidden = false; document.documentElement.classList.add("opening"); v.src = innerWidth < innerHeight ? "/previews/open-tall.mp4" : "/previews/open.mp4"; v.play().catch(() => {}); }
+  if (/[?&]intro=1/.test(location.search) || !seen && !/[?&](scene|yt|setup)\b/.test(location.search) && t.getMonth() > 0 && left > 6e5 && !matchMedia("(prefers-reduced-motion:reduce)").matches && !(navigator.connection && navigator.connection.saveData)) { o.hidden = false; document.documentElement.classList.add("opening"); v.src = innerWidth < innerHeight ? "/previews/open-tall.mp4" : "/previews/open.mp4"; v.preload = "auto";
+    // First how it works, drawn by room.js. Then it flies into the TV and the film starts.
+    const c = document.getElementById("room"), g = c.getContext("2d"), began = performance.now(); window.roomOn = true;
+    const film = () => { window.roomOn = false; v.currentTime = 3; v.play().catch(() => {}); c.classList.add("out"); };
+    const draw = () => { if (o.classList.contains("gone")) return; const k = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight, s = (performance.now() - began) / 1000; if (c.width !== Math.round(w * k)) c.width = Math.round(w * k); if (c.height !== Math.round(h * k)) c.height = Math.round(h * k); g.setTransform(k, 0, 0, k, 0, 0); Room.draw(g, w, h, Math.min(s, Room.LEN)); if (s < Room.LEN) requestAnimationFrame(draw); else film(); };
+    if (window.Room) { const pics = ["back-to-the-future", "avengers-endgame", "the-great-gatsby", "yeh-jawaani-hai-deewani"].map(id => { const im = new Image(); im.src = `/previews/${id}.jpg`; return im; }); Room.pic = i => pics[i].complete && pics[i].naturalWidth ? pics[i] : null; draw(); } else film(); }
 }
 </script>
 <header class="sky" id="picks">
@@ -122,6 +133,7 @@ button:hover,.btn:hover{background:#fff}
       <div class="count" id="count" role="timer">
         <div><b id="cd">0</b>days</div><div><b id="ch">00</b>hours</div><div><b id="cm">00</b>minutes</div><div><b id="cs">00</b>seconds</div>
       </div>
+      <p class="how">Pick one. Put it on the TV. At 12, it plays.</p>
     </div>
     <section class="show" id="show" aria-label="A few to start with">
       <div class="screen" id="screen"><div class="side"><img alt=""><video muted loop playsinline tabindex="-1" aria-hidden="true"></video></div><div class="side"><img alt=""><video muted loop playsinline tabindex="-1" aria-hidden="true"></video></div></div>
@@ -166,13 +178,22 @@ button:hover,.btn:hover{background:#fff}
       <button id="mark" hidden>This is the moment</button>
       <button id="try">Rehearse it now</button>
       <button id="send" class="line" aria-expanded="false" aria-controls="ways">Share</button>
-      <button id="cast" class="line" hidden>Play on TV</button>
+      <button id="cast" class="line" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11z"/></svg><span id="castl">Play on TV</span></button>
       <button id="full" class="line">Full screen</button>
       <button id="skip" hidden>Skip to the fireworks</button>
       <button id="back" class="line">Change scene</button>
     </div>
     <div class="share" id="ways" hidden></div>
   </div>
+  <div id="tvask" role="dialog" aria-modal="true" aria-labelledby="tvh" hidden><div>
+    <h2 id="tvh">Play it on your TV</h2>
+    <p id="wifi"></p>
+    <p id="tvst" role="status"></p>
+    <button id="tvgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11z"/></svg><span id="tvgol">Choose your TV</span></button><a id="tvopen" class="btn" hidden></a>
+    <div id="tvscreen"><h3>Doesn't work? Just share your screen.</h3><p id="tvsc0"></p><ol id="tvsc"></ol></div>
+    <ul id="tvhelp"></ul>
+    <button id="tvno" type="button">Close</button>
+  </div></div>
   <div id="finale" hidden>
     <canvas id="boom" aria-hidden="true"></canvas>
     <div id="dim"></div>
@@ -197,7 +218,9 @@ button:hover,.btn:hover{background:#fff}
   const real = () => { const d = new Date(), first = d.getMonth() === 0; return +new Date(d.getFullYear() + (first ? 0 : 1), 0, 1); };
   const clock = ms => { const d = new Date(ms); return (d.getHours() % 12 || 12) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (d.getHours() < 12 ? " am" : " pm"); };
   const year = () => new Date(real()).getFullYear();
-  const lead = c => Math.max(0, (c.moment || 0) - (c.from || 0)); // seconds of clip before midnight
+  // The castle comes at 12:00:00 sharp. The big moment plays this many seconds before it, so nobody misses the kiss or the snap. A film that counts down itself gets 0.
+  const BEAT = { "yeh-jawaani-hai-deewani": 0, "avengers-endgame": .5, "avengers-infinity-war": .6, "the-matrix": .4, "the-great-gatsby": .35, "the-lord-of-the-rings": 1.2, "forrest-gump": .8, "the-apartment": 1, "spongebob-squarepants": 1.8, "die-hard": 1.8 };
+  const lead = c => setup ? Math.max(0, (c.moment || 0) - (c.from || 0)) : Math.max(0, (c.moment || 0) - (c.from || 0) + (BEAT[c.id] ?? 1.5)); // seconds of clip before midnight
   const long = s => s < 60 ? `${Math.round(s)}s` : `${Math.floor(Math.round(s) / 60)}:${pad(Math.round(s) % 60)}`;
   let now = null, player = null, target = 0, started = 0, fixed = 0, rehearsing = false, landed = false, eager = false, lock = null, marks = {};
 
@@ -233,21 +256,22 @@ button:hover,.btn:hover{background:#fff}
       }
       if (started || setup || rehearsing || v.webkitCurrentPlaybackTargetIsWireless) return;
       v.src = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
-      $("tip").textContent = "Your scene is saved on this page, so slow internet can't spoil it. Keep the page open and your sound up.";
+      $("tip").textContent = INSIDE ? "You're inside another app, and this page closes with it. For midnight, open it in Chrome or Safari." : "Your scene is saved on this page, so slow internet can't spoil it. Keep the page open and your sound up.";
     } catch { $("tip").textContent = "Keep this page open and your sound up. It starts by itself."; }
   }
 
   // Play on a TV: Chromecast in Chrome, AirPlay in Safari. The countdown stays here and tells the TV when to start.
-  let here = null, casting = null, castReady = false, tvs = null;
+  let here = null, casting = null, castReady = false, tvs = null, noCast = false;
+  const UA = navigator.userAgent, APPLE = /iPhone|iPad|iPod/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1, DROID = /Android/.test(UA), INSIDE = /Instagram|FBAN|FBAV|FB_IAB|Twitter|Snapchat|LinkedInApp|WhatsApp|; wv\)/.test(UA);
   const end = () => { const s = casting; casting = null; try { s.endSession(true); } catch {} };
-  const castable = c => c && c.file && location.protocol === "https:" || c && c.file && window.TEST_CAST;
+  const castable = c => c && c.file && !c.file.startsWith("blob:") && location.protocol === "https:" || c && c.file && !c.file.startsWith("blob:") && window.TEST_CAST;
   function findTV(c) {
-    $("cast").hidden = setup; $("cast").textContent = "Play on TV"; $("cast").dataset.ready = "";
+    $("cast").hidden = setup; $("castl").textContent = "Play on TV"; $("cast").dataset.ready = "";
     if (setup || !castable(c)) return;
     if (castReady) return seen();
-    if (tvs || !window.chrome && !window.TEST_CAST) return;
+    if (tvs || APPLE) return;
     window.__onGCastApiAvailable = ok => {
-      if (!ok) return;
+      if (!ok) { noCast = true; return ask(); }
       const ctx = cast.framework.CastContext.getInstance(), E = cast.framework.CastContextEventType;
       ctx.setOptions({ receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID, autoJoinPolicy: chrome.cast.AutoJoinPolicy.PAGE_SCOPED });
       ctx.addEventListener(E.CAST_STATE_CHANGED, seen);
@@ -257,15 +281,16 @@ button:hover,.btn:hover{background:#fff}
       });
       castReady = true; seen();
     };
-    tvs = document.createElement("script"); tvs.src = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"; tvs.onerror = () => { tvs = null; }; document.head.append(tvs);
+    tvs = document.createElement("script"); tvs.src = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"; tvs.onerror = () => { tvs = null; noCast = true; ask(); }; document.head.append(tvs);
   }
-  const seen = () => { if (castReady && now) $("cast").dataset.ready = castable(now) && cast.framework.CastContext.getInstance().getCastState() !== cast.framework.CastState.NO_DEVICES_AVAILABLE ? "1" : ""; };
+  const found = () => castReady && cast.framework.CastContext.getInstance().getCastState() !== cast.framework.CastState.NO_DEVICES_AVAILABLE;
+  const seen = () => { if (castReady && now) { $("cast").dataset.ready = castable(now) && found() ? "1" : ""; if (found()) tried = ""; ask(); } };
   async function onTV(session) {
     const c = now, M = chrome.cast.media, info = new M.MediaInfo(new URL(c.file, location.href).href, "video/mp4");
     info.metadata = new M.GenericMediaMetadata(); info.metadata.title = c.film; info.metadata.subtitle = c.scene || "";
     const put = (at, play) => { const q = new M.LoadRequest(info); q.autoplay = play; q.currentTime = at; return session.loadMedia(q); };
     const name = (session.getCastDevice() || {}).friendlyName || "your TV", media = () => session.getMediaSession(), quiet = () => {};
-    casting = session; $("cast").textContent = "Stop TV"; $("tv").textContent = `Getting ${name} ready`; $("tv").hidden = false;
+    casting = session; $("castl").textContent = "Stop TV"; $("tv").textContent = `Getting ${name} ready`; $("tv").hidden = false;
     let live = false, wanted = c.from || 0;
     try { await put(wanted, false); live = true; } catch { if (casting === session) { $("tv").textContent = `${name} couldn't open this clip. Press Stop TV to play it here.`; } return; }
     if (now !== c || casting !== session) return;
@@ -286,18 +311,54 @@ button:hover,.btn:hover{background:#fff}
     tick();
   }
   function offTV() {
-    casting = null; $("tv").hidden = true; $("cast").textContent = "Play on TV"; player = here;
+    casting = null; $("tv").hidden = true; $("castl").textContent = "Play on TV"; player = here;
     if (here && started) { here.seek((now.from || 0) + Math.max(0, Date.now() - (target - lead(now) * 1000)) / 1000); here.play(); }
   }
+  // The TV panel. It says what's needed, keeps looking, and opens the browser's own list of TVs.
+  let tried = "", lookedAt = 0;
+  const air = () => { const v = $("frame").querySelector("video"); return v && v.webkitShowPlaybackTargetPicker ? v : null; };
+  function ask() {
+    if ($("tvask").hidden || !now) return;
+    const me = APPLE ? /iPad|Macintosh/.test(UA) ? "iPad" : "iPhone" : DROID ? "phone" : "computer", can = castable(now), apple = can && air(), say = (cls, text) => { $("tvst").className = cls; $("tvst").textContent = text; }, help = [];
+    const address = `${location.host}/new-year`, go = (label, href) => { $("tvopen").hidden = !label; if (label) { $("tvopen").textContent = label; $("tvopen").href = href; } };
+    $("wifi").textContent = `First, put this ${me} and your TV on the same Wi-Fi. Mobile data won't work.`; $("tvgo").hidden = true; go("");
+    if (!can) say("no", !now.file ? "This scene plays from YouTube, so it can't go to a TV by itself. Pick another scene, or share your screen." : "This scene is only on this device, so a TV can't fetch it. Pick another scene, or share your screen.");
+    else if (INSIDE && !apple) { say("no", "You're inside another app, and it can't reach a TV."); if (DROID) go("Open this page in Chrome", `intent://${location.host}/new-year?scene=${encodeURIComponent(now.id)}#Intent;scheme=https;package=com.android.chrome;end`); else help.push("Tap the menu in the corner and choose Open in browser."); }
+    else if (apple) { $("tvgo").hidden = false; say(tried ? "no" : "yes", tried || "Ready. This works with an Apple TV, or a TV that has AirPlay."); help.push(APPLE ? `Got a Chromecast or Google TV? An ${me} can't start one from a website. Open this page in Chrome on an Android phone or a computer.` : "Got a Chromecast or Google TV? Open this page in Chrome."); }
+    else if (castReady) {
+      const yes = found(); $("tvgo").hidden = false;
+      say(tried ? "no" : yes ? "yes" : Date.now() - lookedAt < 5500 ? "look" : "no", tried || (yes ? "Found a TV. Choose it below." : Date.now() - lookedAt < 5500 ? "Looking for your TV" : "No TV found on this Wi-Fi yet. Still looking."));
+      if (!yes || tried) help.push("Switch the TV on. It needs a Chromecast, Google TV or Android TV.", DROID ? "Let Chrome see your Wi-Fi: phone Settings, Apps, Chrome, Permissions, Nearby devices (or Local network), Allow." : /Mac/.test(UA) ? "Let Chrome see your Wi-Fi: System Settings, Privacy & Security, Local Network, switch on Chrome." : "On Windows, open your Wi-Fi's properties and set the network to Private.", "Turn off any VPN, and don't use a guest Wi-Fi.");
+    } else if (noCast || !window.chrome && !tvs) say("no", "This browser can't reach a Chromecast. Open this page in Chrome.");
+    else say("look", "Getting ready");
+    // Screen share works with nearly every smart TV, and shows everything: the countdown, the scene and the fireworks.
+    const MAC = /Mac/.test(UA) && !APPLE, last = "Press Full screen here, and turn the TV's sound up.";
+    const list = (id, all) => $(id).replaceChildren(...all.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+    $("tvsc0").textContent = (APPLE ? "Works with an Apple TV and TVs that have AirPlay." : "Works with many smart TVs, even without a Chromecast.") + " The TV shows this whole page, countdown and fireworks too.";
+    list("tvsc", APPLE ? ["Open Control Centre: swipe down from the top right corner.", "Tap Screen Mirroring and pick your TV.", "Hold it horizontally, and turn the TV's sound up."]
+      : DROID ? ["Swipe down from the top of your phone twice.", "Tap Smart View, Cast, Screen Cast or Screencast. The name depends on your phone.", "Pick your TV, and allow it on the TV if it asks.", "Hold your phone horizontally. " + last]
+      : MAC ? ["Click Control Centre at the top right of your screen.", "Click Screen Mirroring and pick your TV.", last]
+      : ["Press the Windows key and K together.", "Pick your TV, and allow it on the TV if it asks.", last, "TV not in that list? In Chrome's \u22ee menu, open Cast, save and share, then Cast."]);
+    help.push(`Nothing works? ${DROID || APPLE ? "" : "Connect an HDMI cable, or open "}${DROID || APPLE ? "Open " : ""}${address} in your TV's own browser.`);
+    list("tvhelp", help);
+  }
+  const shut = () => { if ($("tvask").hidden) return false; $("tvask").hidden = true; $("cast").focus({ preventScroll: true }); return true; };
+  $("tvno").addEventListener("click", shut); $("tvask").addEventListener("click", e => { if (e.target === $("tvask")) shut(); });
+  $("tvgo").addEventListener("click", () => {
+    const v = air(); tried = "";
+    if (v) { // AirPlay needs the real address, not the saved copy
+      if (v.src.startsWith("blob:") && !started) { v.src = now.file; v.currentTime = now.from || 0; }
+      shut(); return v.webkitShowPlaybackTargetPicker();
+    }
+    if (!castReady) return ask();
+    cast.framework.CastContext.getInstance().requestSession().then(() => { shut(); count("share", "TV"); }).catch(e => {
+      const why = String(e && e.code || e); if (/cancel/i.test(why)) return;
+      tried = /unavailable/i.test(why) ? "Chrome can't see a TV on this Wi-Fi." : "Your TV didn't answer. Check that it's on, then try again."; ask();
+    });
+  });
   $("cast").addEventListener("click", () => {
     if (casting) { const s = casting; offTV(); s.endSession(true); return; }
-    const v = $("frame").querySelector("video");
-    if (v && v.webkitShowPlaybackTargetPicker) { // AirPlay needs the real address, not the saved copy
-      if (v.src.startsWith("blob:") && !started) { v.src = now.file; v.currentTime = now.from || 0; }
-      return v.webkitShowPlaybackTargetPicker();
-    }
-    if (!$("cast").dataset.ready) return $("tip").textContent = !now.file ? "This one is a YouTube clip. To see it on a TV, cast this tab from Chrome's menu." : location.protocol !== "https:" ? "Your TV has to fetch the scene from the internet, so this works on the live site, not on localhost." : castReady ? "No TV found. Put your TV and this device on the same Wi-Fi, then try again." : "Open this page in Chrome for a Chromecast, or in Safari for an Apple TV.";
-    cast.framework.CastContext.getInstance().requestSession().then(() => count("share", "TV")).catch(() => {});
+    $("tvask").hidden = false; tried = ""; lookedAt = Date.now(); ask(); ($("tvgo").hidden ? $("tvno") : $("tvgo")).focus({ preventScroll: true }); setTimeout(ask, 6000);
   });
 
   // One small set of controls for both YouTube and your own files.
@@ -338,7 +399,7 @@ button:hover,.btn:hover{background:#fff}
     count("pick"); if (looked === 1) count("speed", chose < 10 ? "Under 10 seconds" : chose < 30 ? "10 to 30 seconds" : chose < 60 ? "30 to 60 seconds" : "Over a minute"); $("try").textContent = `Rehearse it now, ${long(lead(c) + 10)}`; $("ways").hidden = true; if (casting) end(); findTV(c); $("send").setAttribute("aria-expanded", "false");
     sharing($("ways"), `Celebrate New Year with me. I'm starting ${year()} with ${c.film}, and it plays right as midnight hits. Pick your own scene:`, linkOf(c));
     sharing($("ways3"), `Happy New Year! I started ${year()} with ${c.film}, then a castle full of fireworks. Start yours here:`, linkOf(c), c.film);
-    if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => lock = l).catch(() => {});
+    awake();
     $("back").focus(); tick();
     try { const p = await load(c); if (now !== c) return p.end(); here = player = p; if (setup) p.play(); }
     catch { if (now === c) { $("wait").hidden = false; $("tip").textContent = "This video wouldn't load here. Pick another scene, or check your connection."; } }
@@ -352,19 +413,22 @@ button:hover,.btn:hover{background:#fff}
     target = Date.now() + (10 + lead(now)) * 1000; $("tname").textContent = now.film; $("wait").hidden = false; $("tap").hidden = true;
     count("rehearse"); $("try").textContent = "Play it again"; tick();
   }
+  // Phones let the screen sleep again whenever you leave the page, so ask again each time you come back.
+  function awake() { if (now && !document.hidden && navigator.wakeLock && (!lock || lock.released)) { const c = now; navigator.wakeLock.request("screen").then(l => { if (now === c && (!lock || lock.released)) lock = l; else l.release().catch(() => {}); }).catch(() => {}); } }
   function close(quiet) {
+    $("tvask").hidden = true;
     if (here) here.end(); if (player && player !== here) player.end(); here = null; $("tv").hidden = true;
     if (lock) lock.release().catch(() => {});
     player = now = lock = null; started = fixed = 0; $("frame").textContent = ""; $("tap").hidden = true; $("bar").classList.remove("done"); curtain();
     if (!quiet) { $("theatre").hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   }
 
-  // When the scene is over: the castle, the fireworks, the wish, then the small gifts.
+  // At midnight: the castle, the fireworks, the wish, then the small gifts.
   const boom = Scene($("boom")); let ended = false;
   function curtain() { boom.stop(); ended = false; $("finale").hidden = true; $("wish").classList.remove("in"); $("gifts").classList.remove("in"); $("finale").classList.remove("gifts-in"); $("theatre").classList.remove("playing", "peek"); $("skip").hidden = true; }
   function finale() {
-    if (ended) return; ended = true; try { screen.orientation.unlock(); } catch {} if (player) player.pause(); $("tap").hidden = true; $("theatre").classList.remove("playing", "peek"); $("finale").hidden = false; $("finale").scrollTop = 0; $("happy").textContent = `Happy New Year.`; words(); $("dim").style.opacity = 0;
-    boom.finale(year(), () => { $("wish").classList.add("in"); $("happy").focus({ preventScroll: true }); }, () => { $("gifts").classList.add("in"); $("finale").classList.add("gifts-in"); }); $("hush").hidden = !boom.loud; $("hush").classList.remove("off"); count("finale", rehearsing && Date.now() < real() ? "Rehearsal" : "Midnight");
+    if (ended) return; ended = true; $("wish").classList.add("now"); setTimeout(() => $("wish").classList.remove("now"), 3000); try { screen.orientation.unlock(); } catch {} if (player) player.pause(); $("tap").hidden = true; $("theatre").classList.remove("playing", "peek"); $("finale").hidden = false; $("finale").scrollTop = 0; $("happy").textContent = `Happy New Year.`; words(); $("dim").style.opacity = 0;
+    boom.finale(year(), () => { $("wish").classList.add("in"); $("happy").focus({ preventScroll: true }); }, () => { $("gifts").classList.add("in"); $("finale").classList.add("gifts-in"); }, () => $("wish").classList.remove("in")); $("hush").hidden = !boom.loud; $("hush").classList.remove("off"); count("finale", rehearsing && Date.now() < real() ? "Rehearsal" : "Midnight");
     if (casting && player && player.over) player.over(); // the TV ends on a picture of the castle
   }
   $("boom").addEventListener("pointerdown", e => boom.burst(e.clientX, e.clientY));
@@ -397,7 +461,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
     if (!player) { if (t >= target && t < target + 60000) finale(); return; } // the scene never loaded, but the year still starts
     if (ended) return;
     if (!started) { // go
-      started = t; $("wait").hidden = true; $("theatre").classList.add("playing"); if (navigator.vibrate && t < target) navigator.vibrate(60);
+      started = t; $("wait").hidden = $("tvask").hidden = true; $("theatre").classList.add("playing"); if (navigator.vibrate && t < target) navigator.vibrate(60);
       if (t - target < 60000) player.seek((now.from || 0) + Math.max(0, t - begin) / 1000);
       else { target = t; player.seek(now.from || 0); } // opened after midnight
       player.play();
@@ -408,18 +472,17 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
     // Pull the clip back into time if loading made it late.
     const should = (now.from || 0) + (t - begin) / 1000;
     if (player.playing() && t < target - 1500 && Math.abs(player.time() - should) > (player.slack || .8) && t - started > (player.slack ? 4000 : 1200)) { started = t; player.seek(should + (player.slack ? .8 : .15)); }
-    if (t < target) $("tname").textContent = `${long(Math.ceil((target - t) / 1000))} to midnight`;
+    if (t < target) { $("tname").textContent = `${long(Math.ceil((target - t) / 1000))} to midnight`; if (target - t < 1000) setTimeout(tick, target - t); } // the last second is timed exactly
     else {
       if (!landed) { landed = true; $("bar").classList.add("done"); $("skip").hidden = false; $("tname").textContent = `Happy ${year()}.`; if (!rehearsing) count("midnight"); }
-      // YouTube videos can be long, so those give way to the fireworks after 45 seconds
-      if (player.ended() || now.end && t - target > (now.end - now.moment) * 1000 || t > target + (now.file ? 600000 : 45000)) finale();
+      finale(); // the castle, right now
     }
   }
 
   $("try").addEventListener("click", () => { big(); soon(); });
   $("tap").addEventListener("click", () => { player.mute(false); player.play(); $("tap").hidden = true; });
   $("back").addEventListener("click", () => { const id = now && now.id; close(); show(); const b = document.querySelector(`[data-id="${id}"]`); if (b) b.focus(); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && now) $("back").click(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && now && !shut()) $("back").click(); });
   $("mark").addEventListener("click", () => {
     if (!player) return;
     now.moment = marks[now.id] = Math.round(player.time() * 10) / 10;
@@ -518,7 +581,7 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
     if (!first && !calm && side.animate) { const how = { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" }; side.animate([{ transform: `translateX(${way * 100}%)` }, { transform: "none" }], how); old.animate([{ transform: "none" }, { transform: `translateX(${way * -30}%)` }], how); }
     $("sname").textContent = c.film; $("sline").textContent = [c.scene, Date.now() < real() ? `plays at ${when(c)}` : ""].filter(Boolean).join(", ");
     [...$("spots").children].forEach((b, k) => { b.className = k < i && spots.length < 9 ? "was" : ""; if (k === i || spots.length > 8) { void b.offsetWidth; b.className = "is"; } });
-    if (spots.length > 1) setTimeout(() => { if (spot === i && sides[front] === side) { old.lastElementChild.pause(); fill(old, spots[(i + 1) % spots.length]); } }, 340); // the next one loads while this one plays
+    if (spots.length > 1) setTimeout(() => { if (spot === i && sides[front] === side) { const back = sides[1 - front]; back.lastElementChild.pause(); fill(back, spots[(i + 1) % spots.length]); } }, 340); // the next one loads while this one plays
   }
   const turnTo = way => spotlight((spot + way + spots.length) % spots.length, way);
   for (const x of sides) x.lastElementChild.addEventListener("playing", () => x.classList.add("on"));
@@ -537,11 +600,11 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
   // The opening film. Words follow the video, so they can't drift apart.
   const REEL = [["a toast.", "the-great-gatsby"], ["a kiss.", "yeh-jawaani-hai-deewani"], ["a leap.", "spider-man-into-the-spider-verse"], ["a win.", "rocky"], ["a song.", "spongebob-squarepants"], ["magic.", "wicked"], ["drama.", "om-shanti-om"]];
   function intro(then) {
-    const o = $("open"), v = $("reel"); if (o.hidden) return then(); $("yy").textContent = year(); let last = "", over = false; const began = performance.now();
+    const o = $("open"), v = $("reel"); if (o.hidden) return then(); $("yy").textContent = year(); let last = "", over = false, began = 0;
     const hit = (el, text) => { if (last === text) return; last = text; el.textContent = text; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); };
     const bye = c => { if (over) return; over = true; try { sessionStorage.setItem("opened", 1); } catch {} document.documentElement.classList.remove("opening"); o.classList.add("gone"); v.pause(); setTimeout(() => { o.hidden = true; v.removeAttribute("src"); v.load(); }, 600); then(); if (c) pick(c); };
     const at = () => Math.floor((v.currentTime - 3) / 1.1), scene = () => CLIPS.find(c => c.id === (REEL[Math.min(REEL.length - 1, at())] || [])[1]);
-    const step = () => { if (over) return; const t = v.currentTime; if (v.ended || !t && performance.now() - began > 4000) return bye(); if (t && t < 3) hit($("five"), String(5 - Math.floor(t / .6))); else if (t) { $("five").hidden = true; $("line").hidden = false; const k = REEL[Math.min(REEL.length - 1, at())]; hit($("what"), k[0]); $("pickit").hidden = !scene(); } v.playbackRate = t < 3 ? 1.5 : 1.15; requestAnimationFrame(step); };
+    const step = () => { if (over) return; if (window.roomOn) return requestAnimationFrame(step); began = began || performance.now(); const t = v.currentTime; if (v.ended || t <= 3 && performance.now() - began > 4000) return bye(); if (t > 3) { $("line").hidden = false; const k = REEL[Math.min(REEL.length - 1, at())]; hit($("what"), k[0]); $("pickit").hidden = !scene(); } v.playbackRate = 1.15; requestAnimationFrame(step); };
     $("pass").addEventListener("click", () => bye()); let mean = null; $("pickit").addEventListener("pointerdown", () => mean = scene()); $("pickit").addEventListener("click", () => bye(mean || scene())); addEventListener("keydown", e => { if (e.key === "Escape") bye(); }); addEventListener("wheel", () => bye(), { once: true, passive: true }); step();
   }
   $("ask-form").addEventListener("submit", async e => {
@@ -564,6 +627,9 @@ $("hush").addEventListener("click", () => { const on = boom.mute(); $("hush").cl
   if (mine) CLIPS.splice(0, CLIPS.length, ...all());
   const want = (q.get("scene") || "").toLowerCase(), friend = () => CLIPS.find(c => c.id === want);
   list(); intro(() => stage(mine || friend())); tick(); setInterval(tick, 200);
+  document.addEventListener("visibilitychange", () => { awake(); tick(); if (now && !document.hidden) boom.listen(); }); // iPhones also pause the fireworks' sound when you leave
+  $("theatre").addEventListener("pointerdown", () => now && boom.listen());
+  try { new Worker("/beat.js").onmessage = tick; } catch {} // browsers slow down timers in tabs behind other tabs, but not this one
   if (friend()) $("sgo").focus({ preventScroll: true });
   if (!setup) added().then(() => { if (/^yt-\d+$/.test(want) && friend() && !now) stage(friend()); });
 }

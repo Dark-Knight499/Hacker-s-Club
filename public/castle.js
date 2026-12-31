@@ -13,8 +13,8 @@ window.Scene = cv => {
 
   // ---------- the castle ----------
   const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }), flat = gl ? null : cv.getContext("2d");
-  let pics = null, tex = {}, prog, spot = {};
-  const load = () => pics ||= (() => { const small = Math.max(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1) < 1500, get = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); return Promise.all([get(small ? "/castle/castle-small.webp" : "/castle/castle.webp"), get("/castle/light.webp")]).then(([base, light]) => { if (gl) setup(base, light); else tex.base = base; return true; }).catch(() => false); })();
+  let pics = null, tex = {}, prog, spot = {}, kept = null;
+  const load = () => pics ||= (() => { const small = Math.max(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1) < 1500, get = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); return Promise.all([get(small ? "/castle/castle-small.webp" : "/castle/castle.webp"), get("/castle/light.webp")]).then(([base, light]) => { kept = [base, light]; if (gl) { if (!gl.isContextLost()) setup(base, light); } else tex.base = base; return true; }).catch(() => false); })();
   const VERT = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
   const FRAG = `precision highp float;varying vec2 v;uniform sampler2D base,light,fx;uniform vec2 px,o,s;uniform float t;uniform vec3 L,C,R,F;uniform vec2 fp;uniform float wl;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -34,6 +34,12 @@ void main(){vec2 q=v;vec3 c;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
     ["base", "light", "fx"].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); tex[n] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[n]); for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val); if (n !== "fx") { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); const max = gl.getParameter(gl.MAX_TEXTURE_SIZE); let pic = n === "base" ? base : light; if (pic.width > max) { const c = make(max, pic.height * max / pic.width); c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height); pic = c; } gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); } gl.uniform1i(gl.getUniformLocation(prog, n), i); });
     for (const n of ["px", "o", "s", "t", "L", "C", "R", "F", "fp", "wl"]) spot[n] = gl.getUniformLocation(prog, n);
+  }
+  // Phones clear the graphics memory of pages that wait for hours. Then the finished picture stands in, and the live one comes back as soon as it can.
+  const backup = () => { const src = innerWidth > innerHeight ? "/castle/tv.jpg" : "/castle/story.jpg"; new Image().src = src; cv.style.opacity = 0; cv.parentElement.style.background = `#03061a url(${src}) center/cover no-repeat fixed`; };
+  if (gl) {
+    cv.addEventListener("webglcontextlost", e => { e.preventDefault(); prog = null; backup(); });
+    cv.addEventListener("webglcontextrestored", () => { if (kept) setup(...kept); gl.viewport(0, 0, cv.width, cv.height); cv.style.opacity = ""; cv.parentElement.style.background = ""; });
   }
   // Where the castle sits: close to the walls at first, then far enough to see all of it
   const ASPECT = 2600 / 2132, LINE = .914;
@@ -114,10 +120,12 @@ void main(){vec2 q=v;vec3 c;
     load, still,
     stop() { on = false; cancelAnimationFrame(raf); plan = []; bits = []; rockets = []; writing = null; fc.globalCompositeOperation = "source-over"; fc.clearRect(0, 0, W, H); lamps.forEach(l => l.fill(0)); if (sound) sound.out.gain.value = 0; },
     burst(x, y) { if (!W || calm || !on) return; const r = cv.getBoundingClientRect(), k = W / r.width; rocket((x - r.left) * k, Math.min((y - r.top) * k, H * .7), null, rnd(.8, 1.1)); },
-    async finale(year, wish = () => {}, gifts = () => {}) {
+    async finale(year, wish = () => {}, gifts = () => {}, rest = () => {}) {
       api.stop(); size(); if (!W) { wish(); gifts(); return; } const me = on = {}; await Promise.race([load(), new Promise(ok => setTimeout(ok, 4000))]); if (on !== me) return; if (calm) { on = false; still(); wish(); gifts(); return; }
       clock = 0; heavy = 0; pull = CLOSE; hear(.8); plan = [];
       const at = (t, f) => plan.push([t, f]), up = (t, x, y, k, p) => at(t, () => rocket(W * x, H * y, k, p));
+      // Midnight: the greeting, three fireworks and the bang, all at once. Then the greeting makes room for the year, and comes back after it.
+      wish(); at(4.6, rest); at(0, () => { burst(W * .5, H * .3, "ball", 1.05); burst(W * .16, H * .36, "ring", .9); burst(W * .84, H * .36, "palm", .9); });
       at(.12, () => shine(.2, .3, SKY, .9)); at(.75, () => { shine(.85, .3, LIME, 1.1); boom(.8, 1); }); at(1.5, () => { shine(.12, .2, CORAL, 1.1); boom(.2, 1); }); // close to the walls: you see the light before the fireworks
       up(1.5, .5, .2, "ball", 1.3); up(2.2, .16, .3, "willow", 1); up(2.5, .84, .3, "willow", 1); up(3.2, .3, .2, "double", .9); up(3.6, .72, .18, "ring", .9); at(5.4, () => write(String(year)));
       for (let i = 0; i < 8; i++) up(5.2 + i * .55, i % 2 ? .06 + i * .015 : .94 - i * .015, .34 + (i % 3) * .1, any(["ring", "palm", "double"]), .75);
