@@ -48,6 +48,11 @@
   end: 159
   genre: "Love stories"
 
+- film: "Gilmore Girls"
+  scene: "New Year's Eve Kiss"
+  permission: granted
+  genre: "Love stories"
+
 - film: "How to Lose a Guy in 10 Days"
   scene: "The kiss on the bridge"
   permission: granted
